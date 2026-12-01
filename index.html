@@ -360,6 +360,42 @@ body{font-size:18px}
 .lq .rq{margin-top:0}.lq .go{margin:12px 0 0}.lq .fb{margin-top:12px}
 .lnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
 .lnav .go{flex:1;margin:0}.lagain{display:block;margin:18px auto 0}
+.k{border-radius:5px;padding:0 4px;font-style:normal}
+.k-en{color:var(--h-teal)}.k.k-en{background:color-mix(in srgb,var(--h-teal) 18%,transparent)}
+.k-ett{color:var(--h-coral)}.k.k-ett{background:color-mix(in srgb,var(--h-coral) 18%,transparent)}
+.k-pl{color:var(--h-violet)}.k.k-pl{background:color-mix(in srgb,var(--h-violet) 18%,transparent)}
+.k-own{color:var(--h-amber)}.k.k-own{background:color-mix(in srgb,var(--h-amber) 18%,transparent)}
+.k-other{color:var(--h-blue)}.k.k-other{background:color-mix(in srgb,var(--h-blue) 18%,transparent)}
+.vgrid td.k-en,.vgrid th.k-en{color:var(--h-teal)}.vgrid td.k-ett,.vgrid th.k-ett{color:var(--h-coral)}.vgrid td.k-pl,.vgrid th.k-pl{color:var(--h-violet)}
+.chip.co{border-color:var(--h-amber);background:color-mix(in srgb,var(--h-amber) 18%,transparent)}
+.chip.cx{border-color:var(--h-blue);background:color-mix(in srgb,var(--h-blue) 18%,transparent)}
+.lguess{border-color:var(--line);background:var(--surface)}
+.lguess .opts{margin-bottom:0}.lguess .opt{background:var(--bg)}
+.lhint{font-size:16px;color:var(--tx3);margin:-4px 0 12px}
+.lgres{font-size:17px;margin:12px 0 0}.lgres.ok{color:var(--green)}.lgres.no{color:var(--red)}
+.lrule{border-left:4px solid var(--c);border-radius:0;background:var(--surface);padding:12px 16px;font-size:20px;line-height:1.45;margin:18px 0 6px}
+.lexs{margin:0 0 6px}
+.lex{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.lex .sv{font-size:21px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.lex .en{font-size:14.5px;color:var(--tx3);font-style:italic;text-align:right}
+.lwhy{font-family:system-ui,-apple-system,sans-serif;font-size:15.5px;line-height:1.55;color:var(--tx2);margin:12px 0 20px}
+.lq .lbl{margin-bottom:6px}
+.bline{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;align-items:center;border-bottom:1.5px solid var(--tx3);padding:6px 0;margin:4px 0 14px}
+.bline.ok{border-color:var(--green)}.bline.no{border-color:var(--red)}
+.bph{color:var(--tx3);font-style:italic;font-size:16px}
+.bpool{display:flex;flex-wrap:wrap;gap:8px}
+.btile{font:inherit;font-size:19px;color:var(--tx);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.btile.used{visibility:hidden}
+.bans{font-size:19px;color:var(--green);margin:-4px 0 4px;display:flex;align-items:center;gap:6px}
+.fpass p{font-size:18.5px;line-height:1.9;margin:0 0 10px}
+.ftok{cursor:pointer;border-radius:5px;padding:1px 2px}
+.ftok.sel{background:color-mix(in srgb,var(--h-blue) 25%,transparent)}
+.ftok.hit{background:color-mix(in srgb,var(--green) 28%,transparent)}
+.ftok.miss{outline:1.5px dashed var(--green)}
+.ftok.bad{background:color-mix(in srgb,var(--red) 22%,transparent);text-decoration:line-through}
+.lsheet{background:var(--surface);border-radius:var(--r);padding:6px 16px}
+.lsheet p{font-size:18.5px;line-height:1.5;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.lsheet p:last-child{border-bottom:none}
+.lmore{margin:14px 0 0;color:var(--tx2)}.lmore summary{cursor:pointer;font-size:16px;text-decoration:underline;text-underline-offset:3px}
 .backbtn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:19px;color:var(--tx);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:9px 18px 9px 14px;margin:2px 0 16px;cursor:pointer}
 .backbtn .barr{font-size:24px;line-height:1}
 .secrow{display:flex;align-items:center;gap:14px;padding:13px 16px}
@@ -930,7 +966,7 @@ function T(k,...a){
 function titleOf(o){return lang()==="sv"?o.sv:(o.en||o.sv)}
 function subOf(o){return lang()==="sv"?(o.en||""):(o.sv||"")}
 Object.assign(L.en,{
-l_step:(a,b)=>"step "+a+" of "+b,l_sheet:"cheat sheet",l_sheet_h:"The whole chapter on one page",l_again:"go through the steps again",l_hook:"from the reading",l_try:"have a go",l_next:"next step",l_to_sheet:"to the cheat sheet",
+l_step:(a,b)=>"step "+a+" of "+b,l_sheet:"cheat sheet",l_sheet_h:"The whole chapter on one page",l_again:"go through the steps again",l_hook:"from the reading",l_try:"have a go",l_next:"next step",l_to_sheet:"to the cheat sheet",l_guess:"have a guess",l_guess_ok:"Good guess. Here’s why:",l_guess_no:(x)=>"Not quite, it’s “"+x+"”. Here’s why:",l_build:"build it",l_build_ph:"tap the words in order",l_find:"find it in the reading",l_found_all:"Found them all",l_found:(a,b)=>"You found "+a+" of "+b,l_skip:"skip this step",l_more:"show the full rules",l_pick_first:"Tap something first",
 g_guess:"I guessed",g_guessed:"(guessed)",g_noted:"Noted. It stays where it was and comes back tomorrow.",
 all_ch:"all chapters",
 k_passed_s:"passed",s_left:"Catch-up",s_left_b:"test questions you missed or haven\u2019t seen yet",
@@ -962,7 +998,7 @@ pic_ex:"explore",pic_te:"test me",pic_aria:"a drawing you can tap",pic_where:"Va
 pic_from:b=>"from "+b,pic_yes:"Ja!",pic_no:s=>"That’s "+s+". Try again: var är"
 });
 Object.assign(L.sv,{
-l_step:(a,b)=>"steg "+a+" av "+b,l_sheet:"sammanfattning",l_sheet_h:"Hela kapitlet på en sida",l_again:"gå igenom stegen igen",l_hook:"från texten",l_try:"testa",l_next:"nästa steg",l_to_sheet:"till sammanfattningen",
+l_step:(a,b)=>"steg "+a+" av "+b,l_sheet:"sammanfattning",l_sheet_h:"Hela kapitlet på en sida",l_again:"gå igenom stegen igen",l_hook:"från texten",l_try:"testa",l_next:"nästa steg",l_to_sheet:"till sammanfattningen",l_guess:"gissa",l_guess_ok:"Bra gissat. Därför:",l_guess_no:(x)=>"Nästan, det är “"+x+"”. Därför:",l_build:"bygg meningen",l_build_ph:"tryck på orden i ordning",l_find:"hitta i texten",l_found_all:"Du hittade alla",l_found:(a,b)=>"Du hittade "+a+" av "+b,l_skip:"hoppa över steget",l_more:"visa alla regler",l_pick_first:"Välj något först",
 g_guess:"jag gissade",g_guessed:"(gissat)",g_noted:"Noterat. Ordet stannar där det var och kommer tillbaka i morgon.",
 all_ch:"alla kapitel",
 k_passed_s:"klart",s_left:"Ikapp",s_left_b:"provfrågor du missade eller inte har sett än",
@@ -1518,69 +1554,50 @@ q:[["___ namn är Anna. (my)",["Mitt","Min","Mina","Mig"],"Ett namn, so mitt."],
 ["Vilket land hade samma kung som Sverige fram till 1905?",["Norge","Finland","Danmark","Frankrike"],"The union with Norway, 1814 to 1905."],
 ["Kungen har ___ politisk makt.",["ingen","inget","inga","inte"],"En makt, so ingen."]]}
 });
-/* step-by-step lesson for chapter 5. q: [question, [correct, wrong...], why] */
+/* chapter 5 lesson: guess first, then the rule, then do something with it.
+   {kind:word} colours a word: en, ett, pl, own, other.
+   tasks: {t:"build",prompt,tiles,ans,why} {t:"find",paras,words,prompt,why} {t:"mcq",q:[question,[correct,...],why]} */
 CH.find(c=>c.id==="k5").steps=[
-{h:"My, your, our copy en and ett",
-p:["In English, my never changes. In Swedish it copies the thing you own, exactly the way en and ett do.",
-"So if you know it’s en bil, it’s min bil. If it’s ett hus, it’s mitt hus. More than one thing, and it’s mina.",
-"Your and our work the same way. Learn the pattern once and you have all three."],
+{h:"My: min, mitt or mina",
+guess:{q:"How would you say “my house”?",hint:"Hus is an {ett:ett}-word: ett hus.",o:["mitt hus","min hus"]},
+rule:"“My” changes to match the thing you own, just like en and ett.",
+ex:[{sv:"{en:min} bil",en:"en bil"},{sv:"{ett:mitt} hus",en:"ett hus"},{sv:"{pl:mina} barn",en:"more than one"}],
+why:"Same trick as {ett:ett}: the t turns up for ett-words. Din and vår work the same way.",
 vis:"possGrid",
-eg:[{sv:"Min bror bor i Spanien.",en:"My brother lives in Spain. (en bror)",hl:["Min"]},
-{sv:"Vad heter ditt barn?",en:"What’s your child called? (ett barn)",hl:["ditt"]},
-{sv:"Våra föräldrar är gifta.",en:"Our parents are married. (plural)",hl:["Våra"]}],
-q:[["___ hus (my house)",["mitt","min","mina","mig"],"Ett hus, so mitt."],
-["___ föräldrar (our parents)",["våra","vår","vårt","oss"],"Plural, so våra."],
-["___ lägenhet (your flat)",["din","ditt","dina","du"],"En lägenhet, so din."]]},
+tasks:[{t:"build",prompt:"Our parents live in Spain.",tiles:["Våra","Vår","Vårt","föräldrar","bor","i","Spanien"],ans:["Våra","föräldrar","bor","i","Spanien"],why:"Föräldrar is plural, so {pl:våra}."},
+{t:"mcq",q:["___ lägenhet (your flat)",["din","ditt","dina"],"En lägenhet, so {en:din}."]}]},
 
 {h:"After min, the noun stays plain",
-p:["Once you’ve said min, mitt or mina, the noun doesn’t get its “the” ending as well.",
-"Think of min as already doing the job of “the”. Swedish only marks it once: min bil, never min bilen."],
-eg:[{sv:"Min bil är röd.",en:"My car is red.",hl:["Min bil"]},
-{sv:"Mitt hus är gammalt.",en:"My house is old.",hl:["Mitt hus"]},
-{sv:"Min bilen är röd.",en:"Two “the”s. Just min bil.",hl:[],bad:true}],
-q:[["Which is correct?",["Mitt hus är gammalt.","Mitt huset är gammalt.","Min hus är gammalt.","Min huset är gammalt."],"Mitt for an ett-word, and hus stays plain."],
-["“Our flat is small.”",["Vår lägenhet är liten.","Vår lägenheten är liten.","Vårt lägenhet är liten.","Våra lägenhet är liten."],"Vår for an en-word, and lägenhet stays plain."]]},
+guess:{q:"How would you say “my car”?",hint:"Bilen means “the car”.",o:["min bil","min bilen"]},
+rule:"Min already does the job of “the”, so the noun gets no ending.",
+ex:[{sv:"{en:min} bil",en:"not min bilen"},{sv:"{ett:mitt} hus",en:"not mitt huset"},{sv:"kungens fru",en:"the king’s wife"}],
+why:"The same goes for ’s, which is just -s with no apostrophe: kungen + s = kungens.",
+tasks:[{t:"find",paras:[0,1],words:["sveriges"],prompt:"Tap the words with a Swedish ’s in it.",why:"Sveriges, twice: Sweden’s king, Sweden’s queen."},
+{t:"build",prompt:"My house is old.",tiles:["Mitt","Min","hus","huset","är","gammalt"],ans:["Mitt","hus","är","gammalt"],why:"{ett:Mitt} for an ett-word, and hus stays plain."}]},
 
-{h:"His, her, their never change",
-p:["A rest after all that: hans, hennes and deras are fixed. They don’t care whether the thing is en, ett or plural.",
-"Hans bil, hans hus, hans barn. Hennes bror, hennes namn. Deras lägenhet, deras barn."],
-eg:[{sv:"Hennes man är från Finland.",en:"Her husband is from Finland.",hl:["Hennes"]},
-{sv:"Deras hus ligger vid havet.",en:"Their house is by the sea.",hl:["Deras"]}],
-q:[["Vad heter ___ fru? (his)",["hans","han","honom","hennes"],"Hans for his."],
-["___ barn är små. (their)",["Deras","De","Dem","Dom"],"Deras for their."]]},
+{h:"His, her, their: no changes",
+guess:{q:"Min becomes mitt for ett-words. Does hennes (her) change too?",o:["No, it stays hennes","Yes, it becomes hennest"]},
+rule:"Hans, hennes and deras never change, whatever the thing is.",
+ex:[{sv:"hans {en:bil}",en:"his car"},{sv:"hennes {ett:hus}",en:"her house"},{sv:"deras {pl:barn}",en:"their children"}],
+why:"A rest after min, mitt and mina. One word each, done.",
+tasks:[{t:"find",paras:[0,1],words:["hans","hennes","deras"],prompt:"Tap every his, her and their.",why:"Five of them: Hans fru, hennes mamma, Hennes man, hennes tränare, Deras barn."}]},
 
-{h:"Sin: her own, his own",
-hook:{sv:"Många svenskar tycker om sin kungafamilj.",note:"You read this line in the chapter text. Why sin, and not deras? This step is the answer."},
-p:["In English, “Anna rings her dad” is ambiguous. It could be Anna’s own dad, or the dad of some other woman you mentioned. Swedish doesn’t allow that, so it has two words.",
-"Sin means her own or his own: it points back to whoever is doing the verb. Hennes or hans means someone else’s.",
-"The question to ask yourself: does this belong to the person doing the action in this same sentence? If yes, sin. If it’s anyone else, hennes or hans."],
+{h:"Sin: his own, her own",
+hook:{sv:"Många svenskar tycker om sin kungafamilj.",note:"The last line of the reading. Why sin and not deras?"},
+guess:{q:"Anna rings her own dad. Which one?",o:["Anna ringer sin pappa.","Anna ringer hennes pappa."]},
+rule:"Sin means “his own” or “her own”: it points back to whoever is doing the verb.",
+ex:[{sv:"{own:Anna} ringer {own:sin} pappa.",en:"her own dad"},{sv:"{own:Anna} ringer {other:hennes} pappa.",en:"another woman’s dad"}],
+why:"Sin can’t be part of who’s doing the action, so it’s Erik och {other:hans} fru bor i Visby. Sin changes like min: sin, sitt, sina.",
 vis:"sinChips",
-eg:[{sv:"Anna ringer sin pappa.",en:"Anna rings her own dad.",hl:["sin"]},
-{sv:"Anna ringer hennes pappa.",en:"Anna rings her dad, meaning another woman’s, Lisa’s say.",hl:["hennes"]},
-{sv:"Erik tvättar sin bil.",en:"Erik washes his own car.",hl:["sin"]}],
-q:[["Anna ringer ___ pappa varje dag. (her own dad)",["sin","hennes","hans","sitt"],"It’s Anna’s own dad, and Anna is doing the ringing, so sin."],
-["Lisa är sjuk. Anna ringer ___ pappa. (Lisa’s dad)",["hennes","sin","hans","sitt"],"The dad belongs to Lisa, not to Anna who’s ringing, so hennes."],
-["Johan och Lisa säljer ___ hus. (their own)",["sitt","sina","deras","sin"],"Their own house, an ett-word, so sitt. Sin changes just like min."]]},
-
-{h:"Sin can only point backwards",
-p:["Sin always points back to someone earlier in the sentence. So it can never be part of the subject itself, because there’s nothing before it to point at.",
-"If “his” or “her” is part of who’s doing the action, use hans or hennes."],
-eg:[{sv:"Erik och hans fru bor i Visby.",en:"Erik and his wife live in Visby.",hl:["hans"]},
-{sv:"Anna och hennes pappa åker till Riga.",en:"Anna and her dad are going to Riga.",hl:["hennes"]},
-{sv:"Erik och sin fru bor i Visby.",en:"Sin can’t sit in the subject. Erik och hans fru.",hl:[],bad:true}],
-q:[["Erik och ___ fru bor i Visby.",["hans","sin","sina","han"],"“Erik and his wife” is who’s doing the living, so hans."],
-["Min mamma och ___ syster pratar finska.",["hennes","sin","sina","hans"],"Part of the subject, so hennes."]]},
-
-{h:"Kungens fru: the Swedish ’s",
-p:["For ’s, just add -s. No apostrophe at all.",
-"Whatever is owned stays plain, just like after min: kungens fru, not kungens frun."],
-vis:"genitive",
-eg:[{sv:"Kungens dotter heter Victoria.",en:"The king’s daughter is called Victoria.",hl:["Kungens"]},
-{sv:"Sveriges huvudstad är Stockholm.",en:"Sweden’s capital is Stockholm.",hl:["Sveriges"]},
-{sv:"Annas bror bor i Norge.",en:"Anna’s brother lives in Norway.",hl:["Annas"]}],
-q:[["“the king’s daughter”",["kungens dotter","kungen dotter","kungens dottern","kungs’ dotter"],"Kungen plus -s, and dotter stays plain."],
-["“Sweden’s capital”",["Sveriges huvudstad","Sverige huvudstad","Sveriges huvudstaden","Sverige’s huvudstad"],"Sverige plus -s, no apostrophe."]]}
+tasks:[{t:"mcq",q:["Lisa är sjuk. Anna ringer ___ pappa. (Lisa’s dad)",["hennes","sin","sitt"],"The dad is Lisa’s, not Anna’s, so {other:hennes}."]},
+{t:"mcq",q:["Erik och ___ fru bor i Visby.",["hans","sin","sina"],"Erik and his wife are doing the living, so {other:hans}."]},
+{t:"build",prompt:"Johan and Lisa are selling their (own) house.",tiles:["Johan","och","Lisa","säljer","sitt","sin","deras","hus"],ans:["Johan","och","Lisa","säljer","sitt","hus"],why:"Their own, and hus is an ett-word, so {own:sitt}."}]}
 ];
+CH.find(c=>c.id==="k5").sheet=[
+"{en:min} {ett:mitt} {pl:mina}: “my” matches the thing. Din and vår do the same.",
+"After min, or after ’s, the noun stays plain: min bil, kungens fru.",
+"Hans, hennes, deras never change.",
+"{own:sin} {own:sitt} {own:sina} mean his or her own, pointing back to the one doing the verb."];
 CH.push({id:"k6",n:6,sv:"När något annat kommer först",en:"When something else comes first",sub:"the verb always comes second",cando:["c10","c11"],
 read:{t:"En dag i Helsingfors",
 sv:"På morgonen vaknar jag tidigt. Först dricker jag kaffe på balkongen. Sedan tar jag spårvagnen till jobbet. Mitt kontor ligger nära Salutorget, vid havet.\n\nI Helsingfors är allt på två språk. På skyltarna står det först finska och sedan svenska: Helsinki och Helsingfors. På jobbet pratar jag mest finska, men med min chef pratar jag svenska. Hon kommer från Vasa, på västkusten.\n\nTill lunch äter vi ofta i saluhallen. Där finns fisk, soppa och bröd. På fredagar går vi ibland till en restaurang. Efter jobbet promenerar jag hem längs vattnet. På vintern är det mörkt redan klockan fyra, men på sommaren är det ljust nästan hela natten.\n\nPå kvällen ringer jag min mamma. Hon bor i Åbo. Sedan läser jag lite och somnar tidigt. I morgon börjar allt igen.",
@@ -4086,46 +4103,97 @@ function seedChapterOne(){
   testIds(mod("k1")).forEach(t=>{ if(want.includes(t.raw[0]))grade(t.id,0) });
   S.seed1=1; save();
 }
-/* ---------- step-by-step grammar lessons ---------- */
-let LES=null; // {cid, i, qs:[[mcq...]...], st:{key:{p,done}}}
+/* ---------- step-by-step grammar lessons: guess, rule, do ---------- */
+let LES=null; // {cid, i, st:{key:state}, mq:{key:shuffled}}
+
+function fmtK(s){return esc(s).replace(/\{(en|ett|pl|own|other):([^}]+)\}/g,'<span class="k k-$1">$2</span>')}
+function plainK(s){return String(s).replace(/\{\w+:([^}]+)\}/g,"$1")}
 
 const VIS={
 possGrid(){
-  const rows=[["my","min","mitt","mina"],["your","din","ditt","dina"],["our","vår","vårt","våra"],["his/her own","sin","sitt","sina"]];
-  return '<table class="vgrid"><tr><th></th><th>en-word</th><th>ett-word</th><th>plural</th></tr>'+
-    '<tr class="vex"><td></td><td>en bil</td><td>ett hus</td><td>barn</td></tr>'+
-    rows.map(r=>'<tr><td class="vrow">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join("")+
-    '<tr class="vfix"><td class="vrow">his, her, their</td><td colspan="3">hans, hennes, deras: never change</td></tr></table>';
+  const rows=[["my","min","mitt","mina"],["your","din","ditt","dina"],["our","vår","vårt","våra"]];
+  return '<table class="vgrid"><tr><th></th><th class="k-en">en</th><th class="k-ett">ett</th><th class="k-pl">plural</th></tr>'+
+    rows.map(r=>'<tr><td class="vrow">'+r[0]+'</td><td class="k-en">'+r[1]+'</td><td class="k-ett">'+r[2]+'</td><td class="k-pl">'+r[3]+'</td></tr>').join("")+'</table>';
 },
 sinChips(){
   const line=(parts)=>'<div class="cline">'+parts.map(p=>'<span class="chip'+(p[1]?" "+p[1]:"")+'">'+esc(p[0])+'</span>').join("")+'</div>';
   return '<div class="vchips">'+
-    line([["Anna","ca"],["ringer"],["sin","ca"],["pappa"]])+'<p class="cnote">Same colour: sin belongs to Anna, the one ringing.</p>'+
-    line([["Anna","ca"],["ringer"],["hennes","cb"],["pappa"]])+'<div class="cline"><span class="chip cb">Lisa</span><span class="cside">someone else, mentioned earlier</span></div>'+
-    '<p class="cnote">Different colour: hennes points away from Anna, to another woman.</p></div>';
-},
-genitive(){
-  return '<div class="vchips"><div class="cline"><span class="chip">kungen</span><span class="cop">+</span><span class="chip ca">s</span><span class="cop">=</span><span class="chip">kungen<b>s</b> fru</span></div>'+
-    '<div class="cline"><span class="chip">Sverige</span><span class="cop">+</span><span class="chip ca">s</span><span class="cop">=</span><span class="chip">Sverige<b>s</b> kung</span></div></div>';
+    line([["Anna","co"],["ringer"],["sin","co"],["pappa"]])+'<p class="cnote">Same colour: sin points back to Anna.</p>'+
+    line([["Anna","co"],["ringer"],["hennes","cx"],["pappa"]])+'<p class="cnote">Different colour: hennes points to someone else.</p></div>';
 }
 };
 
-function hlSv(e){
-  let sv=esc(e.sv);
-  (e.hl||[]).forEach(w=>{sv=sv.replace(new RegExp("(^|[^\\wåäöÅÄÖ])("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\wåäöÅÄÖ])"),"$1<u>$2</u>")});
-  return e.bad?'<s>'+sv+'</s>':sv;
+function mqOnce(k,x){return LES.mq[k]||(LES.mq[k]=mcq(x))}
+
+function optsHTML(q,st,dual){
+  return '<div class="opts'+(dual?" dual":"")+'">'+q.o.map((o,oi)=>{
+    let cls="opt";
+    if(st.done){ if(oi===q.a)cls+=" right"; else if(oi===st.p)cls+=" wrong"; }
+    else if(oi===st.p)cls+=" picked";
+    return '<button class="'+cls+'" data-o="'+oi+'"'+(st.done?" disabled":"")+'>'+esc(o)+'</button>';
+  }).join("")+'</div>';
 }
+function fbHTML(ok,why,okText,noText){
+  return '<div class="fb '+(ok?"ok":"no")+'"><span class="fbic">'+(ok?"✓":"✕")+'</span><span class="fbtx"><b>'+esc(ok?okText:noText)+'</b>'+(why?'<span class="why">'+fmtK(why)+'</span>':"")+'</span></div>';
+}
+function chkBtn(k,dim){return '<button class="go lchk'+(dim?" dim":"")+'" data-chk="'+k+'">'+T("check")+'</button>'}
+
+function paraTokens(c,paras){
+  const ps=c.read.sv.split(/\n\n/);
+  return paras.map(pi=>ps[pi].split(/\s+/).filter(Boolean));
+}
+function normW(w){return w.toLowerCase().replace(/[^a-zåäöé]/g,"")}
+
+function taskHTML(c,i,ti,tk){
+  const k=i+"_"+ti, st=LES.st[k]||{};
+  let h='<div class="lq" data-k="'+k+'" data-t="'+tk.t+'">';
+  if(tk.t==="mcq"){
+    const q=mqOnce(k,tk.q);
+    h+='<div class="lbl">'+T("l_try")+'</div><div class="rq">'+esc(q.q)+'</div>'+optsHTML(q,st)+
+      (st.done?fbHTML(st.p===q.a,q.why,T("f_right"),T("f_wrong")):chkBtn(k,st.p==null));
+  }else if(tk.t==="build"){
+    const tiles=LES.mq[k]||(LES.mq[k]=shufA(tk.tiles)), pick=st.pick||[];
+    const ok=st.done&&pick.map(x=>tiles[x]).join(" ")===tk.ans.join(" ");
+    h+='<div class="lbl">'+T("l_build")+'</div><div class="rq">'+esc(tk.prompt)+'</div>'+
+      '<div class="bline'+(st.done?(ok?" ok":" no"):"")+'">'+(pick.length?pick.map((x,pi)=>'<button class="btile" data-pi="'+pi+'"'+(st.done?" disabled":"")+'>'+esc(tiles[x])+'</button>').join(""):'<span class="bph">'+T("l_build_ph")+'</span>')+'</div>';
+    if(!st.done)h+='<div class="bpool">'+tiles.map((w,x)=>'<button class="btile'+(pick.includes(x)?" used":"")+'" data-x="'+x+'">'+esc(w)+'</button>').join("")+'</div>'+chkBtn(k,!pick.length);
+    else h+=(ok?"":'<div class="bans">'+esc(tk.ans.join(" "))+(audioOn()?spk(tk.ans.join(" "),"inline"):"")+'</div>')+fbHTML(ok,tk.why,T("f_right"),T("f_wrong"));
+  }else if(tk.t==="find"){
+    const paras=paraTokens(c,tk.paras), sel=st.sel||[];
+    let n=0,total=0,hit=0,wrong=0;
+    h+='<div class="lbl">'+T("l_find")+'</div><div class="rq">'+esc(tk.prompt)+'</div><div class="fpass">';
+    paras.forEach(ws=>{
+      h+='<p>'+ws.map(w=>{
+        const id=n++, tgt=tk.words.includes(normW(w)), on=sel.includes(id);
+        if(tgt)total++; if(tgt&&on)hit++; if(!tgt&&on)wrong++;
+        let cls="ftok";
+        if(st.done){ if(tgt&&on)cls+=" hit"; else if(tgt)cls+=" miss"; else if(on)cls+=" bad"; }
+        else if(on)cls+=" sel";
+        return '<span class="'+cls+'" data-w="'+id+'">'+esc(w)+'</span>';
+      }).join(" ")+'</p>';
+    });
+    h+='</div>';
+    if(st.done){const ok=hit===total&&!wrong; h+=fbHTML(ok,tk.why,T("l_found_all"),T("l_found",hit,total));}
+    else h+=chkBtn(k,!sel.length);
+  }
+  return h+'</div>';
+}
+
+function rerender(c){const y=window.scrollY; secRules(c); window.scrollTo(0,y)}
 
 function secRules(c){
   if(!c.steps)return secRulesFlat(c);
-  if(!LES||LES.cid!==c.id)LES={cid:c.id,i:0,qs:c.steps.map(s=>(s.q||[]).map(mcq)),st:{}};
+  if(!LES||LES.cid!==c.id)LES={cid:c.id,i:0,st:{},mq:{}};
   const n=c.steps.length, i=LES.i;
   let h=secHead(c,T("s_rules"))+
     '<div class="ldots">'+c.steps.map((s,k)=>'<span class="ldot'+(k<i?" done":k===i?" on":"")+'"></span>').join("")+
-    '<span class="ldot'+(i===n?" on":"")+'"></span><span class="lcount">'+(i<n?T("l_step",i+1,n):T("l_sheet"))+'</span></div>';
+    '<span class="lcount">'+(i<n?T("l_step",i+1,n):T("l_sheet"))+'</span></div>';
+
   if(i>=n){
     markSec(c,"rules");
-    h+='<h3 class="lh">'+esc(T("l_sheet_h"))+'</h3><div class="gram"><ul class="rules">'+c.rules.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></div>'+
+    h+='<h3 class="lh">'+esc(T("l_sheet_h"))+'</h3>'+(VIS.possGrid&&c.id==="k5"?'<div class="lvis">'+VIS.possGrid()+'</div>':"")+
+      '<div class="lsheet">'+(c.sheet||c.rules).map(r=>'<p>'+fmtK(r)+'</p>').join("")+'</div>'+
+      (c.sheet?'<details class="lmore"><summary>'+T("l_more")+'</summary><ul class="rules">'+c.rules.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></details>':"")+
       '<div class="lnav"><button class="key" id="lprev">'+T("t_prev")+'</button>'+
       '<button class="go" id="lpr"><span>'+T("s_practice")+'</span><span class="goarr">→</span></button></div>'+
       '<button class="linkbtn lagain" id="lagain">'+T("l_again")+'</button></div>';
@@ -4135,47 +4203,53 @@ function secRules(c){
     document.getElementById("lagain").onclick=()=>{LES=null;secRules(c);window.scrollTo(0,0)};
     return;
   }
-  const s=c.steps[i];
+
+  const s=c.steps[i], gk="g"+i, g=LES.st[gk]||{};
   h+='<h3 class="lh">'+esc(s.h)+'</h3>';
   if(s.hook)h+='<div class="lhook"><span class="lbl">'+T("l_hook")+'</span><div class="lhsv">'+esc(s.hook.sv)+(audioOn()?spk(s.hook.sv,"pspk"):"")+'</div><p>'+esc(s.hook.note)+'</p></div>';
-  h+='<div class="ltext">'+s.p.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>';
-  if(s.vis&&VIS[s.vis])h+='<div class="lvis">'+VIS[s.vis]()+'</div>';
-  if(s.eg&&s.eg.length){
-    h+='<div class="sec">'+T("sec_examples")+'</div>';
-    s.eg.forEach(e=>{h+='<div class="eg'+(e.bad?" bad":"")+'">'+(e.bad?'<span class="xmark">✕</span>':"")+hlSv(e)+
-      (!e.bad&&audioOn()?spk(e.sv,"inline"):"")+'<span class="en">'+esc(e.en)+'</span></div>'});
-  }
-  const qs=LES.qs[i];
-  if(qs.length){
-    h+='<div class="sec">'+T("l_try")+'</div>';
-    qs.forEach((q,qi)=>{
-      const k=i+"_"+qi, st=LES.st[k]||{};
-      h+='<div class="lq" data-k="'+k+'"><div class="rq">'+esc(q.q)+'</div><div class="opts">'+
-        q.o.map((o,oi)=>{
-          let cls="opt";
-          if(st.done){ if(oi===q.a)cls+=" right"; else if(oi===st.p)cls+=" wrong"; }
-          else if(oi===st.p)cls+=" picked";
-          return '<button class="'+cls+'" data-o="'+oi+'"'+(st.done?" disabled":"")+'>'+esc(o)+'</button>';
-        }).join("")+'</div>'+
-        (st.done?'<div class="fb '+(st.p===q.a?"ok":"no")+'"><span class="fbic">'+(st.p===q.a?"✓":"✕")+'</span><span class="fbtx"><b>'+esc(st.p===q.a?T("f_right"):T("f_wrong"))+'</b>'+(q.why?'<span class="why">'+esc(q.why)+'</span>':"")+'</span></div>'
-          :'<button class="go lchk'+(st.p==null?" dim":"")+'" data-chk="'+k+'">'+T("check")+'</button>')+'</div>';
-    });
+  const gq=mqOnce(gk,[s.guess.q,s.guess.o,""]);
+  h+='<div class="lq lguess" data-k="'+gk+'" data-t="mcq"><div class="lbl">'+T("l_guess")+'</div><div class="rq">'+esc(gq.q)+'</div>'+
+    (s.guess.hint?'<p class="lhint">'+fmtK(s.guess.hint)+'</p>':"")+
+    optsHTML(gq,g,gq.o.every(o=>o.length<16))+
+    (g.done?'<p class="lgres '+(g.p===gq.a?"ok":"no")+'">'+esc(g.p===gq.a?T("l_guess_ok"):T("l_guess_no",gq.o[gq.a]))+'</p>':chkBtn(gk,g.p==null))+'</div>';
+
+  if(g.done){
+    h+='<div class="lrule">'+fmtK(s.rule)+'</div><div class="lexs">'+
+      s.ex.map(e=>'<div class="lex"><span class="sv">'+fmtK(e.sv)+(audioOn()?spk(plainK(e.sv),"inline"):"")+'</span><span class="en">'+esc(e.en)+'</span></div>').join("")+'</div>';
+    if(s.vis&&VIS[s.vis])h+='<div class="lvis">'+VIS[s.vis]()+'</div>';
+    if(s.why)h+='<p class="lwhy">'+fmtK(s.why)+'</p>';
+    (s.tasks||[]).forEach((tk,ti)=>{h+=taskHTML(c,i,ti,tk)});
   }
   h+='<div class="lnav">'+(i>0?'<button class="key" id="lprev">'+T("t_prev")+'</button>':'<span></span>')+
-    '<button class="go" id="lnext"><span>'+(i===n-1?T("l_to_sheet"):T("l_next"))+'</span><span class="goarr">→</span></button></div></div>';
+    (g.done?'<button class="go" id="lnext"><span>'+(i===n-1?T("l_to_sheet"):T("l_next"))+'</span><span class="goarr">→</span></button>':
+      '<button class="linkbtn" id="lnext">'+T("l_skip")+'</button>')+'</div></div>';
   V().innerHTML=h; wireBack();
+
   V().querySelectorAll(".lq").forEach(box=>{
-    const k=box.dataset.k, [si,qi]=k.split("_").map(Number), q=LES.qs[si][qi];
-    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-      if((LES.st[k]||{}).done)return;
-      LES.st[k]={p:+b.dataset.o};
-      box.querySelectorAll(".opt").forEach(x=>x.classList.toggle("picked",x===b));
-      const ck=box.querySelector(".lchk"); if(ck)ck.classList.remove("dim");
+    const k=box.dataset.k, t=box.dataset.t, tk=k[0]==="g"?null:s.tasks[+k.split("_")[1]];
+    const get=()=>LES.st[k]||(LES.st[k]={});
+    if(t==="mcq")box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const st=get(); if(st.done)return; st.p=+b.dataset.o; rerender(c);
+    });
+    if(t==="build"){
+      box.querySelectorAll(".bpool .btile").forEach(b=>b.onclick=()=>{
+        const st=get(); st.pick=st.pick||[]; const x=+b.dataset.x;
+        if(!st.pick.includes(x))st.pick.push(x); rerender(c);
+      });
+      box.querySelectorAll(".bline .btile").forEach(b=>b.onclick=()=>{
+        const st=get(); if(st.done)return; st.pick.splice(+b.dataset.pi,1); rerender(c);
+      });
+    }
+    if(t==="find")box.querySelectorAll(".ftok").forEach(w=>w.onclick=()=>{
+      const st=get(); if(st.done)return; st.sel=st.sel||[]; const id=+w.dataset.w;
+      st.sel=st.sel.includes(id)?st.sel.filter(x=>x!==id):st.sel.concat(id); rerender(c);
     });
     const ck=box.querySelector(".lchk");
     if(ck)ck.onclick=()=>{
-      const st=LES.st[k]; if(!st||st.p==null){toast(T("t_pick"));return}
-      st.done=true; const y=window.scrollY; secRules(c); window.scrollTo(0,y);
+      const st=get();
+      const empty=t==="mcq"?st.p==null:t==="build"?!(st.pick||[]).length:!(st.sel||[]).length;
+      if(empty){toast(T(t==="mcq"?"t_pick":"l_pick_first"));return}
+      st.done=true; rerender(c);
     };
   });
   const pv=document.getElementById("lprev"); if(pv)pv.onclick=()=>{LES.i--;secRules(c);window.scrollTo(0,0)};
