@@ -331,6 +331,35 @@ body{font-size:18px}
 .spk.pspk{display:inline-flex;vertical-align:middle;margin-left:12px;width:40px;height:40px}
 .linkbtn.guess{display:block;margin:14px auto 0;font-size:17px}
 .guessed{text-align:center;font-size:16px;font-style:italic;color:var(--tx3);margin:14px 0 0}
+.ldots{display:flex;align-items:center;gap:7px;margin:0 0 18px}
+.ldot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--c);opacity:.5}
+.ldot.done{background:var(--c);opacity:.8}.ldot.on{background:var(--c);opacity:1;transform:scale(1.25)}
+.lcount{margin-left:8px;font-size:15px;color:var(--tx3);font-style:italic}
+.lh{font-weight:400;font-size:25px;margin:0 0 12px;line-height:1.3}
+.ltext p{font-size:19.5px;line-height:1.6;margin:0 0 12px}
+.lhook{border:1.5px dashed var(--c);border-radius:var(--r);padding:12px 16px;margin:0 0 16px}
+.lhsv{font-size:21px;margin:6px 0 4px;display:flex;align-items:center;flex-wrap:wrap}
+.lhook p{margin:0;font-size:16.5px;color:var(--tx2);font-style:italic}
+.lvis{margin:6px 0 10px}
+.vgrid{width:100%;border-collapse:collapse;font-size:17.5px;background:var(--surface);border-radius:var(--r);overflow:hidden}
+.vgrid th{font-weight:400;font-size:14px;color:var(--tx3);text-align:left;padding:10px 8px 2px;letter-spacing:.03em}
+.vgrid td{padding:7px 8px;border-top:1px solid var(--line)}
+.vgrid .vex td{border-top:none;font-size:14px;color:var(--tx3);font-style:italic;padding-top:0}
+.vgrid .vrow{color:var(--tx2);font-style:italic;font-size:15.5px}
+.vgrid td:not(.vrow){color:var(--c)}
+.vgrid .vfix td[colspan]{color:var(--tx2);font-size:15.5px}
+.vchips{background:var(--surface);border-radius:var(--r);padding:14px 14px 6px}
+.cline{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:8px}
+.chip{border:1.5px solid var(--line);border-radius:8px;padding:4px 10px;font-size:19px}
+.chip.ca{border-color:var(--h-teal);background:color-mix(in srgb,var(--h-teal) 22%,transparent)}
+.chip.cb{border-color:var(--h-coral);background:color-mix(in srgb,var(--h-coral) 22%,transparent)}
+.chip b{color:var(--h-teal);font-weight:400;text-decoration:underline}
+.cop{color:var(--tx3);font-size:20px}.cside{font-size:15px;color:var(--tx3);font-style:italic}
+.cnote{font-size:15.5px;color:var(--tx2);font-style:italic;margin:0 0 14px}
+.lq{border:1.5px solid var(--soft);border-radius:var(--r);padding:12px 14px 14px;margin-bottom:14px}
+.lq .rq{margin-top:0}.lq .go{margin:12px 0 0}.lq .fb{margin-top:12px}
+.lnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.lnav .go{flex:1;margin:0}.lagain{display:block;margin:18px auto 0}
 .backbtn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:19px;color:var(--tx);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:9px 18px 9px 14px;margin:2px 0 16px;cursor:pointer}
 .backbtn .barr{font-size:24px;line-height:1}
 .secrow{display:flex;align-items:center;gap:14px;padding:13px 16px}
@@ -901,6 +930,7 @@ function T(k,...a){
 function titleOf(o){return lang()==="sv"?o.sv:(o.en||o.sv)}
 function subOf(o){return lang()==="sv"?(o.en||""):(o.sv||"")}
 Object.assign(L.en,{
+l_step:(a,b)=>"step "+a+" of "+b,l_sheet:"cheat sheet",l_sheet_h:"The whole chapter on one page",l_again:"go through the steps again",l_hook:"from the reading",l_try:"have a go",l_next:"next step",l_to_sheet:"to the cheat sheet",
 g_guess:"I guessed",g_guessed:"(guessed)",g_noted:"Noted. It stays where it was and comes back tomorrow.",
 all_ch:"all chapters",
 k_passed_s:"passed",s_left:"Catch-up",s_left_b:"test questions you missed or haven\u2019t seen yet",
@@ -932,6 +962,7 @@ pic_ex:"explore",pic_te:"test me",pic_aria:"a drawing you can tap",pic_where:"Va
 pic_from:b=>"from "+b,pic_yes:"Ja!",pic_no:s=>"That’s "+s+". Try again: var är"
 });
 Object.assign(L.sv,{
+l_step:(a,b)=>"steg "+a+" av "+b,l_sheet:"sammanfattning",l_sheet_h:"Hela kapitlet på en sida",l_again:"gå igenom stegen igen",l_hook:"från texten",l_try:"testa",l_next:"nästa steg",l_to_sheet:"till sammanfattningen",
 g_guess:"jag gissade",g_guessed:"(gissat)",g_noted:"Noterat. Ordet stannar där det var och kommer tillbaka i morgon.",
 all_ch:"alla kapitel",
 k_passed_s:"klart",s_left:"Ikapp",s_left_b:"provfrågor du missade eller inte har sett än",
@@ -1487,6 +1518,69 @@ q:[["___ namn är Anna. (my)",["Mitt","Min","Mina","Mig"],"Ett namn, so mitt."],
 ["Vilket land hade samma kung som Sverige fram till 1905?",["Norge","Finland","Danmark","Frankrike"],"The union with Norway, 1814 to 1905."],
 ["Kungen har ___ politisk makt.",["ingen","inget","inga","inte"],"En makt, so ingen."]]}
 });
+/* step-by-step lesson for chapter 5. q: [question, [correct, wrong...], why] */
+CH.find(c=>c.id==="k5").steps=[
+{h:"My, your, our copy en and ett",
+p:["In English, my never changes. In Swedish it copies the thing you own, exactly the way en and ett do.",
+"So if you know it’s en bil, it’s min bil. If it’s ett hus, it’s mitt hus. More than one thing, and it’s mina.",
+"Your and our work the same way. Learn the pattern once and you have all three."],
+vis:"possGrid",
+eg:[{sv:"Min bror bor i Spanien.",en:"My brother lives in Spain. (en bror)",hl:["Min"]},
+{sv:"Vad heter ditt barn?",en:"What’s your child called? (ett barn)",hl:["ditt"]},
+{sv:"Våra föräldrar är gifta.",en:"Our parents are married. (plural)",hl:["Våra"]}],
+q:[["___ hus (my house)",["mitt","min","mina","mig"],"Ett hus, so mitt."],
+["___ föräldrar (our parents)",["våra","vår","vårt","oss"],"Plural, so våra."],
+["___ lägenhet (your flat)",["din","ditt","dina","du"],"En lägenhet, so din."]]},
+
+{h:"After min, the noun stays plain",
+p:["Once you’ve said min, mitt or mina, the noun doesn’t get its “the” ending as well.",
+"Think of min as already doing the job of “the”. Swedish only marks it once: min bil, never min bilen."],
+eg:[{sv:"Min bil är röd.",en:"My car is red.",hl:["Min bil"]},
+{sv:"Mitt hus är gammalt.",en:"My house is old.",hl:["Mitt hus"]},
+{sv:"Min bilen är röd.",en:"Two “the”s. Just min bil.",hl:[],bad:true}],
+q:[["Which is correct?",["Mitt hus är gammalt.","Mitt huset är gammalt.","Min hus är gammalt.","Min huset är gammalt."],"Mitt for an ett-word, and hus stays plain."],
+["“Our flat is small.”",["Vår lägenhet är liten.","Vår lägenheten är liten.","Vårt lägenhet är liten.","Våra lägenhet är liten."],"Vår for an en-word, and lägenhet stays plain."]]},
+
+{h:"His, her, their never change",
+p:["A rest after all that: hans, hennes and deras are fixed. They don’t care whether the thing is en, ett or plural.",
+"Hans bil, hans hus, hans barn. Hennes bror, hennes namn. Deras lägenhet, deras barn."],
+eg:[{sv:"Hennes man är från Finland.",en:"Her husband is from Finland.",hl:["Hennes"]},
+{sv:"Deras hus ligger vid havet.",en:"Their house is by the sea.",hl:["Deras"]}],
+q:[["Vad heter ___ fru? (his)",["hans","han","honom","hennes"],"Hans for his."],
+["___ barn är små. (their)",["Deras","De","Dem","Dom"],"Deras for their."]]},
+
+{h:"Sin: her own, his own",
+hook:{sv:"Många svenskar tycker om sin kungafamilj.",note:"You read this line in the chapter text. Why sin, and not deras? This step is the answer."},
+p:["In English, “Anna rings her dad” is ambiguous. It could be Anna’s own dad, or the dad of some other woman you mentioned. Swedish doesn’t allow that, so it has two words.",
+"Sin means her own or his own: it points back to whoever is doing the verb. Hennes or hans means someone else’s.",
+"The question to ask yourself: does this belong to the person doing the action in this same sentence? If yes, sin. If it’s anyone else, hennes or hans."],
+vis:"sinChips",
+eg:[{sv:"Anna ringer sin pappa.",en:"Anna rings her own dad.",hl:["sin"]},
+{sv:"Anna ringer hennes pappa.",en:"Anna rings her dad, meaning another woman’s, Lisa’s say.",hl:["hennes"]},
+{sv:"Erik tvättar sin bil.",en:"Erik washes his own car.",hl:["sin"]}],
+q:[["Anna ringer ___ pappa varje dag. (her own dad)",["sin","hennes","hans","sitt"],"It’s Anna’s own dad, and Anna is doing the ringing, so sin."],
+["Lisa är sjuk. Anna ringer ___ pappa. (Lisa’s dad)",["hennes","sin","hans","sitt"],"The dad belongs to Lisa, not to Anna who’s ringing, so hennes."],
+["Johan och Lisa säljer ___ hus. (their own)",["sitt","sina","deras","sin"],"Their own house, an ett-word, so sitt. Sin changes just like min."]]},
+
+{h:"Sin can only point backwards",
+p:["Sin always points back to someone earlier in the sentence. So it can never be part of the subject itself, because there’s nothing before it to point at.",
+"If “his” or “her” is part of who’s doing the action, use hans or hennes."],
+eg:[{sv:"Erik och hans fru bor i Visby.",en:"Erik and his wife live in Visby.",hl:["hans"]},
+{sv:"Anna och hennes pappa åker till Riga.",en:"Anna and her dad are going to Riga.",hl:["hennes"]},
+{sv:"Erik och sin fru bor i Visby.",en:"Sin can’t sit in the subject. Erik och hans fru.",hl:[],bad:true}],
+q:[["Erik och ___ fru bor i Visby.",["hans","sin","sina","han"],"“Erik and his wife” is who’s doing the living, so hans."],
+["Min mamma och ___ syster pratar finska.",["hennes","sin","sina","hans"],"Part of the subject, so hennes."]]},
+
+{h:"Kungens fru: the Swedish ’s",
+p:["For ’s, just add -s. No apostrophe at all.",
+"Whatever is owned stays plain, just like after min: kungens fru, not kungens frun."],
+vis:"genitive",
+eg:[{sv:"Kungens dotter heter Victoria.",en:"The king’s daughter is called Victoria.",hl:["Kungens"]},
+{sv:"Sveriges huvudstad är Stockholm.",en:"Sweden’s capital is Stockholm.",hl:["Sveriges"]},
+{sv:"Annas bror bor i Norge.",en:"Anna’s brother lives in Norway.",hl:["Annas"]}],
+q:[["“the king’s daughter”",["kungens dotter","kungen dotter","kungens dottern","kungs’ dotter"],"Kungen plus -s, and dotter stays plain."],
+["“Sweden’s capital”",["Sveriges huvudstad","Sverige huvudstad","Sveriges huvudstaden","Sverige’s huvudstad"],"Sverige plus -s, no apostrophe."]]}
+];
 CH.push({id:"k6",n:6,sv:"När något annat kommer först",en:"When something else comes first",sub:"the verb always comes second",cando:["c10","c11"],
 read:{t:"En dag i Helsingfors",
 sv:"På morgonen vaknar jag tidigt. Först dricker jag kaffe på balkongen. Sedan tar jag spårvagnen till jobbet. Mitt kontor ligger nära Salutorget, vid havet.\n\nI Helsingfors är allt på två språk. På skyltarna står det först finska och sedan svenska: Helsinki och Helsingfors. På jobbet pratar jag mest finska, men med min chef pratar jag svenska. Hon kommer från Vasa, på västkusten.\n\nTill lunch äter vi ofta i saluhallen. Där finns fisk, soppa och bröd. På fredagar går vi ibland till en restaurang. Efter jobbet promenerar jag hem längs vattnet. På vintern är det mörkt redan klockan fyra, men på sommaren är det ljust nästan hela natten.\n\nPå kvällen ringer jag min mamma. Hon bor i Åbo. Sedan läser jag lite och somnar tidigt. I morgon börjar allt igen.",
@@ -3811,7 +3905,7 @@ function secWords(c){
   document.getElementById("wc").onclick=()=>{CARDS=null;newDeck(new Set(c.vocab.map(v=>v[0])),titleOf(c));OPENMOD=null;CHSEC=null;TAB="kort";render();window.scrollTo(0,0)};
 }
 
-function secRules(c){
+function secRulesFlat(c){
   markSec(c,"rules");
   let h=secHead(c,T("s_rules"))+'<div class="gram"><p class="lead">'+esc(c.intro)+'</p>'+
     '<ul class="rules">'+c.rules.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></div><div class="sec">'+T("sec_examples")+'</div>';
@@ -3991,6 +4085,101 @@ function seedChapterOne(){
   const want=["Får man ha en katt i lägenheten?","Mattan ligger på ___. (the floor)","Which one is an ett-word?"];
   testIds(mod("k1")).forEach(t=>{ if(want.includes(t.raw[0]))grade(t.id,0) });
   S.seed1=1; save();
+}
+/* ---------- step-by-step grammar lessons ---------- */
+let LES=null; // {cid, i, qs:[[mcq...]...], st:{key:{p,done}}}
+
+const VIS={
+possGrid(){
+  const rows=[["my","min","mitt","mina"],["your","din","ditt","dina"],["our","vår","vårt","våra"],["his/her own","sin","sitt","sina"]];
+  return '<table class="vgrid"><tr><th></th><th>en-word</th><th>ett-word</th><th>plural</th></tr>'+
+    '<tr class="vex"><td></td><td>en bil</td><td>ett hus</td><td>barn</td></tr>'+
+    rows.map(r=>'<tr><td class="vrow">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join("")+
+    '<tr class="vfix"><td class="vrow">his, her, their</td><td colspan="3">hans, hennes, deras: never change</td></tr></table>';
+},
+sinChips(){
+  const line=(parts)=>'<div class="cline">'+parts.map(p=>'<span class="chip'+(p[1]?" "+p[1]:"")+'">'+esc(p[0])+'</span>').join("")+'</div>';
+  return '<div class="vchips">'+
+    line([["Anna","ca"],["ringer"],["sin","ca"],["pappa"]])+'<p class="cnote">Same colour: sin belongs to Anna, the one ringing.</p>'+
+    line([["Anna","ca"],["ringer"],["hennes","cb"],["pappa"]])+'<div class="cline"><span class="chip cb">Lisa</span><span class="cside">someone else, mentioned earlier</span></div>'+
+    '<p class="cnote">Different colour: hennes points away from Anna, to another woman.</p></div>';
+},
+genitive(){
+  return '<div class="vchips"><div class="cline"><span class="chip">kungen</span><span class="cop">+</span><span class="chip ca">s</span><span class="cop">=</span><span class="chip">kungen<b>s</b> fru</span></div>'+
+    '<div class="cline"><span class="chip">Sverige</span><span class="cop">+</span><span class="chip ca">s</span><span class="cop">=</span><span class="chip">Sverige<b>s</b> kung</span></div></div>';
+}
+};
+
+function hlSv(e){
+  let sv=esc(e.sv);
+  (e.hl||[]).forEach(w=>{sv=sv.replace(new RegExp("(^|[^\\wåäöÅÄÖ])("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\wåäöÅÄÖ])"),"$1<u>$2</u>")});
+  return e.bad?'<s>'+sv+'</s>':sv;
+}
+
+function secRules(c){
+  if(!c.steps)return secRulesFlat(c);
+  if(!LES||LES.cid!==c.id)LES={cid:c.id,i:0,qs:c.steps.map(s=>(s.q||[]).map(mcq)),st:{}};
+  const n=c.steps.length, i=LES.i;
+  let h=secHead(c,T("s_rules"))+
+    '<div class="ldots">'+c.steps.map((s,k)=>'<span class="ldot'+(k<i?" done":k===i?" on":"")+'"></span>').join("")+
+    '<span class="ldot'+(i===n?" on":"")+'"></span><span class="lcount">'+(i<n?T("l_step",i+1,n):T("l_sheet"))+'</span></div>';
+  if(i>=n){
+    markSec(c,"rules");
+    h+='<h3 class="lh">'+esc(T("l_sheet_h"))+'</h3><div class="gram"><ul class="rules">'+c.rules.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></div>'+
+      '<div class="lnav"><button class="key" id="lprev">'+T("t_prev")+'</button>'+
+      '<button class="go" id="lpr"><span>'+T("s_practice")+'</span><span class="goarr">→</span></button></div>'+
+      '<button class="linkbtn lagain" id="lagain">'+T("l_again")+'</button></div>';
+    V().innerHTML=h; wireBack();
+    document.getElementById("lprev").onclick=()=>{LES.i--;secRules(c);window.scrollTo(0,0)};
+    document.getElementById("lpr").onclick=()=>{LES=null;startPractice(c)};
+    document.getElementById("lagain").onclick=()=>{LES=null;secRules(c);window.scrollTo(0,0)};
+    return;
+  }
+  const s=c.steps[i];
+  h+='<h3 class="lh">'+esc(s.h)+'</h3>';
+  if(s.hook)h+='<div class="lhook"><span class="lbl">'+T("l_hook")+'</span><div class="lhsv">'+esc(s.hook.sv)+(audioOn()?spk(s.hook.sv,"pspk"):"")+'</div><p>'+esc(s.hook.note)+'</p></div>';
+  h+='<div class="ltext">'+s.p.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>';
+  if(s.vis&&VIS[s.vis])h+='<div class="lvis">'+VIS[s.vis]()+'</div>';
+  if(s.eg&&s.eg.length){
+    h+='<div class="sec">'+T("sec_examples")+'</div>';
+    s.eg.forEach(e=>{h+='<div class="eg'+(e.bad?" bad":"")+'">'+(e.bad?'<span class="xmark">✕</span>':"")+hlSv(e)+
+      (!e.bad&&audioOn()?spk(e.sv,"inline"):"")+'<span class="en">'+esc(e.en)+'</span></div>'});
+  }
+  const qs=LES.qs[i];
+  if(qs.length){
+    h+='<div class="sec">'+T("l_try")+'</div>';
+    qs.forEach((q,qi)=>{
+      const k=i+"_"+qi, st=LES.st[k]||{};
+      h+='<div class="lq" data-k="'+k+'"><div class="rq">'+esc(q.q)+'</div><div class="opts">'+
+        q.o.map((o,oi)=>{
+          let cls="opt";
+          if(st.done){ if(oi===q.a)cls+=" right"; else if(oi===st.p)cls+=" wrong"; }
+          else if(oi===st.p)cls+=" picked";
+          return '<button class="'+cls+'" data-o="'+oi+'"'+(st.done?" disabled":"")+'>'+esc(o)+'</button>';
+        }).join("")+'</div>'+
+        (st.done?'<div class="fb '+(st.p===q.a?"ok":"no")+'"><span class="fbic">'+(st.p===q.a?"✓":"✕")+'</span><span class="fbtx"><b>'+esc(st.p===q.a?T("f_right"):T("f_wrong"))+'</b>'+(q.why?'<span class="why">'+esc(q.why)+'</span>':"")+'</span></div>'
+          :'<button class="go lchk'+(st.p==null?" dim":"")+'" data-chk="'+k+'">'+T("check")+'</button>')+'</div>';
+    });
+  }
+  h+='<div class="lnav">'+(i>0?'<button class="key" id="lprev">'+T("t_prev")+'</button>':'<span></span>')+
+    '<button class="go" id="lnext"><span>'+(i===n-1?T("l_to_sheet"):T("l_next"))+'</span><span class="goarr">→</span></button></div></div>';
+  V().innerHTML=h; wireBack();
+  V().querySelectorAll(".lq").forEach(box=>{
+    const k=box.dataset.k, [si,qi]=k.split("_").map(Number), q=LES.qs[si][qi];
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if((LES.st[k]||{}).done)return;
+      LES.st[k]={p:+b.dataset.o};
+      box.querySelectorAll(".opt").forEach(x=>x.classList.toggle("picked",x===b));
+      const ck=box.querySelector(".lchk"); if(ck)ck.classList.remove("dim");
+    });
+    const ck=box.querySelector(".lchk");
+    if(ck)ck.onclick=()=>{
+      const st=LES.st[k]; if(!st||st.p==null){toast(T("t_pick"));return}
+      st.done=true; const y=window.scrollY; secRules(c); window.scrollTo(0,y);
+    };
+  });
+  const pv=document.getElementById("lprev"); if(pv)pv.onclick=()=>{LES.i--;secRules(c);window.scrollTo(0,0)};
+  document.getElementById("lnext").onclick=()=>{LES.i++;secRules(c);window.scrollTo(0,0)};
 }
 let TAB="hem", SESS=null, OPENMOD=null;
 const V=()=>document.getElementById("view");
