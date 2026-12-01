@@ -329,6 +329,8 @@ body{font-size:18px}
 .tleave p{font-size:18px;color:var(--tx2);margin:0 0 12px}.tleaveb{display:flex;gap:12px;justify-content:center}
 .key.warn{border-color:var(--h-coral);color:var(--h-coral)}
 .spk.pspk{display:inline-flex;vertical-align:middle;margin-left:12px;width:40px;height:40px}
+.linkbtn.guess{display:block;margin:14px auto 0;font-size:17px}
+.guessed{text-align:center;font-size:16px;font-style:italic;color:var(--tx3);margin:14px 0 0}
 .backbtn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:19px;color:var(--tx);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:9px 18px 9px 14px;margin:2px 0 16px;cursor:pointer}
 .backbtn .barr{font-size:24px;line-height:1}
 .secrow{display:flex;align-items:center;gap:14px;padding:13px 16px}
@@ -899,6 +901,7 @@ function T(k,...a){
 function titleOf(o){return lang()==="sv"?o.sv:(o.en||o.sv)}
 function subOf(o){return lang()==="sv"?(o.en||""):(o.sv||"")}
 Object.assign(L.en,{
+g_guess:"I guessed",g_guessed:"(guessed)",g_noted:"Noted. It stays where it was and comes back tomorrow.",
 all_ch:"all chapters",
 k_passed_s:"passed",s_left:"Catch-up",s_left_b:"test questions you missed or haven\u2019t seen yet",
 t_next:"next question",t_finish:"finish the test",t_pick:"Pick an answer first",t_leave_q:"Leave the test? This attempt won\u2019t count.",t_stay:"stay",t_leave_yes:"yes, leave",
@@ -929,6 +932,7 @@ pic_ex:"explore",pic_te:"test me",pic_aria:"a drawing you can tap",pic_where:"Va
 pic_from:b=>"from "+b,pic_yes:"Ja!",pic_no:s=>"That’s "+s+". Try again: var är"
 });
 Object.assign(L.sv,{
+g_guess:"jag gissade",g_guessed:"(gissat)",g_noted:"Noterat. Ordet stannar där det var och kommer tillbaka i morgon.",
 all_ch:"alla kapitel",
 k_passed_s:"klart",s_left:"Ikapp",s_left_b:"provfrågor du missade eller inte har sett än",
 t_next:"nästa fråga",t_finish:"lämna in provet",t_pick:"Välj ett svar först",t_leave_q:"Lämna provet? Försöket räknas inte.",t_stay:"stanna",t_leave_yes:"ja, lämna",
@@ -3051,14 +3055,26 @@ function leftovers(c){
   const tq=S.tq||{};
   return testIds(c).filter(t=>!tq[t.id]||!tq[t.id].ok);
 }
+/* "I guessed": undo the last right answer and treat it as unsure instead */
+function regradeGuess(id){
+  if(!LASTGRADE||LASTGRADE.id!==id)return false;
+  if(LASTGRADE.prev)S.items[id]=LASTGRADE.prev; else delete S.items[id];
+  grade(id,1); LASTGRADE=null; return true;
+}
 function noteTq(id,ok){ (S.tq=S.tq||{})[id]={ok:!!ok,at:now(),n:((S.tq[id]||{}).n||0)+1} }
 function rec(id){return S.items[id]||null}
 function strength(id){const r=rec(id);if(!r)return 0;if(r.n>=4)return 3;if(r.n>=2)return 2;if(r.n>=1)return 1;return 0}
 
+let LASTGRADE=null;
+const SAMEDAY=12*3600*1000;
 function grade(id,g){
+  LASTGRADE={id,prev:S.items[id]?Object.assign({},S.items[id]):null};
   let r=S.items[id]||{n:0,due:0,lapse:0,seen:0};
+  const before=r.last;
   r.seen=(r.seen||0)+1; r.last=now();
-  if(g===2){r.n=Math.min((r.n||0)+1,IV.length-1);r.due=now()+IV[r.n]*DAY}
+  /* a right answer only moves a word up if it has had time to be forgotten */
+  if(g===2&&before&&(r.n||0)>0&&now()-before<SAMEDAY){r.due=Math.max(r.due||0,now()+DAY)}
+  else if(g===2){r.n=Math.min((r.n||0)+1,IV.length-1);r.due=now()+IV[r.n]*DAY}
   else if(g===1){r.due=now()+DAY}
   else {r.lapse=(r.lapse||0)+1;r.n=Math.max(0,(r.n||0)-2);r.due=now()+DAY*0.3}
   S.items[id]=r;
@@ -4397,11 +4413,14 @@ function showFb(q,r,skipped){
     '<span class="fbtx"><b>'+esc(head)+'</b>'+
     (show&&r.a?'<span class="corr">'+esc(r.a)+((audioOn()&&swedishOf(q))?spk(bare(swedishOf(q)),"inline"):"")+'</span>':"")+
     (why?'<span class="why">'+esc(why)+'</span>':"")+'</span></div>'+
-    '<button class="go" id="nx"><span>'+T("next")+'</span><span class="goarr">→</span></button>';
+    '<button class="go" id="nx"><span>'+T("next")+'</span><span class="goarr">→</span></button>'+
+    (kind==="ok"&&q.id&&!skipped?'<button class="linkbtn guess" id="guess">'+T("g_guess")+'</button>':"");
   if(audioOn()){const t=swedishOf(q); if(t)say(bare(t))}
   const nx=document.getElementById("nx");
   const adv=()=>{document.onkeydown=null;SESS.i++;render()};
   nx.onclick=adv;
+  const gb=document.getElementById("guess");
+  if(gb)gb.onclick=()=>{ if(regradeGuess(q.id)){SESS.right--;SESS.wrong++;noteMiss(q,T("g_guessed"))} gb.outerHTML='<p class="guessed">'+esc(T("g_noted"))+'</p>'; };
   setTimeout(()=>{nx.focus();document.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();adv()}}},120);
 }
 
