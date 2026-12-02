@@ -386,6 +386,7 @@ body{font-size:18px}
 .bpool{display:flex;flex-wrap:wrap;gap:8px}
 .btile{font:inherit;font-size:19px;color:var(--tx);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
 .btile.used{visibility:hidden}
+.ftok,.btile,.lq .opt,.lchk{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .bans{font-size:19px;color:var(--green);margin:-4px 0 4px;display:flex;align-items:center;gap:6px}
 .fpass p{font-size:18.5px;line-height:1.9;margin:0 0 10px}
 .ftok{cursor:pointer;border-radius:5px;padding:1px 2px}
@@ -4179,7 +4180,77 @@ function taskHTML(c,i,ti,tk){
   return h+'</div>';
 }
 
-function rerender(c){const y=window.scrollY; secRules(c); window.scrollTo(0,y)}
+function guessHTML(s,i){
+  const gk="g"+i, g=LES.st[gk]||{}, gq=mqOnce(gk,[s.guess.q,s.guess.o,""]);
+  return '<div class="lq lguess" data-k="'+gk+'" data-t="mcq"><div class="lbl">'+T("l_guess")+'</div><div class="rq">'+esc(gq.q)+'</div>'+
+    (s.guess.hint?'<p class="lhint">'+fmtK(s.guess.hint)+'</p>':"")+
+    optsHTML(gq,g,gq.o.every(o=>o.length<16))+
+    (g.done?'<p class="lgres '+(g.p===gq.a?"ok":"no")+'">'+esc(g.p===gq.a?T("l_guess_ok"):T("l_guess_no",gq.o[gq.a]))+'</p>':chkBtn(gk,g.p==null))+'</div>';
+}
+function bodyHTML(c,s,i){
+  let h='<div class="lrule">'+fmtK(s.rule)+'</div><div class="lexs">'+
+    s.ex.map(e=>'<div class="lex"><span class="sv">'+fmtK(e.sv)+(audioOn()?spk(plainK(e.sv),"inline"):"")+'</span><span class="en">'+esc(e.en)+'</span></div>').join("")+'</div>';
+  if(s.vis&&VIS[s.vis])h+='<div class="lvis">'+VIS[s.vis]()+'</div>';
+  if(s.why)h+='<p class="lwhy">'+fmtK(s.why)+'</p>';
+  (s.tasks||[]).forEach((tk,ti)=>{h+=taskHTML(c,i,ti,tk)});
+  return h;
+}
+function navHTML(c,i,n){
+  const g=LES.st["g"+i]||{};
+  return (i>0?'<button class="key" id="lprev">'+T("t_prev")+'</button>':'<span></span>')+
+    (g.done?'<button class="go" id="lnext"><span>'+(i===n-1?T("l_to_sheet"):T("l_next"))+'</span><span class="goarr">→</span></button>':
+      '<button class="linkbtn" id="lnext">'+T("l_skip")+'</button>');
+}
+function wireNav(c){
+  const pv=document.getElementById("lprev"); if(pv)pv.onclick=()=>{LES.i--;secRules(c);window.scrollTo(0,0)};
+  document.getElementById("lnext").onclick=()=>{LES.i++;secRules(c);window.scrollTo(0,0)};
+}
+/* redraw one box in place, so the page never jumps */
+function redrawBox(c,box){
+  const i=LES.i, s=c.steps[i], k=box.dataset.k;
+  const html=k[0]==="g"?guessHTML(s,i):taskHTML(c,i,+k.split("_")[1],s.tasks[+k.split("_")[1]]);
+  const tmp=document.createElement("div"); tmp.innerHTML=html; const nb=tmp.firstChild;
+  box.replaceWith(nb); wireBox(c,nb); wireSpk(nb); return nb;
+}
+function wireSpk(root){ if(typeof wireSpeakers==="function")wireSpeakers(root); }
+function wireBox(c,box){
+  const k=box.dataset.k, t=box.dataset.t;
+  const get=()=>LES.st[k]||(LES.st[k]={});
+  if(t==="mcq")box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const st=get(); if(st.done)return; st.p=+b.dataset.o;
+    box.querySelectorAll(".opt").forEach(x=>x.classList.toggle("picked",x===b));
+    const ck=box.querySelector(".lchk"); if(ck)ck.classList.remove("dim");
+  });
+  if(t==="build"){
+    box.querySelectorAll(".bpool .btile").forEach(b=>b.onclick=()=>{
+      const st=get(); st.pick=st.pick||[]; const x=+b.dataset.x;
+      if(!st.pick.includes(x))st.pick.push(x); redrawBox(c,box);
+    });
+    box.querySelectorAll(".bline .btile").forEach(b=>b.onclick=()=>{
+      const st=get(); if(st.done)return; st.pick.splice(+b.dataset.pi,1); redrawBox(c,box);
+    });
+  }
+  if(t==="find")box.querySelectorAll(".ftok").forEach(w=>w.onclick=()=>{
+    const st=get(); if(st.done)return; st.sel=st.sel||[]; const id=+w.dataset.w;
+    const on=!st.sel.includes(id);
+    st.sel=on?st.sel.concat(id):st.sel.filter(x=>x!==id);
+    w.classList.toggle("sel",on);
+    const ck=box.querySelector(".lchk"); if(ck)ck.classList.toggle("dim",!st.sel.length);
+  });
+  const ck=box.querySelector(".lchk");
+  if(ck)ck.onclick=()=>{
+    const st=get();
+    const empty=t==="mcq"?st.p==null:t==="build"?!(st.pick||[]).length:!(st.sel||[]).length;
+    if(empty){toast(T(t==="mcq"?"t_pick":"l_pick_first"));return}
+    st.done=true; redrawBox(c,box);
+    if(k[0]==="g"){
+      const i=LES.i, s=c.steps[i], body=document.getElementById("lbody");
+      body.innerHTML=bodyHTML(c,s,i);
+      body.querySelectorAll(".lq").forEach(b=>wireBox(c,b)); wireSpk(body);
+      document.getElementById("lnavw").innerHTML=navHTML(c,i,c.steps.length); wireNav(c);
+    }
+  };
+}
 
 function secRules(c){
   if(!c.steps)return secRulesFlat(c);
@@ -4191,7 +4262,7 @@ function secRules(c){
 
   if(i>=n){
     markSec(c,"rules");
-    h+='<h3 class="lh">'+esc(T("l_sheet_h"))+'</h3>'+(VIS.possGrid&&c.id==="k5"?'<div class="lvis">'+VIS.possGrid()+'</div>':"")+
+    h+='<h3 class="lh">'+esc(T("l_sheet_h"))+'</h3>'+(c.id==="k5"?'<div class="lvis">'+VIS.possGrid()+'</div>':"")+
       '<div class="lsheet">'+(c.sheet||c.rules).map(r=>'<p>'+fmtK(r)+'</p>').join("")+'</div>'+
       (c.sheet?'<details class="lmore"><summary>'+T("l_more")+'</summary><ul class="rules">'+c.rules.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></details>':"")+
       '<div class="lnav"><button class="key" id="lprev">'+T("t_prev")+'</button>'+
@@ -4204,56 +4275,14 @@ function secRules(c){
     return;
   }
 
-  const s=c.steps[i], gk="g"+i, g=LES.st[gk]||{};
+  const s=c.steps[i], g=LES.st["g"+i]||{};
   h+='<h3 class="lh">'+esc(s.h)+'</h3>';
   if(s.hook)h+='<div class="lhook"><span class="lbl">'+T("l_hook")+'</span><div class="lhsv">'+esc(s.hook.sv)+(audioOn()?spk(s.hook.sv,"pspk"):"")+'</div><p>'+esc(s.hook.note)+'</p></div>';
-  const gq=mqOnce(gk,[s.guess.q,s.guess.o,""]);
-  h+='<div class="lq lguess" data-k="'+gk+'" data-t="mcq"><div class="lbl">'+T("l_guess")+'</div><div class="rq">'+esc(gq.q)+'</div>'+
-    (s.guess.hint?'<p class="lhint">'+fmtK(s.guess.hint)+'</p>':"")+
-    optsHTML(gq,g,gq.o.every(o=>o.length<16))+
-    (g.done?'<p class="lgres '+(g.p===gq.a?"ok":"no")+'">'+esc(g.p===gq.a?T("l_guess_ok"):T("l_guess_no",gq.o[gq.a]))+'</p>':chkBtn(gk,g.p==null))+'</div>';
-
-  if(g.done){
-    h+='<div class="lrule">'+fmtK(s.rule)+'</div><div class="lexs">'+
-      s.ex.map(e=>'<div class="lex"><span class="sv">'+fmtK(e.sv)+(audioOn()?spk(plainK(e.sv),"inline"):"")+'</span><span class="en">'+esc(e.en)+'</span></div>').join("")+'</div>';
-    if(s.vis&&VIS[s.vis])h+='<div class="lvis">'+VIS[s.vis]()+'</div>';
-    if(s.why)h+='<p class="lwhy">'+fmtK(s.why)+'</p>';
-    (s.tasks||[]).forEach((tk,ti)=>{h+=taskHTML(c,i,ti,tk)});
-  }
-  h+='<div class="lnav">'+(i>0?'<button class="key" id="lprev">'+T("t_prev")+'</button>':'<span></span>')+
-    (g.done?'<button class="go" id="lnext"><span>'+(i===n-1?T("l_to_sheet"):T("l_next"))+'</span><span class="goarr">→</span></button>':
-      '<button class="linkbtn" id="lnext">'+T("l_skip")+'</button>')+'</div></div>';
+  h+=guessHTML(s,i)+'<div id="lbody">'+(g.done?bodyHTML(c,s,i):"")+'</div>'+
+    '<div class="lnav" id="lnavw">'+navHTML(c,i,n)+'</div></div>';
   V().innerHTML=h; wireBack();
-
-  V().querySelectorAll(".lq").forEach(box=>{
-    const k=box.dataset.k, t=box.dataset.t, tk=k[0]==="g"?null:s.tasks[+k.split("_")[1]];
-    const get=()=>LES.st[k]||(LES.st[k]={});
-    if(t==="mcq")box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-      const st=get(); if(st.done)return; st.p=+b.dataset.o; rerender(c);
-    });
-    if(t==="build"){
-      box.querySelectorAll(".bpool .btile").forEach(b=>b.onclick=()=>{
-        const st=get(); st.pick=st.pick||[]; const x=+b.dataset.x;
-        if(!st.pick.includes(x))st.pick.push(x); rerender(c);
-      });
-      box.querySelectorAll(".bline .btile").forEach(b=>b.onclick=()=>{
-        const st=get(); if(st.done)return; st.pick.splice(+b.dataset.pi,1); rerender(c);
-      });
-    }
-    if(t==="find")box.querySelectorAll(".ftok").forEach(w=>w.onclick=()=>{
-      const st=get(); if(st.done)return; st.sel=st.sel||[]; const id=+w.dataset.w;
-      st.sel=st.sel.includes(id)?st.sel.filter(x=>x!==id):st.sel.concat(id); rerender(c);
-    });
-    const ck=box.querySelector(".lchk");
-    if(ck)ck.onclick=()=>{
-      const st=get();
-      const empty=t==="mcq"?st.p==null:t==="build"?!(st.pick||[]).length:!(st.sel||[]).length;
-      if(empty){toast(T(t==="mcq"?"t_pick":"l_pick_first"));return}
-      st.done=true; rerender(c);
-    };
-  });
-  const pv=document.getElementById("lprev"); if(pv)pv.onclick=()=>{LES.i--;secRules(c);window.scrollTo(0,0)};
-  document.getElementById("lnext").onclick=()=>{LES.i++;secRules(c);window.scrollTo(0,0)};
+  V().querySelectorAll(".lq").forEach(box=>wireBox(c,box));
+  wireNav(c);
 }
 let TAB="hem", SESS=null, OPENMOD=null;
 const V=()=>document.getElementById("view");
