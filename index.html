@@ -81,6 +81,11 @@ input{font:inherit}
 .go.sub:hover{color:var(--tx);filter:none}
 .gohint{font-size:16px;color:var(--tx3);text-align:center;margin-top:9px;font-style:italic}
 .gohint.rep{color:var(--amber)}
+.rvbox{margin-top:26px;text-align:center}
+.go.rvbtn{background:transparent;color:var(--tx);border-color:var(--tx3)}
+.rvdone{color:var(--green);font-size:19px;margin:4px 0 2px}
+.linkbtn.rvmore{display:block;margin:6px auto 0}
+.rvleft{text-align:center;color:var(--tx3);font-style:italic;font-size:16px;margin:14px 0 0}
 
 .sec{font-size:13.5px;color:var(--tx3);letter-spacing:.14em;text-transform:uppercase;margin:28px 0 4px;font-family:"Crimson Text",Georgia,serif}
 
@@ -976,7 +981,7 @@ function T(k,...a){
 function titleOf(o){return lang()==="sv"?o.sv:(o.en||o.sv)}
 function subOf(o){return lang()==="sv"?(o.en||""):(o.sv||"")}
 Object.assign(L.en,{
-l_step:(a,b)=>"step "+a+" of "+b,l_sheet:"cheat sheet",l_sheet_h:"The whole chapter on one page",l_again:"go through the steps again",l_hook:"from the reading",l_try:"have a go",l_next:"next step",l_to_sheet:"to the cheat sheet",pl_play:"play",l_hearpick:"listen, then pick what it means",pl_pause:"pause",pl_pos:"position in the recording",pl_hint:"Tap any sentence to hear just that one.",l_guess:"have a guess",l_guess_ok:"Good guess. Here’s why:",l_guess_no:(x)=>"Not quite, it’s “"+x+"”. Here’s why:",l_build:"build it",l_build_ph:"tap the words in order",l_find:"find it in the reading",l_found_all:"Found them all",l_found:(a,b)=>"You found "+a+" of "+b,l_skip:"skip this step",l_more:"show the full rules",l_pick_first:"Tap something first",
+l_step:(a,b)=>"step "+a+" of "+b,l_sheet:"cheat sheet",l_sheet_h:"The whole chapter on one page",l_again:"go through the steps again",l_hook:"from the reading",l_try:"have a go",l_next:"next step",l_to_sheet:"to the cheat sheet",h_cont:n=>"carry on with chapter "+n,h_next:x=>"next: "+x,rv_today:n=>"today’s review · "+n+" questions",rv_done:"Done for today ✓",rv_more:n=>"keep going · "+n+" more",rv_clear:"Nothing to review right now ✓",rv_today_t:"Today’s review",rv_more_t:"Extra review",rv_left:n=>n+" left that are overdue",pl_play:"play",l_hearpick:"listen, then pick what it means",pl_pause:"pause",pl_pos:"position in the recording",pl_hint:"Tap any sentence to hear just that one.",l_guess:"have a guess",l_guess_ok:"Good guess. Here’s why:",l_guess_no:(x)=>"Not quite, it’s “"+x+"”. Here’s why:",l_build:"build it",l_build_ph:"tap the words in order",l_find:"find it in the reading",l_found_all:"Found them all",l_found:(a,b)=>"You found "+a+" of "+b,l_skip:"skip this step",l_more:"show the full rules",l_pick_first:"Tap something first",
 g_guess:"I guessed",g_guessed:"(guessed)",g_noted:"Noted. It stays where it was and comes back tomorrow.",
 all_ch:"all chapters",
 k_passed_s:"passed",s_left:"Catch-up",s_left_b:"test questions you missed or haven\u2019t seen yet",
@@ -1008,7 +1013,7 @@ pic_ex:"explore",pic_te:"test me",pic_aria:"a drawing you can tap",pic_where:"Va
 pic_from:b=>"from "+b,pic_yes:"Ja!",pic_no:s=>"That’s "+s+". Try again: var är"
 });
 Object.assign(L.sv,{
-l_step:(a,b)=>"steg "+a+" av "+b,l_sheet:"sammanfattning",l_sheet_h:"Hela kapitlet på en sida",l_again:"gå igenom stegen igen",l_hook:"från texten",l_try:"testa",l_next:"nästa steg",l_to_sheet:"till sammanfattningen",pl_play:"spela",l_hearpick:"lyssna och välj vad det betyder",pl_pause:"pausa",pl_pos:"position i inspelningen",pl_hint:"Tryck på en mening för att höra just den.",l_guess:"gissa",l_guess_ok:"Bra gissat. Därför:",l_guess_no:(x)=>"Nästan, det är “"+x+"”. Därför:",l_build:"bygg meningen",l_build_ph:"tryck på orden i ordning",l_find:"hitta i texten",l_found_all:"Du hittade alla",l_found:(a,b)=>"Du hittade "+a+" av "+b,l_skip:"hoppa över steget",l_more:"visa alla regler",l_pick_first:"Välj något först",
+l_step:(a,b)=>"steg "+a+" av "+b,l_sheet:"sammanfattning",l_sheet_h:"Hela kapitlet på en sida",l_again:"gå igenom stegen igen",l_hook:"från texten",l_try:"testa",l_next:"nästa steg",l_to_sheet:"till sammanfattningen",h_cont:n=>"fortsätt med kapitel "+n,h_next:x=>"nästa: "+x,rv_today:n=>"dagens repetition · "+n+" frågor",rv_done:"Klart för i dag ✓",rv_more:n=>"fortsätt · "+n+" till",rv_clear:"Inget att repetera just nu ✓",rv_today_t:"Dagens repetition",rv_more_t:"Extra repetition",rv_left:n=>n+" kvar som är försenade",pl_play:"spela",l_hearpick:"lyssna och välj vad det betyder",pl_pause:"pausa",pl_pos:"position i inspelningen",pl_hint:"Tryck på en mening för att höra just den.",l_guess:"gissa",l_guess_ok:"Bra gissat. Därför:",l_guess_no:(x)=>"Nästan, det är “"+x+"”. Därför:",l_build:"bygg meningen",l_build_ph:"tryck på orden i ordning",l_find:"hitta i texten",l_found_all:"Du hittade alla",l_found:(a,b)=>"Du hittade "+a+" av "+b,l_skip:"hoppa över steget",l_more:"visa alla regler",l_pick_first:"Välj något först",
 g_guess:"jag gissade",g_guessed:"(gissat)",g_noted:"Noterat. Ordet stannar där det var och kommer tillbaka i morgon.",
 all_ch:"alla kapitel",
 k_passed_s:"klart",s_left:"Ikapp",s_left_b:"provfrågor du missade eller inte har sett än",
@@ -5145,9 +5150,12 @@ function viewHem(){
     '<div class="herosub">'+esc(T("hero_sub",doneN,mods.length,words))+'</div>'+
     '<div class="mdots">'+dots+'</div></div></div>';
 
-  let next='<button class="go" id="goBtn"><span>'+T("go")+'</span><span class="goarr">→</span></button>'+
-    '<div class="gohint">'+esc(n.label)+' · '+esc(n.why)+'</div>'+
-    (d?'<div class="gohint rep">'+d+' att repetera</div>':"");
+  const ct=contTarget(), dn=dailyDone();
+  let next=(ct?'<button class="go" id="goBtn"><span>'+T("h_cont",ct.c.n)+'</span><span class="goarr">→</span></button>'+
+    '<div class="gohint">'+esc(titleOf(ct.c))+' · '+esc(T("h_next",secName(ct.sec)))+'</div>':"")+
+    '<div class="rvbox">'+(!d?'<div class="rvdone">'+T("rv_clear")+'</div>':
+      !dn?'<button class="go'+(ct?' rvbtn':'')+'" id="rvBtn"><span>'+T("rv_today",Math.min(DAILY,d))+'</span><span class="goarr">→</span></button>':
+      '<div class="rvdone">'+T("rv_done")+'</div><button class="linkbtn rvmore" id="rvMore">'+T("rv_more",Math.min(DAILY,d))+'</button>')+'</div>';
 
   const groups=[];
   ["A1","A2","B1"].forEach(lv=>(CANDO[lv]||[]).forEach(g=>groups.push({g,lv})));
@@ -5206,7 +5214,9 @@ function viewHem(){
   V().innerHTML='<div class="fadein">'+head+'<div class="pad">'+next+body+lv2+setts+
     '<div class="comingcard"><div class="grpic" style="--c:var(--h-violet);--cs:var(--hs-violet)">'+ico("sun")+'</div>'+
     '<div><b>'+T("coming_t")+'</b><p>'+esc(T("coming_b"))+'</p></div></div></div></div>';
-  document.getElementById("goBtn").onclick=()=>startNext();
+  const gb=document.getElementById("goBtn"); if(gb)gb.onclick=()=>goCont(contTarget());
+  const rb=document.getElementById("rvBtn"); if(rb)rb.onclick=()=>startDaily(false);
+  const rm=document.getElementById("rvMore"); if(rm)rm.onclick=()=>startDaily(true);
   const fg=document.getElementById("fixgo");
   if(fg)fg.onclick=()=>startFix();
   V().querySelectorAll("[data-grp]").forEach(b=>b.onclick=()=>{const i=+b.dataset.grp;OPENG=OPENG===i?-1:i;viewHem()});
@@ -5336,10 +5346,28 @@ function startFix(){
   SESS={q:w.map(buildQ),i:0,right:0,wrong:0,miss:[],title:T("sec_fix")};render();
 }
 function startNext(){
-  if(weakItems().length>=6)return startFix();
-  const n=nextUp();
-  if(n.kind==="module")return openChapter(n.m);
-  startReview(n.n);
+  const t=contTarget(); if(t)return goCont(t);
+  startDaily(dailyDone());
+}
+/* where "continue" takes you: the chapter you're in, at the next section you haven't finished */
+function contTarget(){
+  const last=S.lastch&&mod(S.lastch);
+  const c=(last&&!modDone(last))?last:(CH.find(m=>modStarted(m)&&!modDone(m))||CH.find(m=>!modDone(m)));
+  if(!c)return null;
+  const cs=chState(c);
+  const sec=!readDone(c)?"read":wordsPc(c)<0.999?"words":!cs.rules?"rules":practicePc(c)<0.999?"practice":!cs.norden?"norden":"test";
+  return {c:c,sec:sec};
+}
+function secName(k){return T({read:"s_read",words:"s_words",rules:"s_rules",practice:"s_practice",norden:"s_norden",test:"s_test"}[k])}
+function goCont(t){ if(!t)return go("kurs"); if(t.sec==="practice")return startPractice(t.c); openChapter(t.c,t.sec) }
+/* today's review: a fixed daily amount, most overdue first; anything after that is a bonus */
+const DAILY=15;
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function dailyDone(){return !!(S.daily&&S.daily.d===todayKey()&&S.daily.done)}
+function startDaily(bonus){
+  const d=due().sort((a,b)=>rec(a.id).due-rec(b.id).due).slice(0,DAILY);
+  if(!d.length){toast(T("t_nothing"));return}
+  SESS={q:d.map(buildQ),i:0,right:0,wrong:0,miss:[],title:bonus?T("rv_more_t"):T("rv_today_t"),kind:"daily",bonus:!!bonus};render();window.scrollTo(0,0);
 }
 function startReview(n){
   const d=shuffle(due()).slice(0,n||10);
@@ -5572,16 +5600,23 @@ function renderDone(){
         (x.why?'<div class="misswhy">'+esc(x.why)+'</div>':"")+'</div>';
     });
   } else if(t) h+='<div class="fincard ok"><b>'+T("d_clean")+'</b><p>'+T("d_clean_b")+'</p></div>';
-  h+='<button class="go" id="again"><span>'+(SESS.kind==="practice"||SESS.kind==="words"||SESS.kind==="left"?T("d_more"):SESS.kind==="read"?T("d_reread"):T("go"))+'</span><span class="goarr">→</span></button>'+
+  if(SESS.kind==="daily"){
+    S.daily={d:todayKey(),done:true}; save();
+    const left=due().length;
+    h+='<p class="rvleft">'+(left?T("rv_left",left):T("rv_clear"))+'</p>';
+  }
+  h+='<button class="go" id="again"><span>'+(SESS.kind==="daily"?T("rv_more",Math.min(DAILY,due().length)):SESS.kind==="practice"||SESS.kind==="words"||SESS.kind==="left"?T("d_more"):SESS.kind==="read"?T("d_reread"):T("go"))+'</span><span class="goarr">→</span></button>'+
      '<button class="go sub" id="home">'+(SESS.mid?T("t_tochapter"):T("back"))+'</button></div></div>';
   V().innerHTML=h;
   const back=SESS.mid?mod(SESS.mid):null;
   const kind=SESS.kind;
-  document.getElementById("again").onclick=()=>{SESS=null;
+  const ag=document.getElementById("again"); if(kind==="daily"&&!due().length)ag.style.display="none";
+  ag.onclick=()=>{SESS=null;
     if(back&&kind==="practice")return startPractice(back);
     if(back&&kind==="words")return startWords(back);
     if(back&&kind==="left")return leftovers(back).length?startLeftovers(back):openChapter(back);
     if(back&&kind==="read")return openChapter(back,"read");
+    if(kind==="daily")return startDaily(true);
     startNext()};
   document.getElementById("home").onclick=()=>{if(back){SESS=null;openChapter(back)}else go("hem")};
   applyUpdate();
