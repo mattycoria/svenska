@@ -5320,9 +5320,13 @@ function buildQ(it){
     const v=m.vocab[it.i], s=strength(it.id);
     if(s>=2&&Math.random()<typingRate()) q={t:"type",en:v[1],sv:v[0],id:it.id,mid:it.mid,vocab:true};
     else{
-      const pool=CH.flatMap(x=>x.vocab).filter(x=>x[1]!==v[1]);
-      const opts=shuffle([v[1]].concat(shuffle(pool).slice(0,3).map(x=>x[1])));
-      q={t:"choice",q:v[0],o:opts,a:opts.indexOf(v[1]),why:v[0]+" means "+v[1]+".",id:it.id,mid:it.mid,vocab:true};
+      /* options with no bracketed hints, all the same kind of word, so nothing gives it away */
+      const ans=glossBare(v[1]), kind=wordKind((TAGS[v[0]]||[])[0]), seen=new Set([ans.toLowerCase()]), wrong=[];
+      const pick=pool=>shuffle(pool).forEach(x=>{const g=glossBare(x[1]);if(wrong.length<3&&g&&!seen.has(g.toLowerCase())){seen.add(g.toLowerCase());wrong.push(g)}});
+      const all=CH.flatMap(x=>x.vocab).filter(x=>x[0]!==v[0]);
+      pick(all.filter(x=>wordKind((TAGS[x[0]]||[])[0])===kind)); if(wrong.length<3)pick(all);
+      const opts=shuffle([ans].concat(wrong));
+      q={t:"choice",q:v[0],o:opts,a:opts.indexOf(ans),why:v[0]+" means "+v[1]+".",id:it.id,mid:it.mid,vocab:true};
     }
   }
   if(q.t==="type"&&!q.vocab&&Math.random()>typingRate())q=toTiles(q);
@@ -5345,6 +5349,8 @@ function startFix(){
   if(!w.length){toast(T("t_nothing"));return}
   SESS={q:w.map(buildQ),i:0,right:0,wrong:0,miss:[],title:T("sec_fix")};render();
 }
+function glossBare(s){return String(s).replace(/\s*\([^)]*\)/g,"").trim()}
+function wordKind(p){return ({noun:"n",verb:"v",adjective:"a",number:"num",phrase:"ph"})[p]||"small"}
 function startNext(){
   const t=contTarget(); if(t)return goCont(t);
   startDaily(dailyDone());

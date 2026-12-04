@@ -1,4 +1,4 @@
-const CACHE="svenska-20261204150012";
+const CACHE="svenska-20261204150523";
 const AUD="svenska-audio-1";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(ASSETS.map(a=>c.add(a)))).then(()=>self.skipWaiting()))});
