@@ -2524,6 +2524,44 @@ q:[["“I have a headache.”",["Jag har ont i huvudet.","Jag har ont på huvude
 ["Hur många dagar föräldraledighet får svenska föräldrar per barn?",["480","48","180","365"],"480 days, shared."],
 ["Vad är en lattepappa?",["En pappa som är föräldraledig","En pappa som jobbar på kafé","En pappa som inte dricker kaffe","En farfar"],"A father on parental leave."]]}
 });
+CH.find(c=>c.id==="k11").steps=[
+{h:"Ont i: a pain in",
+guess:{q:"“I’ve got a sore throat.”",o:["Jag har ont i halsen.","Jag har ont i min hals."]},
+rule:"Ont i means a pain in, and the body part takes its “the” ending.",
+ex:[{sv:"Jag har ont i halsen.",en:"sore throat"},{sv:"Jag har ont i ryggen.",en:"bad back"},{sv:"Det gör ont.",en:"it hurts"}],
+why:"Swedish says the throat, not my throat. Hon bröt armen is she broke her arm.",
+tasks:[{t:"find",paras:[0],words:["ont"],prompt:"Tap every ont.",why:"Three: ont i halsen, ont i öronen, det gör ont."},
+{t:"build",prompt:"I’ve got a headache.",tiles:["Jag","har","ont","i","huvudet","mitt","huvud"],ans:["Jag","har","ont","i","huvudet"],why:"The head, not my head: huvudet."}]},
+
+{h:"Må: how you are",
+guess:{q:"“How are you?”",o:["Hur mår du?","Hur är du?"]},
+rule:"Må is how you are, in health or mood.",
+ex:[{sv:"Hur mår du?",en:"how are you?"},{sv:"Jag mår bra.",en:"I’m well"},{sv:"Jag mår dåligt.",en:"I feel unwell"}],
+why:"Hur är du? would ask what kind of person you are.",
+tasks:[{t:"find",paras:[0],words:["mår"],prompt:"Tap every mår.",why:"Two: the doctor’s Hur mår du?, and om du inte mår bättre."},
+{t:"mcq",q:["“I’m not feeling well.”",["Jag mår inte bra.","Jag är inte bra.","Jag har inte bra."],"Må is how you feel."]}]},
+
+{h:"Känna sig: to feel",
+guess:{q:"“I feel ill.”",o:["Jag känner mig sjuk.","Jag känner sjuk."]},
+rule:"Känna sig is to feel, and it needs mig, dig, sig and so on.",
+ex:[{sv:"{own:Jag} känner {own:mig} sjuk.",en:"I feel ill"},{sv:"{own:Han} känner {own:sig} trött.",en:"he feels tired"},{sv:"{own:Vi} känner {own:oss} glada.",en:"we feel happy"}],
+why:"Mig, dig, sig, oss, er, sig: the feeling points back at the person.",
+tasks:[{t:"mcq",q:["Känner du ___ bättre?",["dig","du","sig"],"Points back to du, so {own:dig}."]},
+{t:"mcq",q:["Hon känner ___ trött.",["sig","henne","hon"],"Points back to hon, so {own:sig}."]}]},
+
+{h:"A cold and a temperature",
+guess:{q:"“I’ve got a cold.”",o:["Jag är förkyld.","Jag har förkyld."]},
+rule:"Jag är förkyld is I’ve got a cold. Jag har feber is I’ve got a temperature.",
+ex:[{sv:"Jag är förkyld.",en:"I’ve got a cold"},{sv:"Jag har feber.",en:"I’ve got a temperature"},{sv:"Jag hostar.",en:"I’m coughing"}],
+why:"Body plurals worth knowing: öra → öron, öga → ögon, tand → tänder.",
+tasks:[{t:"mcq",q:["ett öra → två ___",["öron","örar","öran"],"One of the odd ones: {pl:öron}."]},
+{t:"build",prompt:"I’ve got a temperature.",tiles:["Jag","har","feber","är"],ans:["Jag","har","feber"],why:"Feber goes with har."}]}
+];
+CH.find(c=>c.id==="k11").sheet=[
+"Ont i = a pain in: Jag har ont i halsen. Det gör ont = it hurts.",
+"Body parts take the “the” ending, not min: Hon bröt armen.",
+"Hur mår du? Jag mår bra.",
+"Känna sig needs {own:mig}, {own:dig}, {own:sig}: Jag känner mig sjuk. Förkyld = a cold."];
 CH.push({id:"k12",n:12,sv:"Dåtid, del ett",en:"The past, part one",sub:"regular verbs: -ade, -de, -te and -dde",cando:["c13","c14"],
 read:{t:"Gustav Vasa och vägen till Mora",
 sv:"I november 1520 avrättade den danske kungen Kristian II ungefär åttio män i Stockholm. Det kallas Stockholms blodbad. En av dem var Gustav Erikssons pappa. Gustav själv klarade sig och flydde till Dalarna.\n\nI Mora pratade han med bönderna. Han ville att de skulle kämpa mot danskarna, men de lyssnade inte. Gustav fortsatte därför mot Norge, på skidor, mitt i vintern. Sedan ändrade bönderna sig. De skickade två skidåkare efter honom, och i Sälen hann de ifatt honom. Så säger i alla fall berättelsen.\n\nNu följde bönderna i Dalarna Gustav. Kriget varade i två år. Den sjätte juni 1523 valde riksdagen honom till kung. Han stängde klostren, tog kyrkans pengar och byggde upp en stark stat. Han regerade i trettiosju år.\n\nI dag åker tusentals människor Vasaloppet varje år, nio mil från Sälen till Mora. Det första loppet gick 1922.",
@@ -2629,6 +2667,41 @@ q:[["Vi ___ i Bilbao i två år. (bo)",["bodde","bodda","bott","boade"],"Short v
 ["Vad tog Gustav Vasa från kyrkan?",["Mark och pengar","Kronan","Skidorna","Ingenting"],"Land and silver."],
 ["Vilket år kördes det första Vasaloppet?",["1922","1523","1520","1944"],"1922."]]}
 });
+CH.find(c=>c.id==="k12").steps=[
+{h:"-ar verbs: -ade",
+guess:{q:"“He talked to the farmers.”",hint:"To talk is prata: han pratar.",o:["Han pratade med bönderna.","Han pratte med bönderna."]},
+rule:"Verbs ending in -ar add -ade.",
+ex:[{sv:"pratar → pratade",en:"talked"},{sv:"flyttar → flyttade",en:"moved"},{sv:"lyssnar → lyssnade",en:"listened"}],
+why:"The biggest group, and the easiest. Same form for everyone: jag pratade, de pratade.",
+tasks:[{t:"find",paras:[1],words:["pratade","lyssnade","ändrade","skickade"],prompt:"Tap the past verbs ending in -ade.",why:"Four: pratade, lyssnade, ändrade, skickade."}]},
+
+{h:"-er verbs: -de or -te",
+guess:{q:"“He closed the monasteries.”",hint:"To close is stänga: han stänger.",o:["Han stängde klostren.","Han stängade klostren."]},
+rule:"-er verbs usually take -de. If the stem ends in k, p, s, t or x, it’s -te.",
+ex:[{sv:"stänger → stängde",en:"closed"},{sv:"bygger → byggde",en:"built"},{sv:"köper → köpte",en:"bought"}],
+why:"Say köpde out loud and the d turns into a t anyway. That’s all the rule is.",
+tasks:[{t:"find",paras:[2],words:["följde","stängde","byggde"],prompt:"Tap the past verbs ending in -de.",why:"Three: följde, stängde, byggde."},
+{t:"mcq",q:["Hon ___ en ny dator i går. (köpa)",["köpte","köpde","köpade"],"Köp ends in p, so -te."]}]},
+
+{h:"Short verbs: -dde",
+guess:{q:"“We lived in Bilbao.”",hint:"To live is bo: vi bor.",o:["Vi bodde i Bilbao.","Vi bode i Bilbao."]},
+rule:"Short verbs ending in a vowel take -dde.",
+ex:[{sv:"bor → bodde",en:"lived"},{sv:"tror → trodde",en:"believed"},{sv:"når → nådde",en:"reached"}],
+why:"A time word at the front still pushes the verb into slot two: I går ringde jag mamma.",
+tasks:[{t:"mcq",q:["Jag ___ att det var sant. (tro)",["trodde","trode","troade"],"Short verb ending in a vowel, so -dde."]}]},
+
+{h:"Finished time: no har",
+guess:{q:"“I moved here last year.”",o:["Jag flyttade hit förra året.","Jag har flyttat hit förra året."]},
+rule:"With a finished time, use the past, not har.",
+ex:[{sv:"i går",en:"yesterday"},{sv:"förra veckan",en:"last week"},{sv:"för två år sedan",en:"two years ago"}],
+why:"I somras is last summer, i höstas last autumn. Both are finished, so plain past.",
+tasks:[{t:"build",prompt:"Yesterday I rang mum.",tiles:["I","går","ringde","jag","mamma","har"],ans:["I","går","ringde","jag","mamma"],why:"A finished time, so ringde. And i går takes slot one, so jag comes after the verb."}]}
+];
+CH.find(c=>c.id==="k12").sheet=[
+"-ar verbs: -ade. pratade, flyttade.",
+"-er verbs: -de (stängde), or -te after k, p, s, t, x (köpte).",
+"Short verbs in a vowel: -dde. bodde, trodde.",
+"Finished time = plain past, no har: Jag flyttade hit förra året."];
 CH.push({id:"k13",n:13,sv:"Dåtid, del två",en:"The past, part two",sub:"the strong verbs: gick, kom, tog, såg",cando:["c13","c14"],
 read:{t:"Vinterkriget",
 sv:"Den trettionde november 1939 gick Sovjetunionen in i Finland. Stalin trodde att kriget skulle vara över på några veckor. Det blev inte så.\n\nVintern var mycket kall. Ibland var det fyrtio grader kallt. De finska soldaterna åkte skidor genom skogarna och hade vita kläder, så fienden såg dem inte. De kände skogen och klarade kylan. Många av de sovjetiska soldaterna kom från varmare delar av landet, och många frös ihjäl.\n\nFinland fick hjälp från Sverige, men den svenska armén stannade hemma. Omkring åttatusen svenskar reste dit som frivilliga. Sverige skickade också vapen, pengar och kläder, och många finska barn kom till Sverige.\n\nKriget tog slut den trettonde mars 1940. Finland förlorade en stor del av Karelen, och fyrahundratusen människor gick från sina hem. Men landet blev aldrig ockuperat.",
@@ -2732,6 +2805,36 @@ q:[["Vi ___ på bio i går. (gå)",["gick","gådde","gått","gåde"],"Gick."],
 ["Var kommer namnet molotovcocktail ifrån?",["Från vinterkriget i Finland","Från Ryssland 1812","Från Spanien","Från en bar i Stockholm"],"Finnish soldiers named it."],
 ["Vad heter kriget mellan Finland och Sovjetunionen 1941–1944?",["Fortsättningskriget","Vinterkriget","Trettioåriga kriget","Kalla kriget"],"The Continuation War."]]}
 });
+CH.find(c=>c.id==="k13").steps=[
+{h:"The vowel changes",
+guess:{q:"“She wrote a letter.”",hint:"To write is skriva.",o:["Hon skrev ett brev.","Hon skrivde ett brev."]},
+rule:"Strong verbs change their vowel and add no ending.",
+ex:[{sv:"skriva → skrev",en:"wrote"},{sv:"dricka → drack",en:"drank"},{sv:"springa → sprang",en:"ran"}],
+why:"An i often turns into e (skrev, blev) or into a (drack, hann). Like English write, wrote.",
+tasks:[{t:"mcq",q:["Vi ___ kaffe på morgonen. (dricka)",["drack","drickade","dreck"],"I to a: drack."]},
+{t:"mcq",q:["Det ___ kallt. (bli)",["blev","blidde","blav"],"I to e: blev."]}]},
+
+{h:"The big ten",
+guess:{q:"“I went home.”",o:["Jag gick hem.","Jag gådde hem."]},
+rule:"The most common verbs are simply irregular. Learn them as a set.",
+ex:[{sv:"var, hade, gick, kom",en:"was, had, went, came"},{sv:"gjorde, sa, fick, såg",en:"did, said, got, saw"},{sv:"tog, gav",en:"took, gave"}],
+why:"Same form for everyone: jag gick, de gick.",
+tasks:[{t:"find",paras:[1],words:["var","hade","såg","kom"],prompt:"Tap var, hade, såg and kom.",why:"Five: var twice, hade, såg, kom."},
+{t:"build",prompt:"They came from Sweden.",tiles:["De","kom","från","Sverige","kommade"],ans:["De","kom","från","Sverige"],why:"Komma is one of the big ten: kom."}]},
+
+{h:"Half irregular",
+guess:{q:"“He sold the car.”",hint:"To sell is sälja.",o:["Han sålde bilen.","Han säljde bilen."]},
+rule:"Some verbs take a normal ending but change their vowel too.",
+ex:[{sv:"sälja → sålde",en:"sold"},{sv:"välja → valde",en:"chose"},{sv:"veta → visste",en:"knew"}],
+why:"Säga is written sade in formal text, but said, and usually written, sa.",
+tasks:[{t:"mcq",q:["Riksdagen ___ honom till kung. (välja)",["valde","väljde","välde"],"Välja → valde."]},
+{t:"mcq",q:["Jag ___ inte det! (veta)",["visste","vette","vetade"],"Veta → visste."]}]}
+];
+CH.find(c=>c.id==="k13").sheet=[
+"Strong verbs change the vowel, no ending: skrev, drack, sprang.",
+"The big ten: var, hade, gick, kom, gjorde, sa, fick, såg, tog, gav.",
+"Half irregular: sålde, valde, gjorde, visste.",
+"Same form for everyone: jag gick, de gick."];
 CH.push({id:"k14",n:14,sv:"Saker som har hänt",en:"Things that have happened",sub:"har plus the supine: har gjort, har varit",cando:["c15"],
 read:{t:"Sveriges och Finlands väg in i Nato",
 sv:"Mycket har förändrats sedan 2022. Sverige och Finland har gått med i Nato. Det har länge varit en het fråga i båda länderna, och länge sa de flesta nej.\n\nFinland har en lång gräns mot Ryssland, ungefär 1 340 kilometer. Landet har haft värnplikt hela tiden och har en av Europas största reserver. När Ryssland anföll Ukraina ändrade de flesta finländare snabbt åsikt.\n\nSverige har inte varit i krig sedan 1814 och har länge varit alliansfritt. Men de senaste åren har Sverige satsat mer på försvaret igen. Värnplikten har kommit tillbaka och Gotland har fått soldater igen.\n\nHar det blivit tryggare? Många tycker det. Andra är oroliga för att Östersjön har blivit en spänd region. Men en sak är säker: Sverige och Finland har aldrig stått så nära varandra som nu.",
@@ -2836,6 +2939,35 @@ q:[["Jag har ___ här i två år. (bo)",["bott","bodde","bodd","boat"],"Short ve
 ["Vad menar man med “finlandisering”?",["Att vara försiktig för att inte reta en mäktig granne","Att lära sig finska","Att flytta till Finland","Att bygga bastur"],"The Cold War policy of not provoking Moscow."],
 ["Varför ändrade många finländare åsikt om Nato?",["Ryssland anföll Ukraina","Sverige bad dem","Det blev billigare","EU krävde det"],"The full-scale invasion of February 2022."]]}
 });
+CH.find(c=>c.id==="k14").steps=[
+{h:"Har plus the supine",
+guess:{q:"“I have eaten.”",o:["Jag har ätit.","Jag har ätat."]},
+rule:"“Have done” is har plus a special form called the supine.",
+ex:[{sv:"Jag har pratat.",en:"-ar verbs: -at"},{sv:"Jag har köpt den.",en:"-er verbs: -t"},{sv:"Hon har bott här i två år.",en:"short verbs: -tt"}],
+why:"You already know the past. The supine looks a lot like it: pratade, pratat. köpte, köpt.",
+tasks:[{t:"find",paras:[0],words:["har"],prompt:"Tap every har.",why:"Three, and each has a supine after it: förändrats, gått, varit."}]},
+
+{h:"Strong verbs: mostly -it",
+guess:{q:"“I have written.”",o:["Jag har skrivit.","Jag har skrevit."]},
+rule:"Strong verbs mostly end in -it. A few common ones are short.",
+ex:[{sv:"skrivit, druckit, tagit",en:"written, drunk, taken"},{sv:"gått, sett, fått",en:"gone, seen, got"},{sv:"gjort, sagt, haft",en:"done, said, had"}],
+why:"The short ones come up all the time, so they’re worth learning by heart.",
+tasks:[{t:"find",paras:[2],words:["varit","satsat","kommit","fått"],prompt:"Tap the supines: the verb forms after har.",why:"Five: varit twice, satsat, kommit, fått."},
+{t:"mcq",q:["De har redan ___. (gå)",["gått","gåt","gick"],"Gå → gått."]}]},
+
+{h:"Up to now, or finished?",
+guess:{q:"“I was in Kiruna in 2019.”",o:["Jag var i Kiruna 2019.","Jag har varit i Kiruna 2019."]},
+rule:"Har is for things up to now. With a finished time, use the plain past.",
+ex:[{sv:"Har du någonsin varit i Kiruna?",en:"have you ever been"},{sv:"Jag var i Kiruna 2019.",en:"a finished time"},{sv:"Jag hade redan ätit.",en:"I had already eaten"}],
+why:"Inte and the small words go between har and the supine: Jag har inte sett den.",
+tasks:[{t:"build",prompt:"I haven’t seen it.",tiles:["Jag","har","inte","sett","den","såg"],ans:["Jag","har","inte","sett","den"],why:"Inte goes between har and sett."},
+{t:"mcq",q:["Har du ___ varit i Lappland? (ever)",["någonsin","aldrig","redan"],"Ever is någonsin."]}]}
+];
+CH.find(c=>c.id==="k14").sheet=[
+"Har + supine: pratat, köpt, bott.",
+"Strong verbs: -it (skrivit, ätit). Short ones: gått, sett, fått, gjort, sagt, haft.",
+"Up to now: har. Finished time: plain past. Jag var där 2019.",
+"Hade + supine = had done. Inte between har and the supine."];
 CH.push({id:"k15",n:15,sv:"Kan, måste, bör",en:"Can, must, should",sub:"modal verbs, and the trap in får inte",cando:["c17","c18"],
 read:{t:"Om krisen kommer",
 sv:"I november 2024 fick alla hushåll i Sverige en broschyr från staten. Den heter Om krisen eller kriget kommer. Den förklarar vad man ska göra om något allvarligt händer.\n\nMan bör ha mat och vatten hemma för minst en vecka. Man måste kunna hålla sig varm om elen försvinner, så man bör ha filtar och varma kläder. Man ska också ha en radio som går på batteri, så att man kan få information.\n\nOm du hör signalen Viktigt meddelande ska du gå inomhus och lyssna på radio. Du ska inte lita på allt du läser på nätet. Falsk information kan sprida sig snabbt.\n\nAlla i Sverige som är mellan sexton och sjuttio år kan behöva hjälpa till om det blir krig. Det kallas totalförsvarsplikt. Broschyren är tydlig: ”Om Sverige blir angripet kommer vi aldrig att ge upp.”",
@@ -2938,6 +3070,36 @@ q:[["Jag ___ simma. (can)",["kan","kunna","kan att","kunde att"],"Kan, then the 
 ["Vad har Helsingfors under jorden?",["Skyddsrum för fler än alla som bor i staden","Ett tåg till Stockholm","En gammal kyrka","Ingenting"],"Shelters, many used as sports halls in peacetime."],
 ["När kom den första broschyren Om kriget kommer?",["1943","2018","1961","1814"],"1943, during the Second World War."]]}
 });
+CH.find(c=>c.id==="k15").steps=[
+{h:"No att after kan, vill, måste",
+guess:{q:"“I want to go home.”",o:["Jag vill åka hem.","Jag vill att åka hem."]},
+rule:"After kan, vill, ska, måste, får and bör, the next verb is plain, with no att.",
+ex:[{sv:"Jag kan simma.",en:"I can swim"},{sv:"Jag vill åka hem.",en:"I want to go home"},{sv:"Jag måste gå nu.",en:"I must go now"}],
+why:"Inte goes after the first one: Jag kan inte komma.",
+tasks:[{t:"find",paras:[1],words:["bör","måste","ska","kan"],prompt:"Tap bör, måste, ska and kan.",why:"Five, each followed by a plain verb: ha, kunna, ha, ha, få."},
+{t:"build",prompt:"I can’t come.",tiles:["Jag","kan","inte","komma","att"],ans:["Jag","kan","inte","komma"],why:"No att after kan, and inte straight after it."}]},
+
+{h:"The trap: får inte",
+guess:{q:"“You mustn’t smoke here.”",o:["Du får inte röka här.","Du måste inte röka här."]},
+rule:"Får inte means must not. Behöver inte means don’t have to.",
+ex:[{sv:"Du får inte röka här.",en:"you must not"},{sv:"Du behöver inte komma.",en:"you don’t have to"},{sv:"Får jag sitta här?",en:"may I?"}],
+why:"Måste inte sounds like “must not”, but it isn’t. For that, Swedish uses får inte.",
+tasks:[{t:"mcq",q:["“You don’t need to bring anything.”",["Du behöver inte ta med något.","Du får inte ta med något.","Du måste ta med något."],"Don’t have to is behöver inte."]},
+{t:"mcq",q:["“You can’t park here.” (not allowed)",["Du får inte parkera här.","Du behöver inte parkera här.","Du måste inte parkera här."],"Not allowed is får inte."]}]},
+
+{h:"Should, and the past",
+guess:{q:"“Yesterday I couldn’t come.”",o:["I går kunde jag inte komma.","I går kan jag inte komma."]},
+rule:"The past forms are kunde, ville, skulle, fick and borde. Måste stays the same.",
+ex:[{sv:"Jag kunde inte komma.",en:"I couldn’t come"},{sv:"Hon ville stanna.",en:"she wanted to stay"},{sv:"Man bör ha vatten hemma.",en:"you should have water"}],
+why:"Bör is should. Brukar means usually: Jag brukar äta klockan tolv.",
+tasks:[{t:"mcq",q:["“I usually cycle.”",["Jag brukar cykla.","Jag bör cykla.","Jag cyklar brukar."],"Usually is brukar."]},
+{t:"mcq",q:["Hon ___ inte sova i natt. (couldn’t)",["kunde","kan","kunnat"],"Past of kan: kunde."]}]}
+];
+CH.find(c=>c.id==="k15").sheet=[
+"Kan, vill, ska, måste, får, bör + plain verb, no att: Jag vill åka hem.",
+"Får inte = must not. Behöver inte = don’t have to.",
+"Past: kunde, ville, skulle, fick, borde. Måste stays måste.",
+"Bör = should. Brukar = usually."];
 CH.push({id:"k16",n:16,sv:"Bisatser",en:"The clause that flips the rule",sub:"att, som, när, eftersom, and inte before the verb",cando:["c16","c3"],
 read:{t:"Svenska i Finland",
 sv:"Många tror att alla i Finland talar finska. Det stämmer inte riktigt. Svenska är ett av Finlands två officiella språk, fast bara ungefär fem procent har svenska som modersmål.\n\nDe flesta finlandssvenskar bor längs kusten, i städer som Vasa, Jakobstad och Ekenäs, och på Åland. Eftersom svenska är ett officiellt språk, har de rätt att gå i svensk skola och prata svenska med myndigheterna. Det finns till och med finlandssvenskar som inte talar finska alls.\n\nNästan alla finska elever läser svenska i skolan. Det kallas ibland tvångssvenska. Många tycker att det är bra, eftersom Finland har starka band till Sverige och Norden. Andra säger att eleverna hellre borde läsa ryska eller kinesiska, som de kanske har mer nytta av.\n\nNär en finländare och en svensk träffas, pratar de ofta engelska. Det är synd, tycker många, eftersom de flesta finländare faktiskt kan en del svenska. Om man vill prata svenska i Helsingfors, kan man nästan alltid göra det. Men man ska inte bli förvånad om svaret kommer på engelska.",
@@ -3036,6 +3198,35 @@ q:[["Jag vet att han ___.",["inte röker","röker inte","inte röka","röka inte
 ["Vilket språk pratar finländare och svenskar ofta med varandra?",["Engelska","Ryska","Tyska","Danska"],"Often English, sadly."],
 ["Vad betyder det finlandssvenska ordet “kiva”?",["nice","cold","quickly","no thanks"],"Kiva, nice, from Finnish."]]}
 });
+CH.find(c=>c.id==="k16").steps=[
+{h:"Inte before the verb",
+guess:{q:"“I think that he isn’t coming.”",o:["Jag tror att han inte kommer.","Jag tror att han kommer inte."]},
+rule:"After att, som, när, om and eftersom: the person, then inte, then the verb.",
+ex:[{sv:"…att han inte kommer.",en:"that he isn’t coming"},{sv:"…som inte talar finska.",en:"who don’t speak Finnish"},{sv:"…eftersom hon redan har ätit.",en:"because she’s already eaten"}],
+why:"Swedish learners remember it as BIFF: in a bisats, inte goes before the verb. Aldrig, alltid and redan do the same.",
+tasks:[{t:"build",prompt:"I know that she isn’t coming.",tiles:["Jag","vet","att","hon","inte","kommer"],ans:["Jag","vet","att","hon","inte","kommer"],why:"After att: hon, then inte, then kommer."},
+{t:"mcq",q:["Det finns finlandssvenskar som ___ finska alls.",["inte talar","talar inte"],"Inside a som-clause, inte comes before the verb."]}]},
+
+{h:"Nothing jumps inside",
+guess:{q:"“…because she lives in Vasa”",o:["eftersom hon bor i Vasa","eftersom bor hon i Vasa"]},
+rule:"Inside these clauses the person always stays in front of the verb.",
+ex:[{sv:"eftersom hon bor i Vasa",en:"because she lives in Vasa"},{sv:"när jag kommer hem",en:"when I get home"},{sv:"Jag undrar var han bor.",en:"I wonder where he lives"}],
+why:"Var bor han? is a question. Jag undrar var han bor is not, so it keeps normal order.",
+tasks:[{t:"find",paras:[1,2,3],words:["eftersom"],prompt:"Tap every eftersom, then look at what comes straight after.",why:"Three, each followed by the person and then the verb: svenska är, Finland har, de flesta kan."}]},
+
+{h:"When the clause comes first",
+guess:{q:"“When I get home, I eat.”",o:["När jag kommer hem, äter jag.","När jag kommer hem, jag äter."]},
+rule:"A whole clause at the front counts as one idea, so the main verb comes straight after it.",
+ex:[{sv:"När jag kommer hem, äter jag.",en:"when I get home, I eat"},{sv:"Eftersom det regnar, stannar vi inne.",en:"because it’s raining, we stay in"},{sv:"Om man vill, kan man prata svenska.",en:"if you want, you can speak Swedish"}],
+why:"It’s the verb-second rule from chapter 6 again. Om means both if and whether.",
+tasks:[{t:"mcq",q:["“If it rains, we’ll stay at home.”",["Om det regnar, stannar vi hemma.","Om det regnar, vi stannar hemma.","Om regnar det, stannar vi hemma."],"Clause first, then the verb straight after: stannar vi."]},
+{t:"mcq",q:["Jag vet inte ___ hon kommer. (whether)",["om","att","när"],"Whether is om."]}]}
+];
+CH.find(c=>c.id==="k16").sheet=[
+"After att, som, när, om, eftersom: person, inte, verb. …att han inte kommer.",
+"Nothing jumps inside the clause: eftersom hon bor, never eftersom bor hon.",
+"Clause first? Main verb straight after: När jag kommer hem, äter jag.",
+"Om = if or whether. Jag undrar var han bor keeps normal order."];
 CH.push({id:"k17",n:17,sv:"Fritid och planer",en:"Free time and plans",sub:"ska, kommer att, and Ska vi...?",cando:["c17","c18","c3"],
 read:{t:"Helgens planer",
 sv:"Nästa helg ska jag och min bror åka till Stockholm. På lördag går Finnkampen på Stadion. Det är en friidrottstävling mellan Sverige och Finland, och den har funnits sedan 1925. Min bror tänker heja på Sverige, men jag ska heja på Finland, eftersom vår mamma är finsk. Det kommer att bli bråk!\n\nPå kvällen ska vi äta middag med några kompisar. Sedan har vi lust att gå på en klubb, men vi får se. Om vi är trötta, går vi hem tidigt.\n\nPå söndag tänker vi gå på museum. Min bror vill se Vasamuseet, men jag har redan sett det två gånger. Jag vill hellre gå på Fotografiska. Vi kommer nog att bråka om det också.\n\nPå söndag kväll åker vi hem med tåget. Jag tror att det kommer att bli en rolig helg, oavsett vem som vinner.",
@@ -3132,6 +3323,35 @@ q:[["Vi ___ äta ute i kväll. (are going to)",["ska","kommer","tänker att","sk
 ["Vad heter sången som finska fans tog över 1995?",["Den glider in","Du gamla, du fria","Maamme","Sverige, Sverige"],"Sweden’s own song, borrowed by the winners."],
 ["När flyttade många finländare till Sverige för att jobba?",["På 1960- och 70-talet","På 1800-talet","Efter 2010","Under medeltiden"],"In the 1960s and 70s."]]}
 });
+CH.find(c=>c.id==="k17").steps=[
+{h:"Ska: a plan",
+guess:{q:"“We’re going to the cinema tonight.”",o:["Vi ska gå på bio i kväll.","Vi kommer att gå på bio i kväll."]},
+rule:"Ska plus a plain verb is a plan.",
+ex:[{sv:"Vi ska gå på bio i kväll.",en:"we’re going to the cinema"},{sv:"Jag ska heja på Finland.",en:"I’m going to cheer for Finland"},{sv:"I morgon jobbar jag.",en:"the present works too"}],
+why:"Tänker means you intend to: Jag tänker börja träna.",
+tasks:[{t:"find",paras:[0],words:["ska","tänker"],prompt:"Tap every ska and tänker.",why:"Three plans: ska åka, tänker heja, ska heja."}]},
+
+{h:"Kommer att: a prediction",
+guess:{q:"“It’s going to be cold.”",o:["Det kommer att bli kallt.","Det ska bli kallt."]},
+rule:"Kommer att is a prediction: something that will happen whatever anyone plans.",
+ex:[{sv:"Det kommer att bli kallt.",en:"it’s going to be cold"},{sv:"Det kommer att bli bråk!",en:"there’s going to be a row"},{sv:"Vi kommer nog att bråka.",en:"we’ll probably argue"}],
+why:"Nobody plans the weather, so it’s kommer att, not ska.",
+tasks:[{t:"find",paras:[0,2,3],words:["kommer"],prompt:"Tap every kommer.",why:"Three predictions: a row, another row, and a fun weekend."},
+{t:"mcq",q:["“I think it’ll be a fun weekend.”",["Jag tror att det kommer att bli en rolig helg.","Jag tror att det ska bli en rolig helg.","Jag tror att det blir att en rolig helg."],"A prediction, so kommer att."]}]},
+
+{h:"Suggesting things",
+guess:{q:"“Shall we have a fika?”",o:["Ska vi ta en fika?","Vill vi ta en fika?"]},
+rule:"Ska vi…? is how you suggest doing something.",
+ex:[{sv:"Ska vi ta en fika?",en:"shall we have a fika?"},{sv:"Vill du följa med?",en:"want to come along?"},{sv:"Har du lust att gå ut?",en:"do you feel like going out?"}],
+why:"Like and enjoy take att before the next verb: Jag tycker om att åka skidor.",
+tasks:[{t:"build",prompt:"Do you want to come along?",tiles:["Vill","du","följa","med","att"],ans:["Vill","du","följa","med"],why:"No att after vill. Följa med is to come along."},
+{t:"mcq",q:["Jag tycker om ___ åka skidor.",["att","och","för"],"Tycka om takes att before the next verb."]}]}
+];
+CH.find(c=>c.id==="k17").sheet=[
+"Ska + verb = a plan. Vi ska gå på bio.",
+"Kommer att + verb = a prediction. Det kommer att bli kallt.",
+"Tänker = intend to. Ska vi…? = shall we?",
+"Följa med = come along. Ha lust att = feel like. Tycker om att…"];
 CH.push({id:"k18",n:18,sv:"Väder och årstider",en:"Weather and seasons",sub:"det regnar, and i, på or om before a time",cando:["c11"],
 read:{t:"Ett år i Kiruna",
 sv:"Kiruna ligger långt norr om polcirkeln. Här är vintern lång. Det snöar ofta redan i oktober, och snön ligger kvar till maj. I december går solen inte upp alls på några veckor. Det kallas mörkertid. Det är kallt, ofta minus tjugo, men när det är klart kan man se norrsken.\n\nPå våren blir dagarna snabbt längre. I april är det ljust, men det är fortfarande kallt och det finns mycket snö. Många åker skidor i solen.\n\nSommaren är kort men intensiv. Från slutet av maj till mitten av juli går solen inte ner. Det är midnattssol. Det kan vara tjugo grader varmt, men det kan också regna och blåsa mycket. Och det finns massor av mygg!\n\nPå hösten blir löven gula och röda. I september kommer den första frosten. Sedan börjar allt om igen.",
@@ -3231,6 +3451,41 @@ q:[["___ snöar i Kiruna.",["Det","Den","Han","Där"],"Weather takes det."],
 ["Vad hittade LKAB nära Kiruna 2023?",["Sällsynta jordartsmetaller","Olja","Guld","Diamanter"],"Rare earth metals."],
 ["När är det midnattssol i Kiruna?",["Från slutet av maj till mitten av juli","I december","Hela året","I mars"],"Late May to mid-July."]]}
 });
+CH.find(c=>c.id==="k18").steps=[
+{h:"Weather takes det",
+guess:{q:"“It’s raining.”",o:["Det regnar.","Det är regn."]},
+rule:"Weather takes det, and usually a verb of its own.",
+ex:[{sv:"Det regnar.",en:"it’s raining"},{sv:"Det blåser.",en:"it’s windy"},{sv:"Det är minus tio.",en:"it’s minus ten"}],
+why:"Solen skiner, the sun is shining, is the one where something other than det does the work.",
+tasks:[{t:"mcq",q:["“It’s windy.”",["Det blåser.","Det är vind.","Vinden är."],"Wind has its own verb: blåser."]},
+{t:"build",prompt:"It’s snowing in Kiruna.",tiles:["Det","snöar","i","Kiruna","Snö","är"],ans:["Det","snöar","i","Kiruna"],why:"Det plus the weather verb: det snöar."}]},
+
+{h:"Months and seasons",
+guess:{q:"“in January”",o:["i januari","på januari"]},
+rule:"Months take i. Seasons in general take på and the “the” ending.",
+ex:[{sv:"i januari",en:"in January"},{sv:"På vintern är det mörkt.",en:"in winter (always)"},{sv:"på måndag",en:"on Monday (coming up)"}],
+why:"Months and days take small letters: i juli, på fredag.",
+tasks:[{t:"find",paras:[1,3],words:["på"],prompt:"Tap the på that starts a season.",why:"På våren and på hösten: seasons in general take på and the “the” ending."}]},
+
+{h:"This winter, last winter",
+guess:{q:"“last summer”",o:["i somras","i sommar"]},
+rule:"Add -s for the one just gone: i vintras, i somras, i måndags.",
+ex:[{sv:"i vinter",en:"this winter"},{sv:"i vintras",en:"last winter"},{sv:"i måndags",en:"last Monday"}],
+why:"Every Monday is på måndagar.",
+tasks:[{t:"mcq",q:["Jag var i Riga ___. (last spring)",["i våras","i vår","på våren"],"The one just gone takes -s: i våras."]}]},
+
+{h:"Om, sedan, i",
+guess:{q:"“in a week’s time”",o:["om en vecka","i en vecka"]},
+rule:"Om en vecka is in a week’s time. För en vecka sedan is a week ago.",
+ex:[{sv:"om en vecka",en:"in a week’s time"},{sv:"för en vecka sedan",en:"a week ago"},{sv:"i en vecka",en:"for a week"}],
+why:"På en vecka is within a week: Jag läste boken på en vecka.",
+tasks:[{t:"mcq",q:["“two years ago”",["för två år sedan","om två år","i två år"],"Ago is för … sedan."]}]}
+];
+CH.find(c=>c.id==="k18").sheet=[
+"Weather takes det: det regnar, det blåser, det är minus tio.",
+"Months take i: i januari. Seasons in general: på vintern.",
+"This one: i vinter, på måndag. The one just gone: i vintras, i måndags.",
+"Om en vecka = in a week. För en vecka sedan = a week ago. I en vecka = for a week."];
 CH.push({id:"k19",n:19,sv:"Jobb och vardag",en:"Work and everyday life",sub:"jobs without en, att, and för att",cando:["c2","c10"],
 read:{t:"Mitt jobb",
 sv:"Jag heter Sara och jag jobbar som ingenjör på Volvo i Göteborg. Jag har jobbat där i sex år. Jag brukar börja klockan åtta och sluta klockan fem, men på fredagar jobbar jag hemifrån.\n\nMitt jobb är att testa nya elbilar. Det är roligt att se en bil gå från idé till verklighet. Men det är också stressigt ibland, för vi har många deadlines.\n\nPå mitt kontor jobbar folk från hela världen, så vi pratar ofta engelska på möten. Men i fikarummet pratar alla svenska. Fikan klockan tre är helig. Ingen bokar möten då.\n\nJag cyklar till jobbet för att hålla mig i form. Det tar tjugo minuter. På vintern tar jag spårvagnen, för det är för halt på cykelbanorna.\n\nMin sambo är lärare. Hon tycker att jag jobbar för mycket. Hon har nog rätt.",
@@ -3328,6 +3583,35 @@ q:[["“My sister is a nurse.”",["Min syster är sjuksköterska.","Min syster 
 ["Hur får IKEA:s mattor ofta sina namn?",["Efter danska platser","Efter svenska kungar","Efter norska fjäll","Efter finska sjöar"],"Danish places."],
 ["Varför gav Volvo bort patentet på bältet?",["Så att alla biltillverkare kunde använda det","För att det inte fungerade","För att staten krävde det","För att det var billigt"],"So everyone could use it."]]}
 });
+CH.find(c=>c.id==="k19").steps=[
+{h:"Jobs without en",
+guess:{q:"“He’s a doctor.”",o:["Han är läkare.","Han är en läkare."]},
+rule:"Jobs take no en or ett after är or som.",
+ex:[{sv:"Han är läkare.",en:"he’s a doctor"},{sv:"Jag jobbar som säljare.",en:"I work as a salesperson"},{sv:"Hon är en bra läkare.",en:"describing her, so en comes back"}],
+why:"Add a describing word and the en comes back.",
+tasks:[{t:"find",paras:[0,4],words:["ingenjör","lärare"],prompt:"Tap the jobs.",why:"Ingenjör and lärare, with no en in front of either."},
+{t:"build",prompt:"I work as a teacher.",tiles:["Jag","jobbar","som","lärare","en"],ans:["Jag","jobbar","som","lärare"],why:"No en after som."}]},
+
+{h:"Att: to",
+guess:{q:"“It’s hard to learn Finnish.”",o:["Det är svårt att lära sig finska.","Det är svårt för lära sig finska."]},
+rule:"Att plus a plain verb is like English “to”.",
+ex:[{sv:"Det är svårt att lära sig finska.",en:"hard to learn"},{sv:"Det är roligt att resa.",en:"fun to travel"},{sv:"Jag har slutat röka.",en:"att often dropped in speech"}],
+why:"After börja, sluta and försöka you’ll see att in writing, but people often drop it when talking.",
+tasks:[{t:"find",paras:[1],words:["att"],prompt:"Tap every att.",why:"Two: mitt jobb är att testa, and roligt att se."}]},
+
+{h:"För att: in order to",
+guess:{q:"“I cycle to keep fit.”",o:["Jag cyklar för att hålla mig i form.","Jag cyklar att hålla mig i form."]},
+rule:"För att means in order to.",
+ex:[{sv:"Jag cyklar för att hålla mig i form.",en:"to keep fit"},{sv:"på kontoret, på jobbet",en:"workplaces take på"},{sv:"Vad jobbar du med?",en:"what do you do?"}],
+why:"If you could say “in order to” in English, it’s för att.",
+tasks:[{t:"mcq",q:["“I study to get a better job.”",["Jag pluggar för att få ett bättre jobb.","Jag pluggar att få ett bättre jobb.","Jag pluggar för få ett bättre jobb."],"In order to, so för att."]},
+{t:"mcq",q:["Jag jobbar ___ kontoret.",["på","i","vid"],"Workplaces usually take på."]}]}
+];
+CH.find(c=>c.id==="k19").sheet=[
+"Jobs: no en after är or som. Han är läkare. Hon är en bra läkare.",
+"Att + verb = to: svårt att lära sig.",
+"För att = in order to: Jag cyklar för att hålla mig i form.",
+"Workplaces take på. Vad jobbar du med? = what do you do?"];
 CH.push({id:"k20",n:20,sv:"Att läsa nyheter",en:"Reading the news",sub:"the -s passive, enligt, and news words",cando:["c16","d8"],
 read:{t:"Valet i Sverige",
 sv:"Den 13 september 2026 hölls val till riksdagen i Sverige. Valdeltagandet var högt, nästan 85 procent. Socialdemokraterna blev största parti, men fick sitt sämsta resultat på över hundra år. Moderaterna blev näst största parti.\n\nDe fyra partierna på vänstersidan fick 176 av 349 mandat. Statsminister Ulf Kristersson avgick när alla röster hade räknats. Men sedan blev det svårt. Partierna på vänstersidan kunde inte enas om hur de skulle styra tillsammans, och i oktober röstades Magdalena Andersson ner som statsminister i riksdagen.\n\nI slutet av november ska riksdagen enligt svenska medier rösta om Ulf Kristersson igen, den 30 november. Om riksdagen säger nej till fyra förslag, måste ett nytt val hållas.\n\nI Finland väljs en ny riksdag i april 2027. Där har statsminister Petteri Orpos parti låga siffror i opinionsmätningarna.",
@@ -3426,6 +3710,35 @@ q:[["Huset ___ 1920. (was built)",["byggdes","byggde","byggs","byggts"],"Past pa
 ["När väljer Finland ny riksdag?",["I april 2027","I september 2026","I december 2026","I juni 2028"],"April 2027."],
 ["Vem leder Finlands utrikespolitik tillsammans med regeringen?",["Presidenten","Kungen","Talmannen","Statsministerns parti ensamt"],"The president."]]}
 });
+CH.find(c=>c.id==="k20").steps=[
+{h:"Add -s: it gets done",
+guess:{q:"“The car is being sold.”",hint:"To sell is sälja: han säljer.",o:["Bilen säljs.","Bilen säljer."]},
+rule:"Add -s and the verb becomes passive: something gets done.",
+ex:[{sv:"väljer → väljs",en:"is chosen"},{sv:"säljer → säljs",en:"is sold"},{sv:"bygger → byggs",en:"is built"}],
+why:"Who did it comes after av: Huset byggdes av min farfar.",
+tasks:[{t:"find",paras:[1],words:["räknats","röstades"],prompt:"Tap the two passive verbs ending in -s.",why:"Räknats (had been counted) and röstades (was voted)."}]},
+
+{h:"Was done, has been done",
+guess:{q:"“The house was built in 1920.”",o:["Huset byggdes 1920.","Huset byggde 1920."]},
+rule:"For the past, add -s to the past form. After har, add it to the supine.",
+ex:[{sv:"byggde → byggdes",en:"was built"},{sv:"valde → valdes",en:"was chosen"},{sv:"har räknats",en:"have been counted"}],
+why:"After ska, måste or kan, add -s to the plain verb: Ett nytt val måste hållas.",
+tasks:[{t:"mcq",q:["Bilen ___ av polisen. (was found)",["hittades","hittade","hittas"],"Past plus -s: hittades."]},
+{t:"mcq",q:["Rösterna har ___. (been counted)",["räknats","räknat","räknades"],"After har: supine plus -s."]}]},
+
+{h:"Not every -s is passive",
+guess:{q:"“I hope it’s sunny.”",o:["Jag hoppas att det blir sol.","Jag hoppar att det blir sol."]},
+rule:"A few verbs end in -s and aren’t passive at all.",
+ex:[{sv:"Jag hoppas.",en:"I hope"},{sv:"Jag trivs här.",en:"I like it here"},{sv:"Vi ses!",en:"see you!"}],
+why:"Enligt means according to, and you’ll see it in nearly every news story: Enligt polisen…",
+tasks:[{t:"mcq",q:["Jag ___ i Riga. (I like it here)",["trivs","triver","trivas"],"Trivas is always -s: jag trivs."]},
+{t:"mcq",q:["“according to the police”",["enligt polisen","av polisen","för polisen"],"According to is enligt."]}]}
+];
+CH.find(c=>c.id==="k20").sheet=[
+"Add -s for the passive: väljs, säljs, byggs.",
+"Past: byggdes, valdes. After har: har räknats. After måste: måste hållas.",
+"Who did it comes after av.",
+"Hoppas, trivs, ses aren’t passive. Enligt = according to."];
 /* ---------- expand the compact chapter format ---------- */
 function shufA(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function mcq(x){ // [q,[correct,...],why?,extra?] -> {q,o,a,why}
