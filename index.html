@@ -386,6 +386,15 @@ body{font-size:18px}
 .bpool{display:flex;flex-wrap:wrap;gap:8px}
 .btile{font:inherit;font-size:19px;color:var(--tx);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
 .btile.used{visibility:hidden}
+.ptext p{margin:0 0 14px}.ptext p:last-child{margin-bottom:0}
+.ptext.tappable .snt{cursor:pointer;border-radius:4px;transition:background .15s}
+.snt.on{background:color-mix(in srgb,var(--h-amber) 26%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--h-amber) 26%,transparent)}
+.player{display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 0 12px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg);z-index:2}
+.plhint{font-size:14.5px;color:var(--tx3);font-style:italic;margin:6px 0 0}
+.plbtn{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.plbar{flex:1;min-width:0;accent-color:var(--h-amber);height:28px}
+.pltime{flex:none;font-size:14px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.plspd{flex:none;font:inherit;font-size:15px;color:var(--tx2);background:none;border:1.4px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer;min-width:54px}
 .ftok,.btile,.lq .opt,.lchk{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .bans{font-size:19px;color:var(--green);margin:-4px 0 4px;display:flex;align-items:center;gap:6px}
 .fpass p{font-size:18.5px;line-height:1.9;margin:0 0 10px}
@@ -967,7 +976,7 @@ function T(k,...a){
 function titleOf(o){return lang()==="sv"?o.sv:(o.en||o.sv)}
 function subOf(o){return lang()==="sv"?(o.en||""):(o.sv||"")}
 Object.assign(L.en,{
-l_step:(a,b)=>"step "+a+" of "+b,l_sheet:"cheat sheet",l_sheet_h:"The whole chapter on one page",l_again:"go through the steps again",l_hook:"from the reading",l_try:"have a go",l_next:"next step",l_to_sheet:"to the cheat sheet",l_guess:"have a guess",l_guess_ok:"Good guess. Here’s why:",l_guess_no:(x)=>"Not quite, it’s “"+x+"”. Here’s why:",l_build:"build it",l_build_ph:"tap the words in order",l_find:"find it in the reading",l_found_all:"Found them all",l_found:(a,b)=>"You found "+a+" of "+b,l_skip:"skip this step",l_more:"show the full rules",l_pick_first:"Tap something first",
+l_step:(a,b)=>"step "+a+" of "+b,l_sheet:"cheat sheet",l_sheet_h:"The whole chapter on one page",l_again:"go through the steps again",l_hook:"from the reading",l_try:"have a go",l_next:"next step",l_to_sheet:"to the cheat sheet",pl_play:"play",l_hearpick:"listen, then pick what it means",pl_pause:"pause",pl_pos:"position in the recording",pl_hint:"Tap any sentence to hear just that one.",l_guess:"have a guess",l_guess_ok:"Good guess. Here’s why:",l_guess_no:(x)=>"Not quite, it’s “"+x+"”. Here’s why:",l_build:"build it",l_build_ph:"tap the words in order",l_find:"find it in the reading",l_found_all:"Found them all",l_found:(a,b)=>"You found "+a+" of "+b,l_skip:"skip this step",l_more:"show the full rules",l_pick_first:"Tap something first",
 g_guess:"I guessed",g_guessed:"(guessed)",g_noted:"Noted. It stays where it was and comes back tomorrow.",
 all_ch:"all chapters",
 k_passed_s:"passed",s_left:"Catch-up",s_left_b:"test questions you missed or haven\u2019t seen yet",
@@ -999,7 +1008,7 @@ pic_ex:"explore",pic_te:"test me",pic_aria:"a drawing you can tap",pic_where:"Va
 pic_from:b=>"from "+b,pic_yes:"Ja!",pic_no:s=>"That’s "+s+". Try again: var är"
 });
 Object.assign(L.sv,{
-l_step:(a,b)=>"steg "+a+" av "+b,l_sheet:"sammanfattning",l_sheet_h:"Hela kapitlet på en sida",l_again:"gå igenom stegen igen",l_hook:"från texten",l_try:"testa",l_next:"nästa steg",l_to_sheet:"till sammanfattningen",l_guess:"gissa",l_guess_ok:"Bra gissat. Därför:",l_guess_no:(x)=>"Nästan, det är “"+x+"”. Därför:",l_build:"bygg meningen",l_build_ph:"tryck på orden i ordning",l_find:"hitta i texten",l_found_all:"Du hittade alla",l_found:(a,b)=>"Du hittade "+a+" av "+b,l_skip:"hoppa över steget",l_more:"visa alla regler",l_pick_first:"Välj något först",
+l_step:(a,b)=>"steg "+a+" av "+b,l_sheet:"sammanfattning",l_sheet_h:"Hela kapitlet på en sida",l_again:"gå igenom stegen igen",l_hook:"från texten",l_try:"testa",l_next:"nästa steg",l_to_sheet:"till sammanfattningen",pl_play:"spela",l_hearpick:"lyssna och välj vad det betyder",pl_pause:"pausa",pl_pos:"position i inspelningen",pl_hint:"Tryck på en mening för att höra just den.",l_guess:"gissa",l_guess_ok:"Bra gissat. Därför:",l_guess_no:(x)=>"Nästan, det är “"+x+"”. Därför:",l_build:"bygg meningen",l_build_ph:"tryck på orden i ordning",l_find:"hitta i texten",l_found_all:"Du hittade alla",l_found:(a,b)=>"Du hittade "+a+" av "+b,l_skip:"hoppa över steget",l_more:"visa alla regler",l_pick_first:"Välj något först",
 g_guess:"jag gissade",g_guessed:"(gissat)",g_noted:"Noterat. Ordet stannar där det var och kommer tillbaka i morgon.",
 all_ch:"alla kapitel",
 k_passed_s:"klart",s_left:"Ikapp",s_left_b:"provfrågor du missade eller inte har sett än",
@@ -3991,10 +4000,17 @@ function initVoice(){
   pickVoice();
   try{speechSynthesis.addEventListener("voiceschanged",pickVoice)}catch(e){}
 }
-function canSpeak(){return !!(window.speechSynthesis&&VOICE)}
+function canSpeak(){return !!((typeof AUDN!=="undefined"&&AUDN>0)||(window.speechSynthesis&&VOICE))}
 /* never read English glosses aloud: drop anything in brackets, and blanks */
 function cleanSay(t){return String(t).replace(/\s*→\s*/g,", ").replace(/\s*[\(\[][^\)\]]*[\)\]]/g,"").replace(/_+/g," ").replace(/\s+([.,!?])/g,"$1").replace(/\s{2,}/g," ").trim()}
+/* every recording is filed under a short key made from its text */
+function audioNorm(t){return cleanSay(t).toLowerCase().replace(/[.!?…]+$/,"").replace(/[“”"]/g,"").trim()}
+function audioKey(t){const s=audioNorm(t);let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)+s.length.toString(36)}
 function say(text,rate){
+  if(playClip(text,rate))return true;
+  return saySynth(text,rate);
+}
+function saySynth(text,rate){
   if(!window.speechSynthesis)return false;
   if(!VOICE)pickVoice();
   if(!VOICE){ if(!VOICEWARNED){VOICEWARNED=true;toast(T("t_novoice"))} return false }
@@ -4192,6 +4208,153 @@ function viewSpel(){
     viewSpel();
   });
 }
+const AUDK=new Set("1t64csu8 1n56emtb 1w4ra273 1gvfhjo7 bljqd33 1czbutg7 xkd23x3 3rp3nm7 qjt5o9a 1rh979ke 7avrxp6 lsvhzsa ed9z1w6 264ieda 1lx3h9u4 s4ikc97 1n2kizl7 36363ca 13nawxh6 1cn3m2q9 1jcs89l7 sqlpb6b 1mkm4734 fok55g7 1uqgbit4 cw43my7 1yl5hbd4 g0yah48 18xtwtz3 13uch587 1507e3t4 15ckacm7 1fr739c4 sjsqpx8 1pyqg694 p925d67 ji1tpq5 cui8bv8 sk2cji5 cnoibn8 1d7o5dt5 44zva88 ok2k8d8 ewll1qb a0ew7u4 7azhpx7 2chm3s7 1eabhuvb 1vcyizs5 1aojhs58 1xvgzq66 tbfugja 1y3gh5j6 1iae9y09 npsf7n6 krg2h09 12d8cfj5 pqosxu8 nmxzam6 1yn56fh9 t1rpcb4 169qjyw7 1v7s47j4 1qoi6447 1kt1jmy4 9b42dl7 1fezmhv6 17dnyww9 1i6y3m89 iueyex6 1jch7r5 fwcdt13 nrwfgl5 124rjkj4 dwwdt54 fz1ja94 pfpbt66 12kb6bx6 3erwof4 ggaefp6 1ncabaz6 13jrrg3b 1tkzjmp7 rtmtn5b ttwefj9 1cdgpmk5 1apj3gq5 ewiu7i4 1bjgyuo9 1l6zq2ef 6lx8gg6 1jl32m44 1uiguhp8 16db0p44 1twducv7 o4xv1m6 1l6ymm59 1dy3j948 dd26ehc 1lb65rb4 16rmjw07 7oyuui4 1y18bhd7 5x99i75 1b0f04y8 y16dl99 1nmspukc 1oyyyu29 ie4onvc xde5xs5 kv78nk5 1nr1iw35 1ikb6io8 1pft94l4 12xcnh47 1oy67s04 xwb2lq5 u3bmyy5 17bq2383 wikdmz3 12bx7lq3 iry8la4 ejbu7a8 czy87b3 1vurod83 1t3xcvs6 qqtw1e6 wul5as6 qjwjp05 15wgla89 1r1wet9a 1q2ld169 c0pz658 r9daae2 1urxvcf4 lffai8 2h5iu85 1rqjjkp8 vx5etl1 73qpbs4 qhce583 j2oe6t6 1lj5qve3 zqijhj6 8evpn74 1v3nyee8 1sxt7l4 4ddfay7 1ordr8a7 5e85el6 12333bl4 tgulje5 b374st5 1q8qlj46 17vdfd03 1seps1g2 11x8iq24 1iuqwet4 kdf1pm4 1478fpn7 2iaay06 buh32b5 pe2ro85 13x2j0q7 5n9fti6 2sg7mx6 1kss8y16 g8oxys5 1ffyz406 5daxvn9 n7bbup6 h3mzmv5 1nleq076 1hx9bsc6 pk4o085 1j60va36 hkfvo86 12wmfgk6 1tr37yt8 1s0uqj84 18sawrt5 1j7pkxs8 8o67c0a 4m2pba7 10w8a985 1bs28dv9 1eu23zi5 1nh6v6z8 i6ip9pa b4b748e 1egs9yd 1obrz1v9 10vt5k2c 1mft3dm4 79bv1h7 4kqi19b kds77se 1wtbc25c h0f6ih7 1i00rv67 k0ebfc5 pkmu5x7 1jxbmtz3 tv63034 107wzr64 1kzj5hc3 1oysswl4 d9e8nm6 zs1n9e3 9fmvio5 1q7cpcd3 1csfx703 18hkz5t6 1stqcmn3 11bl7xe6 o7s8l89 1j2ld426 1rr0ovra 1dueh4r8 bw0yj4b 13u4wfk7 falfnpa 11uimkj6 pe0ir89 640ivu9 httf8jc 83uavh5 b400e48 wkazc59 zhcvioc 3u565ld 1wmvubwg g9zh097 4tov6ca 1lv4iy44 1r73jzb7 12expf34 1mahfwu5 1s9ddu89 tbbi2e8 1nztrk06 1cc0avb9 4z4bj58 1ptnni3c 1w6mfoo4 1985505a 1ge78af5 1cdkm2i5 1bweglk5 1df8zt15 1orv2y04 186eyzaa 1ugbns0a 1ty4eqmb 3l2qjea 15ccfyw4 hhhhpj6 1aceyeu6 rapf9b4 171eguj5 ek9fe64 155xbcr5 r3h9jx8 d7lviub 13x8qi65 1ifg8dr8 19krjat4 xks3u27 ywbdp06 1xegysta bt3xen4 jgfbm28 6h2a4p8 o6rkjub 1icl0ve4 clwl497 1usqye43 1bjpckf7 13j0ddl4 1iu4fzg5 4xhf0z5 19xy2xe9 1vj14xd4 ficx805 mrmqhn6 18xi0pw9 1jezigd5 fwjsv48 53ksli4 127g9b17 omx6l43 h896mp6 1r1r4cn4 qd6v507 1i9rlwk6 1c7blkn9 1iar8x56 18gniii9 1e30n4l6 d8atmka c7h09s5 12s3afb9 o3jzj04 r2en7d8 1dvolki3 1dls4d97 dr159g4 hii3r98 1cw2kkf4 q7a7aq8 1b9m2ph6 pm67m69 zgbdn33 fa5nry6 1il1xy84 xogx7n7 1dnhtz63 13607ab6 2qg9xt3 1nf3v767 1bgp13v5 1b7xd3u8 1n8s1jz3 vtquuq6 be5o9q5 bvu5u78 1zejxb4 1ji8mls7 52lnvya 5lvyi0c 15weuav7 wq3r6gb 1q0omnc4 11sr3dr5 1ndccf35 ozh08o5 16v04dp5 172v88x5 1z0nae93 s76i23 1p7hp393 1s78tim3 1ej7yrj5 38xcjl3 ff5auj3 jrtdnw2 afum0f4 i3gxwe2 1352s3e4 e5n4i9b dfaijq4 15b8rzt5 1b912p05 1054dt34 80k7z08 lu2ixe6 1jdoayd5 6xtyms4 sr1mz98 2hosks8 ohh9co2 fqavjb3 1auimo79 1mezhw78 11ttue2c q0m7nz7 1c626t2a jsbx4b4 15oh3u07 1gq474kb fnaaate szjcz16 1bfcbe08 1juz6wv4 6ycxxh5 6aff6a6 l59f142 oxaltz3 1maayy16 1aaov203 rqnp83 hxu5rr3 11w4jch4 1a36zdl4 rakn7g4 thcb094 2b6rf14 1spp5pg3 xbp7bs6 l9unu14 c5l1bl4 ksphga3 8rz8yx7 15w64bx5 m6qhk4 m7tr4d3 1kag9yc6 nbqgp33 yfbcak3 x2pfk15 l5aiqy4 xp5zd46 ivq3ir9 pdao3t6 1hcul169 1a44u0b3 19dd3f47 1bdvv704 190mcav7 1sbl8eg4 fx7yj18 ircetd6 1wyx34a9 1g08tig7 53v5vjb 11z3z048 1txt2ufb 13dc4eu4 15x8tid7 13af3ld4 8qgwb27 1fss5eb4 4n94rc7 r0auqz7 big5qma gtgopj9 dv4btic 1pswmvn9 1w4nw6uc z24gai4 1hrw51r8 1ej6xh34 5du1ls7 1ag5oeb6 pft8vg9 1cy0w1d9 1pjcr086 egwlqpa 1d4f776a 1dj0jq6a 19t8htk6 xlnqui5 1blfts38 1eha6ysa 1x75d88a 1kl69cq5 ji43dp7 omyz3ga 1ocyot8j 1ynhembb xcxhou4 rsfv057 99scihb o508245 vcpw3e5 1mprqp64 s2y9fs8 cnd3ao6 1wjoojvc 1csdzqc5 17xj2kh5 67kney9 1w8o3yk3 1grinnb7 1w91oqo3 1xcopvf7 i88oi74 diln87 1ssk3ff3 11diwq66 5vc8fo4 1lbs9ev7 1r6vxgb4 z28mok7 w8t4yd4 1ll3bxy7 fnpeb93 z51xwg6 180ou586 1nchtq9a 1qm1tc34 1migke07 ke1iqi4 1g9brph7 p5scdm3 1r6nm7x7 1or9cs83 zct9mr7 1g8jtpu2 1cwx9wh5 16s3ntm6 1kz0cqba 1toqvpa8 thi80sb 1sf7r532 1124z49 1tii9qs4 ga88ce5 3nzrft7 j8fi5a acihuqd 1xkdw455 x97phg8 7qcmx65 1gkgo216 1gmyzmn4 cit4xv5 qc9rto6 1et9mov9 cprc1nb 14zpni6e 6a5kaa6 1datz3e6 bdpqf5 1czp2955 1tnm63x6 xevyt9 r93nl36 1hn10148 1bswru25 u3b7rf7 1re4wf96 1oyz1g86 s57jip5 sv24fq4 25k8094 ay0gdr4 xwhv516 1xukj1z4 1ibrbvz5 icykhq2 1h99ihu3 1por08a5 12gm48i9 1vsnrmsc w3wk7ua zdeoe2c 1teickh8 17ugf4h8 1ac73hh5 1bsr47c8 h1esv7 1o258scb 1mlxh934 ut0i8k7 1y1788ja 8d90owd 1mve0ks4 118hllt8 olpw5p4 qp7rwi2 1g76bmh2 seovs05 ownbs63 fm2hra2 gqivmt2 127n32i4 qwl4it4 gol6u12 1c5va0g5 j5w1ub6 jhzglr6 njll2k3 1yshb4m4 1uwrv8j4 1ku05b06 1kcuzxb2 10eihww5 95lw6t5 r3wk8n7 grovm94 1w1qspe7 fa2s9c6 1jyvu8v9 1q6ilyd9 5caz2kc 9237gr5 174lklw9 gz1dz96 18a8ie14 tjqgz27 11qbhys7 1olf82o5 1yy7vrn5 1rfvky04 1rw36vt4 1m0b84k6 1pf9vh6 b6wl8u5 sf8ymt4 i8653w4 1hbb54a4 t0mrw75 1uvrjv17 80t32o4 k4e2r4 qf424m8 13pus0v4 1unh4269 1uxn5k19 1m2lub5 srdrv28 1k050jw6 1egpryr9 spowt4a fxqmtq8 15mz9dw5 1e6g3136 1bopjtw5 1evdyhk5 yi3u4q8 1vcbc6e3 1nyv1ue7 1yeaknr7 39ynhea 1rakqav6 1auy71ea 7oytat5 1gr6x245 gk7p815 1iph4m63 rio9af5 6hr1284 2200sv6 4wps345 4ncwh07 bf6jgjg 9xvyg5 1l81a547 8oiverb oncyrr8 1cu9h34b 1e1b0qo4 ycxrej7 hibhb82 1tvglem7 6hgyf9b 16pewe84 lcxcuz7 1gkp1xl6 n7v9me9 1cj6jiea laq19re 145zfwu7 1hvls5k7 ylg2fs7 1sndj45a 2i5liq5 wdjflf9 1rj80hq6 1x1x80q6 7e4d1d7 mfllbj5 1deikim8 o9vfcnd 9ojhf59 1qr7gg6d c1bnas3 1qhktn23 rswq6h2 q9wolq8 eyrrkia pr3cf4 1lagisu9 1su67de5 1l8zn5m6 m38eit5 1g71vmt9 4u1aw6d j8v3nc9 1czd85b4 1vh5pnk7 dh9yrq4 11jaf5z8 1dg2qub5 ex4tse8 wc4a9i9 7d64qfc jrq1sz8 i81z2z6 1plowf2b 5fielv6 13d6oez5 sn4jji5 meqlrce 1py272nh ar8c9uc opgsfy6 1sf4xwva orkqjxa 148zsnx5 13rtp09b nr1uho9 1a5jp4j9 30x7li7 7jlfcn5 yzu1sm5 8gzvtj8 1i8w8u17 1kpj31oa qgp1yz3 uuv93k7 1kogpc55 35muk08 m0o2mh7 eqmjdwa cdlhjb 1crnxcye 1e2c0m25 12i5sl6a gmgivyd 1hys7hv6 1f3ucvp5 7gbnb56 nnesc33 1byiyr25 a81qn76 1crd4x57 1y32xvd6 1wh0zzi9 11qasuc8 2qcq6lc l4k9b45 1yk44vp5 1soclm08 5dvpgq5 1g6tuen8 14n8gjo6 1otc8p39 nlicny9 2y245e5 pwkl659 qznwe5a xttcvs9 1litxxva t7lpdoc 5evsq74 1fy7l2m8 18euvs17 1uf6vn35 1h8vvyu5 aygsjr8 lpbrx12 jh79me3 1vykish4 1s72bpp5 b44fng8 1jah95b6 ug5uem6 1age9dx9 o55q584 aqmn577 vu1udp6 1582r5e9 185nmyc8 z4z10j9 1aqsrcx7 1w8k0gxb 8o3rgd9 1njumneb m85gt5a ap1kp97 tuafyb8 1q0aa944 1vgge7r5 1rprxur3 1191ghd4 1b8gugf4 104ld737 4b87ds9 12zhz3j7 juz9r38 6dpx8e8 i99h5v3 uyimi07 1h2ldwh4 178h9bpb 1ij1jqge yl2hci9 5bot6rc 54fqc25 9e8uhr8 1vfjdwa4 umosvf8 7ujjxw6 rg37ha 5g9y1k7 1e0sw77b 1pdgy4e7 1vl54s3a 1gb37vx4 ely3iw8 g1cnm33 1wcbqju6 1lw4xov8 1prxqc8b 1nzvfrk9 1f63wga8 9zisk5b 1ivqvm4d 12amsjtg 1lclj2q7 g9jj13a 1gaxub1d 1w6df8cg 1h2crf14 cu9wmu7 yyuoaxa 1l9cugyd z40pu38 uagjzt8 1v71upo7 xs17pjb jvwnwm5 1b8d6h66 1sktxx64 kzhdf39 mgrbui8 kasmuk2 8gr3tx6 1nvpyuo8 1lx32ibb w3rak5a 7oj1mid v15m7s5 1dz1loya 9gzretd 7680cy7 dgq90g7 rpywbda a2ttsa7 tiih4pb 153t8jg3 ropxnb7 nu1s4t5 1o13t264 1gjj2up7 ul64075 6k5g4c9 1p5qgmq7 oc4vtva r5fl568 awns0db 4j8iozd ru0bpag 18x32rj9 1nq5bw6c 1a8lzak6 wy5hzha b6ughu6 19y4qjh9 t0sxai4 154sy3c5 1hhz1ml8 1t4ts7j7 fm2naa 15c9wf85 v26dyu9 11is7ty4 dfa7e7f ocaaw6i cl3zend u9x5zgh 155r4j66 djubyf6 609ur58 gx30a4c 126rn927 1rsmqlra 4nigly6 1kvdc997 1i3grpng v2kji95 c87w5c8 1uivrak6 1trg7bz9 1otdi9i6 1n9f4pp9 y6lltu6 g1mli16 1fnyjmm6 142vnwm6 bnslbs6 1shz53c6 1fvb9dl5 1sgfix26 g0rot1a 6zsp394 48ig0x5 14czu524 1e88oe4b 154l2p74 1t3flxi8 uhwqe44 1p7prnx8 7zgs29k 1oqtgjt3 l49gtu2 1sku4uc3 1sl0fua3 gq77j42 pk33xe2 1gyoldb5 1pmjbf96 m8j8129 1aagfwe8 5l0yn04 19whrble uoqby88 yq8dgy6 a4orr17 u19b842 ebf4gy3 1mpjerk6 57t7ib9 1kj9mpm6 1u6i4zt9 wc6y7y5 2qh4qz8 183zyp79 1x5v69wd ela6if5 k4d0bm8 8yran45 12n6pdn9 8deyod4 3bf4fd4 alqsrs6 q1h7dt4 1azxg7k5 1pzvh4f5 1biurr13 10iex4x8 px2q1g5 1ntsnt96 nbz7id5 1dd39exa 1d0sb1y4 1tsbbic5 gq0wj62 1ivza8p4 p617ae5 efke617 wfoic4 1ms5l286 1ycrpvva avphe35 1joujzz4 1mqq6mo4 1c27y346 dgmpld6 jpekvr6 b9epq58 1r5sqgt3 lmct8k5 1rylui54 jzavaa7 k09kal3 1h8jww76 7m2zma d7exag7 4aww9r6 1pwm7my6 16cp3qk5 5oy1kh8 ibx8u47 tuxgzda 178z70b5 ikc0ey8 q06ih86 17hcoh79 xa67iy5 1r3v2wv8 32gnx98 ccexyib ylkuni7 sqns97a 173dx708 sgnxz55 1lmnmx88 1gd9ix96 1f1swo0a 1n8j1qg7 9gidkxa 1obr32o5 x8q70x8 an4amzb 10xzyikf 6a6jco7 y7bacta 1b3uu3u7 1uu148xb 1smkuu95 k836ek8 1rj93wp7 4d30fsa a7wxkj8 1pybtb2c 3yazq25 1hr2s4v8 tg8ent5 1swdpg8 1iujq838 15re194b ad3vkda 1abwroud 5mccua5 1t63o778 4o0c1b6 zl2hg2a 119b7g3a 1a7dntgd uq3y0e5 1wxhj6r5 8ktghod 1fm2a2n6 zgfmg89 13dzms03 1mc9qa16 gj5lef4 5h66vc7 womd5s7 gqjkzzb w7toxf5 1li2b9e8 wdmeyi9 rk5d5ld i5retm8 bgbvblb e5rkos4 tx4y5t8 9a2u3pd 1qsctlkg 19kvmn39 1ahm4j2c 1ivef557 e2sf6ca 10cb2rm5 1jyptkf8 ine4faa 1tyd2sec 1fdx0mz9 erkclf7 1f4g31k9 agp66q4 1l9uvjca 1re5okp5 a8a92v7 18955v86 121ft8t5 1v19x5q4 1acwx045 y3rwju8 fcmbjp8 ts22pj7 167zwua7 iofu8i9 k1b0982 2nwxm5b pc59f55 1e1srpo8 itvj2u2 9x9dzz6 1i7l2dg6 1qlcg3 1rwhs833 128tsby6 ryt2956 15ssx9p6 1xn6l0v6 181uvqp7 1dfev7o6 1xto53p6 1x0hxti6 1fum3pb6 qscouo9 1a5hd8b9 oa4doqc 1xh4kznb 40ublee 8ktn7s5 13yt23x8 1alxgo84 3b8z2r7 o8cl1n5 9jhs5q8 1vz0ely5 v448pn8 1to9qo67 10eg9fr9 fl1ebpb 1m2gzlhi 198tw8ia 91oetzb uei94q9 1ch02217 1eilieca 10cai2p3 oqa3p67 90igse5 1lv3jxb8 vwqilj4 1clabbt3 zm4tr15 1jnppp54 1wg9wl84 w5fozr8 10iuvpu9 jgu6a55 1nsnbc8 gvbgp03 1vicxgx6 13f49c66 1hudjsx4 1qlzqm45 12y2kyl8 1p4j0hn4 10pn36q8 e0f8rj6 1i84ncz5 19q0qoh5 oofn3c8 1bmk4p05 nqzkxn9 qhfjn73 7dxo3ra 1fb1ixe6 l6wlsi3 1bolhb95 104rzvc6 19j7rzn4 fk3ah13 1qxrl845 1bbqtj86 s0l46v9 6qvobu5 c107vv8 oj59zc5 1bb0b8t8 f74zul4 7zfhzq7 1wuq9135 1o81x8i8 1v5evqj5 hrrnlr2 9fxfp85 wrdq4q3 s7vhtx7 zh2e436 1tei8zj5 qtqxv28 mmhnmk7 10cdtada bvoc586 1f2lioj9 h2m7wq4 1wurv6t7 gijs5j8 1je6wv4b 1raswa5 h9iypn8 us3fmx6 h6unfn3 188ythf4 nevr8m6 1eh2tie3 jduqgs2 1e33d2k5 xai27q3 146nw1y4 jg41wp3 15mympl3 fmkgux2 3yzfip6 1su240l4 kgag5z5 p9s3mw6 1uxmy9t5 1fi2b7d9 1ovdcjn6 13lgtv89 1lgvfvj5 y8077i8 rzpf957 bf2i4sa 11sa06c5 1249x4d5 1xk0y8k6 1jjurar3 1ddsh3t4 1nqtmmh4 mk6ovn4 q4a4kx7 v11th04 e5b2h55 1csvdr36 1c277ez6 15gsfc5 1u4nahn8 14l2wvw6 ln3q3y7 mr0pte7 1z0cvrj7 1fb6gmj8 qkr5ie8 xtph4m5 vc0nx77 12nxc1t7 vji5du5 3myvwr7 4ogx109 1fchloc9 1i7nwdx7 1pne1jj6 1pqk9mm4 1vc3pk4 r5mrdz2 ot1nh5c 1vixz3q4 1rjn8e97 12e1af15 1rpj4q4 19jw07p8 15kjhda5 vvvymx4 f1fv055 1pcvvgd5 1wrv0546 1hqp28g7 1g0zdi95 inzmz06 1tmsxgu6 4s3y607 1vb6nfib 4jipyb6 xn7cy68 1akeohdh d82opga x6i7d1e 65qdtm5 uda17l9 1l1unar7 bv7zh37 ys8nn8b hfz3sv7 se7pn4b nrzz725 o26c7b8 1jyhw173 1g91sth2 1jkczjp9 g522v06 1kv28py8 1o93ifx4 14zcug88 11vl1o57 1qdnacb5 12h12j85 fryfcm7 142mb7k7 16p56zb9 kjwynn6 bjjkae4 1gwk9lq5 1aa97y94 1nq7p5s6 655f4l9 11mulgoc 1gp23mk7 1yy7bzzb uaseca7 bvzaora 1od1yxf7 1fbwkbwb 1wharsb3 164qbge6 wxw7rq6 15kjayh9 bmuyzyb l5qzt06 85g9qqc 1smj9m58 x13l4d3 1hgxspk4 uyycxt3 17w4rgm5 oqzh256 pf9utj5 12sastq5 3ngwyh5 1yezkr45 1ek6wg46 1tvxrpya 13b4ve04 apxlqk7 ukzo3i5 5ngkwb5 q7zn415 1ewx1tg5 xnxsrua 1ezvxn64 1bbw3457 1j86n3i3 1ax4xgj6 1et0uub4 rn8n547 pgvzo13 geadjs6 wbri058 4zoj66b 1h3i58v7 17je6t2a 7s0q97 1lkon36d 1xno9cnb 168f3u8a q86vwh7 wporek3 10b78ii5 wvmmro7 1vuxom05 1s7yjfz5 1c8mp4h7 gogq5o7 1xbtfor4 11gzf335 1gnfeuw7 uxckyq5 1yvvepo4 17aw8vf3 1fyntrq5 1qcx1x36 t8csq34 8blbzw6 hbn0h33 1p2jo0b4 xvjyew8 pxr74l7 jq72m96 mav0ke3 1rr1hai3 1hvm3o04 gpea673 11kk7ys5 1tq25np8 llq3c15 1w3l7ew8 hsg4tt6 l6epse9 szi7kk4 19izhcf7 1q7l7y33 1o8r08i6 djixqj6 1kjcqps9 hif0hs6 13iosxz9 8fmtkf5 1aeark68 1fkg1jg8 1clqsubb 1lho9vd7 iey4r4a muwi4l6 1qurte69 xfma0g6 132145b9 g0ooa66 1szl6m99 1bmobaj6 yo4o689 99tmlh5 3vptnw8 vjc5fp6 1ssb1p29 azoack6 uetqeb9 15vw20r3 1oa6y4u6 1i16xpn7 7roomma 57wgtb9 13q71jmc 1lvb7pw7 19sm8oxa 1dfy1r7 zx7skaa 773rzfb fa57lae 1y1xf2d8 1n1bt2gc 1m7gvg66 1k9jl859 9os64q6 124wuyp9 rt5ign6 lh3z5mf p2f65q4 e6e2b74 wf9cci4 b98m294 1avfbgp6 161v3xwa 6btxesd 94fv699 16wza0ed 1umq0lag uqym0a9 1en3spd qlmhahg 1n2f2845 14ird8z9 186rnszc 153bke96 9mch1wa 1ollj50d zcnx4td 6ftha6h 173x6nik a6vz7i6 bhhqy7a i8cx3zd 1t827at8 9nnbh4c vqkhvsf 1hi44jz8 1nkyf82c aolo4if 1xsvlhz7 n8olqwb xumkw8e jfkczd6 1uxryk8a 1e0pancd 84vnyp6 1ww6bl8a prbfjwd l5tnwh7 teuld6b 1q7cpi2e 1jqhl3w6 q5pbwha 1mb1cq9d d6dvdf6 lf3heua 1qaek1id rwrqrk6 1xkulbha ygl7z1d 1axljt47 1jtll8bb 1p5ddyje afupm55 198zvx29 14yrcxyc 140m7h06 ertrkxa q3klg1d czgljw4 1ss6bvx8 1ap8mjhb 1kzhzub5 4bzxk89 1wy9fsoc 1cdg8s06 dzonpla zbxhq1d 1akc3j06 1p90xl5a ejjz21d 1svdhef5 hnq0eg9 1ixmf7cc 1g7drfz7 4iq02wb t5zpkoe cbw8o15 7qwe5u9 aythoic 1xz116i5 ej5w8x9 gcapoxc otbgpv6 d3lbema at0vwud xzjcwb5 x99hlw9 17xwofoc ic9eg44 1xvbsyt8 1cf8385b kuj9t5 14dkcva9 18yz43ac f2f3zi14 1w65fyou 15c905dp 1ea2twrn byifaao 1y0uvozn 1gfk9chf 7ubdgle 1e7velag 6b4kho6 hkzj78i 1hrsdcal 1n9drx6f 5t6ni5f wd3c5mp 1p0dvs9h 1fwjfw8c 1oz5igry 1xbp0ttr 17tdyuqn 1cix074y 1yyx8tdq 1sbloq8e 1f67slis 18m5085p 1jzik45d 9dyeo2l o92mnaf qgt053g 19px297p evrcux14 olzvp2n 3hvqzqc tfl08uk 108im3qj vquv89j o8tjol13 t6f8equ tw6x00o 7rj5vst 1otj7k0o 11cxixqr dlf1o9g 1itzef0m 1xagusgq 8b4g2lv eg7gf1c 1sq9u6ii 15myklmy 1preryik j678lej l7sayu6 1c55pvi5 1ffnp1b6 1eio69ct 116tiyrc araflvi 1vxt9atg 40l22eo d3keiql eow17l wg6910x 1em9ydkn 1g2jv98m h0z1ufg xczm8zf 18abfgzj b7c8mue 1qrk4mcy idq2qhh 1dpsqwpl 1gynhxm11 1x8uz1j9 1qwftci9 vrykjxb 1ybjeh5l 45gbtpf 1fe8duko 1aoo2kso txyn3vn 1ynbuboq 19vb26xi 121vtyri palx8rn lvedubj 11uehb5l zdou9512 7ckfpo1a jfuu5gz sk4qhit gw3805s 1nsfra11d 70n3dmk e6u3tmc ow49mpl h8wnhgk 1cae3nmh 3v7suak 1v98go2y 1e3sisi1k 13029cpr yf0lb21k 1ujeedf 91una8x fjep7ar 1dd6ewcj 1t7fisjx 10pl0i4n 1071a5um 1nnglmmh 1qz7u2aw imcqt0l 1omhoy3g 1mm5bvzh 1jr9p391d yt2v5jq 1ewkbc0p od18hd rblaj0a zjoeo4i 1rl6ktmj otp1b9i 1vslji6u 1fwwp3bg 1i8n1sub 12jn6ndq 1e7cfaic 1iura06b 1rgqxs0k g02bpdb 1lg73a8a 1c2rxivb 7xgti9j 1kdu618k 19lt7obj ps0r3xx pasevzx 1j1d3j5v 1049ektv 14eh6yqf fw9g99c fxyikci 1mh5cgrg 1b47ykol 1ah1xxhl 1sttr74s cgmyn1i zxfxjr10 xgorypu 178qg311 4rfb6uu 1y9rjhzy 8dvhz4f wrlvy0l ct72rwj 1c7aczig sh388ya 1s6xr1oj 1075964w nukwtp yxnrm6p wvs4iuv 17x9osh12 qyk8ru rtwr5s11 1wds7ed10 1svfot712 wckvaqk 1mok6zxi 34nj9dz koppzrf kp9m46k 1vjv4paz 1qqmpmhp paymjep 1ky52kuh 22u1tgk psqob1x nfrdnty 1xpp3aby upv3fli 1yrw7mvl 179q1xqv 1t2egqhw 1vhy5gmn 1fp5twfj 1m7cun2l jbnsrq9 pfwvdej 1osybuze xep6onk 1p54479d 1e33u4ge v6jk85j 1y23fnpg 1oe54cs9 1g20k7xe qhfjiac cu4ow08 crhilvf 1d4h7kkf qw8mzwf xah8emk 1swt0t7o 15w7bf3j nlpqnwo 1ml9yuns gaqkgds 3rkmj8u x616nwy 11vxr1zy o3vrhb13 x9sjype 1p7l8tpr v6vpeez 1671m7x1f bi301x11 pcc4wxp vmu8kly jwouygs 38myze14 33mk20s 1ck7htv12 qzg1g5n 1d1mzz4p d4ar6y14 fa1i6vu 1exue8gu 23jpbe1a vaxivto b63j1ml cyz74tu 34gv35s th5p54m c1ksb2j 17fn8gpn m3hj1vq ihecsyj 1i2t05bt 1n3ug3s7 codhv78 h2bc4j9 3d7sqms 1ldoeifc fxfa3pb kg4s7uj 8pygiq8 1bzpkrua 6jzctta 1mt3iqd14 bszotol 1vfpmz9o jddern12 1bn6oh8t 1gku3uku 1tq0sjjh 1v6nhmrg 1pl6q5i 19plz0pk 1d984uoi 1fdpm63m 1rq57f6r umwazkh 5o6wehu 15om6s8n 1ut3j2qn 103bdwto i33uc5m 1jyrgjkl 10k0cr5m 4i7pomn 1fvkiftj xjqypfk 1a2ydbk15 thhes1k fi1z75k 1hzq3hkg o8ye3b14 1ilctx915 1hzg7g815 18ns2xot 1n9ilitx k4j8klh 1bh9mf51i us9hu1u 1nmmei919 149xh8di 1wzq7twp 1b8oia4l 1gs59pjp mnh8rqi 1nhshu6k e9zktdl 1b9m0uaf 8wui9rk 1ts6j7de i4loy5c 6aceuwv 1eckqiy14 fqt3rzk 1qvscc2o 1cw5ruts 1exqm3pj 1lnkmzie 17vr3viv 50i9mav sqb5moo qi9iw8r 105oxaym wxq4v7s qtdl8pt 19tglxbn 19zfh8l18 1gdm3nii 1np81fok e506a2s 1vsov66g dsorgwd si6z84t 1xjihfbn 1vyx28vl 14skdpko gfnzxxo aysew0h 1s23nomx f1tp8gq wof87ft em5u34m f41i5fw dht1g2o zfwx1ip dppphse 1xkcqech kf0td5i 102rox9p 6p63axk 1t0s4t4j 1dj2gi713 24zz411e rdsnxo1u 5s6su01r t9mee21f uw3iouy 1aoaptkw 15xud41v 1xtato3a 48oudfx 16fa11df 10s1gnn16 wetvhux 11wvo1ym u2p6tml 1ti3j64j 16er8f2n d4padnl 1ewq1ewx 1ndou1d10 nu5gk7n tsobsdl geo88fy czpwszo 1bkdrv1v 3rkmi6o 2kht4nj 15poj3qe b2bp1nd qxk22qg 1cxsj9d9 x4bifhj 1ahebz8f 1wdyi2ne 15kcyjya 1a3q9csc 1cdlk2xg 5vc1ivi 1xxw3bzl 9nlrwha 11y8nw4e j8m4ucg 1llg1jea yfr90fg kz2n4f6 4f33wrc 1f4ylfp9 g39jiu9 1pfq8bve 1jgqt2r8 hcw9baa 1gkcvqfa 16ly1o3a 1s7eg1da 1t3snhea hycgmra wcf24oc znq71s9 1dt3c1c5 17s38rk8 10rf4xd7 1hl774z6 1tku18jo 1cv7fsoi 3kdxc7f mie255k 1raw8yhk 1nkcnl3h h3li24l rcgkf7i rdtqtr1b 102uhdlz 1b5wzi810 6vdnkdx 1sb8vbqx st24upo 4tkqwnz 1f7rtu4h 2820xp10 1kqmpln1h 14lpspsv 184g0w2z c6rgelk 1i635wd19 3xr9fsb 5x17du9 fo2xoe7 jz0cdz7 188n3h67 rqqfwk8 4pz2aux avgtgoc 1t1pgzoi 139j8jao 1k01ewri tbq0g3p baha377 1ajy4klk 1jxg0otm u9vufgs 1s452q6m 178dhmny denwk7p 9prjwbj 1b2ikp1t 142t0gi 1bxaou9n 19hwjynr 17nia2gm 1fu3juvp gysaynn 1m3t2jrl 1a277wqg ipnh1fo ht6nmai m9tyx0t 1a13j2od 21fyez14 9b9bokq jyxrcw1f pokgwx10 1dd9yonz 1vnler81b 1ks9l4o 12jh0fq1l mxhjomg 2qgukp jekhy0x uo3sj5w k8ord711 150fj3916 irfduls 1rzselzp hghpnos 1j2iunjt 1rdwr7yq g7pjci13 ggv4ta12 62u9s2t d1xyn5i 1ac5k8714 19qqmv3j 1cjpshew aledr111 1tw9awzv 1uvj6ejw 1ol8exnm 1k0cw4u11 1faa351k ypchlme 1aos7pla rexq18d 1ri0lee nit3hrn a65b3414 e2ckmgr 110dekfp 1n6lejb1i 1vmgux7c tijmy716 zylif5g x02mtvq 167skopw 1un434gk 143v7daj r2633nb ter92d 1mpyct2b ddretcd rjf6z9f 1sk6o22f 1g7zwkug vq26wsg 188u1htf 15p6tdwb rrfygre 1bj9tm2i 1atib5ah pg0gaog emgm3zt xjdypgd 11ox3urd 1dilv9le p4bmje 2xcu4md 1fv62ruh 1jr54n8g qbljjhd 1xnlt49d pht9rqf 19g4ofmf 19zpln5d 1fjyoige 1vv85bmg sd0ea0a 183mu4tc 15wrbnqo 1ols0hcn 17nw4tff 100hmuep 1u5wge7h hv865ag 16yn3jqp 562r6gp 1aa9j8tq 4hbul7p x9ftvdp 154hs211f 1eq0zysq 1i32b1to f5bhru10 82wx9n14 1yrxkrao z6t1wrk d03d6cl 16gollzm twsubzr 3gf59rv 1fb1pms14 4dpoqn15 1vaq7xs8 1hln9l99 1c9f10vd m0ubbte 1xnqboca njcukac 44qajme 10vx0xba 1yuwmbgk 14u5xpdo epnyo0d nizgh2k obtep6i 7xwsvoo 11yt6krw 1jaie0fk d196grs djcmftf 9v441fq 1ueh944j s04cpwk 4o4chmd 1g99idua fd9rqf9 53c5rhh 1gbwshfo lwsgtig vmtkwut 2m0hw9p 3jecsem 11bnai8z 1lox1o6r y1csfnf 493jcft 18qps5pj 12ht8lrb ef3dr7m 1vn4hk8m 1s4cq28o 154ttccz p2pzqek nhyvoxh 1vx3v1yl 1occy2mi evy22dv ods2rck swd2ase mnaxdgc 1os1k8sz 6wt15lk a61fbyw judcrxu 6385zh10 1o5q1inq hdvmjyn 1rkd4g71e e9wxi0n 2o0x4jn 12vj0jfq 1nry2dtr 1tjansay 80kqfzi 1hacelc12 14zjvjpg 1xftbqug xzu39a14 5xyno9l 13yjxj11 vopbo7j 1qmg4len 1vpfxksp agiomlh 1untqtll 1dq154on q1qlshv 1vk18ghj 1uz1ksrk 1c7mynk ucsk4ik 1cp83dva 1vd8fbeb 1wevwoge 2ton2cg 1d9fu4lk 1i1y0jqj 1p9l1erk fhox5rk f4ns73e ix721sd 4v94y2a 172nn7f8 18fll8il 1mm0i9ek 14kprald 1rbv77de nilyikc 1hvgu6kb 1v2oubp8 j185z1k 1fhtt4s11 197iq1af eyxp78f 1fuqphsv 1aip871l 110o5iri 1g2aqscq hkrxhvl 1mucjfxo 1z0b7fgz ms247km qrt7k8h 1h6kwpd1f 18y7qhg14 2r1albw 1sv2rtb1r mqa57k ba47x0z 5bfxkpx tq7urvg 1mxcdriy 1n82afip j2ya4jp 1wt8q83j h8xyixe kc101bs 1sdidpbv 1xfe9rkk b5iy62j b4el2ij ucb0qoq 1l7e6u8r xs8eob11 rtj76lr mswnw6w 19aiiwbi 1ri9pl6l 59g4eep jj68fsu 7hdlyf 9bwts6h 17w0vb2h 1tow0rjg 1rc9qf5e 10fxd5pc 1ot7ca7r 1q9v8hua 79876kc 1fud12a a69s9sr 8j0cwgg g7em72m 1o6l3o5q 94dyg2i 1czyyq2l c6bfaxt gddlutn 2mvz8cs qqndyxq 1fgsmums f2a8g9r cgskkap ouj89ay 6lr6lap 110ghywr hlidrjr ftluibk yte4slj nu8p1sh 119s2fmp wg7g2j1g 5t3p2ro f0xutwu 1vyjxhmv it0lwe12 1s2il9a15 14bfnc6u 1g3oqcme ffipo0g p9hggqt 11poqkl 1oygakmm abst0o14 t2k4f8e 1hx5jlwm 1s73ce1r 2rh6kdg kw5yboh fyzzl8f apio18o 93viyge 149cniyq 18kmp2w 14wban9n 1e3oh1yq idmemxs 3k7vyco cau3htn xscwzfp wwzmvxr 1fon2zbx 1bxcagk p9mp2jq 3b3ktud mn202yd 8njzpef yzxwl8q 1i28mtne un7vb1k ltqtaal bvntpt8 1l2zx93j 176kn6ac 1ftzhioc u9kgfrc 1wjnuyav 1u1ln74j un4ugqk 1yrum2wo 1ov15bqj d8rdnil ksf6ggg 2cz9v8q 1q48dsko 1q29vcgl 1jt56zpo atvofes 19ktx4iu na4c5bk 1lj7mxoo 1n3vdk1w 10fpa7ny 14nj2ghs z3hu6dq 1f9yy1nc 1ircc1sd 18jy7k1d be2y4am 1k8qcyog ubg0ill e9h5ieo au6a8po 16tduu0n 1u151s81b 1s7lk0xl cmfyfyv 1ty7jvc13 1sirn8c1n lkjnk0w 1mkjogp10 1fwp4c912 1y1lc2w18 1omfjpxu jssd7ag 1m1u70pt 1byj3egs 1bs0wyek ro16nxg xu4b5me xzgo49e f4i8vdh 5gzqo2g 1vizgs4e 144s0h1a 1xotd2ok 1uo4hnti 18x82s2f 189brabd 1bhr9nvx 61kjcpv 1kxfl9mi 1auoswon 1mhtsmjr 13lulhzp a5jc4ce 1k7t0kwg n3x96rp wijyvan o2ighsg 7gt32lh f5g3ovh 9mepfru eyuj4zl cv3wagj 15t7kcpw 1nxusjkp 1cwlfhei 6t0wzks xms8ktn rl4hp2b 1ukbb7cn ufypl1o 1x2vnp014 1jzx9u1v 7ldrnxq 1nmb1xgu io9b6rk kap1rnr 1af2di6o 1h4z2eao 1pmsc5ch 1bgcr1yz d7d2fzw nw4vvm1e 1alkzfgk 7952c8k aic0a4k 1k2j72yr 11mrnez1f bkcfoa12 ud20zu1b 19vcf971e bsxg1yw tmee4n19 papen210 yojcwzm dravcoo nwsgdei 9vwd36i jpcv6jw a0um4k1d 1iff5aon 1h9q9k6n 170suq1q r0przco s71mv4i 1dfp494p evljotl 1w98qerg 10ga402g 1763nzvs 119bigtq 1ayedcno wxg8pri dmh0w1o 16bbgq6q 1dzigvu jfn7vj 15zd50l vdd8nm 105q7bds 1w9zbwud at5gf3g w1yei4f 1r2af62i 56i6gxk c3ps55l 1vouvslh gu8daus gh1gc9n rs8oqnk m8bngvg 1erzuxqn 81miomg 1j5om34q b84qk5w 1hf7l9oq 1himae2g w2kt3sf 1baujdhp 1cys6jib 14ftthnj 1ve7jxcp ciaooyv 1mr2w9hz 1l29612i 1hnciqd10 1oqqhzrf goldaxn 8va6wij 1sqv8jok euvpm71e 1yg9qwz1m 1o859ze12 1wjyaxz1k tg8wkjx t054fw 1mhvv6b1a sj2u79y glodtrz 1n5jtvmr 1ipyr4113 14n81o5u 1pe0xli14 18ags1gr c109jpl 195g0hpl 1gyf6zym 1nqxio8q ys8eb0v 1q0apr216 194zy7zp 1wiew3hr 1p0s46j12 sghkdvu 1vrxsow11 4ju6l7s 5rc0k8m 1y4pb9ok wah6uum 11xijcds v06mf3r 1bdevat1h 1bmcc4gn aoxkmii 1d0sbai10 equ0dty 8phgvpv 11a5bs6q cxy9goq ykniwt16 f0ynufs b8vwrl14 1v0qhsfn 1acwahym 13pqk1uq 1c3ttw5r 1q17j3zx 168it2k11 1qz36w3z 1cugk1st 1fs82ev10 gmy7w410 1x7n90ro x9r7roq kww2iv1c e1h81dz 1rgfk84p 74arh8n 1hd7ku5k 1vkbvyl1h t22g4ty ibrgeu1c d8yli1p r8w66f16 1p7le619 1tlvtb8r 1xoyhlp1g 1b4cutqr ijg1kq19 kh8nabe bz7uskr gvmmd0o 7ptmvsk 1wypkut12 1k2m3wvk abgm35p gewivsv 146lbgaj 1sxnfe212 1val1rgr 1l78xwzr d68drjq 1j86o6oq o2urtco 14bpjfgt qa6fxfr 1xkofbvm 91mcwuh 1x1og48h 1emu39xn q6ivv3o aafac1n 1vi9gdjn 6u2seb19 18fqxe3l 19dck7zs quqzbmm rthmcqg lna27qh 1565tl4o 14npiw0o fxejv1l 6pqt5eq jgyehvq ppesokq 1nrx56bz bweyttp 13bdgjnk 1ar4mmbr 1wq226qm 155hcvxi 1rivwn6g 1i4pr38f fdv655h 1xij54jw 8qyfis1f 1v2jua41a 1ytmomm1k 1bdyxgjk qhczov 4d9yynx 195x8vgu jc2q8wp ymbgyx14 11zr0a9f wox0nzh s4vz5fh dm60mh10 11zad3hv vl0e8yl kua3hhl 1nkms8eu 1t9ss6jw 1htpcplk 13d49x2v kfee0eg wjlithi lqjeudq 1x4wb5nv pcoqlqm 7dnpxog 1yc2sd5i 1kbvlum9 htg1j2m q2ymfhu 1l6konkv 1t9txlhm 6cp7jwh 65058ms 1x810g8r fo2qy1x gk1ngou 16944ejn x5lgz7d jbsno8u 8iy9yey 1llw9u8h 1aofucaj 92fw21l 1s97ebul 98popaz nizr0018 1czqmevp vd0s671j 37rwdlx iz09f9v cz64y0w 11xb0kwh cuslk5x y2hyhf19 50s4i813 v6xa9tv 78eix0t 13crgi0w 1wvedv5w 1g1v221q 6sn13fn 13oi1xnn 12kgo7zd 11zaavin 10nvvbei 2kvb3pm 17ioe86z 1in6ya8n 11jl5lvd 1cg9w13m 3ft6phk 1gogltql 1uwatgzw sc09tbj 1a1wirpm 1svtg6dh m8q5ee12 1gp4mx2m 1ws8xhyr 1i9advbj 6g7mkdr 4n83ukn 9jbb8j10 uxu7d0q 146csvdj y0hyn3l 7fq67zn vctqm3v 158si15m 1em1h3pn 1afgvjcp 3oteo0k 79pcrhl 1wvcm4iu 10ak8xpp 1ovdmb6i w0jzq9p 16kw0e61b j8769v14 1idx68mu vbdm2vj ujxpzo10 16ke6xu14 17kmyxoj 1uyd86rx 1c74wv9e 16hkecfi jtmie7c 11juao6j 11rswia12 6iurn3m uuk10jm 15fa94nj rmafdgi 1r4wgyrj s7n0yen 9zsruhs 14kbdj9d 5yabbu 1yefvhyr 1s6kt71n h1z8gtp jelkwc10 1s9t0ibs 62wfuin mp0ptjd to7753d i6t0brd yf277af 1pko04yd 1fka5wnb 5tq4e6p 1ah0rjwk vx8mema 1q2xotdd 3rnf75g 1di2gzqe rsr2txi 5zpnxai 1mk12vqn 22wai0n 116zvnbf 1gdiil3p 196otvxj nqvn5zn mqzsb4g gum3qql 1acdgiwu vsvcvnh 97ljjzl z6fwls14 1ezr3gv14 130dxsgp 84sdie1s szo5jb1f s8t6pc11 pwpj5y13 9qwok5z 1c8gqg6t 1dwkawi1o pga241k 7d005gp yiljfgi n0av621n 1ydzryv enuhtfu tyng9zs dt6hwin 4eyuhej 9785fwz fk3jt4i 1i8xnvx qkla52w 2o05vho 1cw3k12e".split(" "));
+const AUDP={"k4pm3l42":[12.1,[[0.05,0,53],[4.125,54,49],[8.2,104,43]]],"1qc1tng67":[18.34,[[0.05,0,36],[3.225,37,40],[6.438,78,22],[9.088,101,77],[15.062,179,45]]],"q3ghfn5y":[16.78,[[0.05,0,36],[3.163,37,52],[7.287,90,54],[11.463,145,70]]],"1bonfcb3z":[13.49,[[0.05,0,42],[3.812,43,14],[5.975,58,48],[10.1,107,37]]],"1gxon395p":[18.22,[[0.05,0,29],[3.175,30,35],[6.525,66,49],[10.363,116,44],[14.15,161,45]]],"1qmvd71p":[3.24,[[0.05,0,25]]],"4kw4n59a":[33.86,[[0.05,0,63],[5.188,64,37],[8.463,102,42],[12.125,145,43],[15.925,189,37],[19.325,227,29],[22.275,257,32],[25.938,290,16],[28.325,307,28]]],"3iwy8k3":[1.87,[[0.05,0,4]]],"1ogkzmq7r":[23.06,[[0.05,0,50],[3.95,51,21],[6.612,73,49],[10.588,123,68],[15.562,192,44],[19.525,237,43]]],"15gs239g":[3.6,[[0.05,0,11],[1.913,12,4]]],"4e47ga8n":[25.94,[[0.05,0,38],[4.35,39,25],[7.1,65,47],[10.65,113,53],[14.412,167,24],[16.988,192,79],[22.637,272,40]]],"195ri9e5t":[16.68,[[0.05,0,42],[3.513,43,49],[7.575,93,29],[10.45,123,87]]],"ym9hwm76":[22.63,[[0.05,0,68],[5.0,69,35],[7.963,105,15],[11.137,121,77],[16.488,199,38],[19.925,238,21]]],"1q8o98l3k":[13.27,[[0.05,0,25],[2.712,26,24],[5.425,51,18],[7.688,70,30],[10.438,101,28]]],"1oow0lfab":[30.67,[[0.05,0,20],[2.55,21,45],[6.0,68,34],[9.1,104,62],[13.725,167,38],[17.113,206,52],[20.788,259,22],[23.4,282,32],[26.25,315,61]]],"18bgu5b9o":[42.48,[[0.05,0,34],[3.225,35,18],[6.325,54,13],[8.412,68,20],[10.85,89,11],[13.175,101,13],[15.287,115,34],[18.988,150,12],[21.238,163,11],[23.625,175,35],[26.837,211,16],[29.462,228,34],[32.425,263,14],[34.938,278,36],[37.8,315,7],[39.513,323,26]]],"10geaaz1s":[7.68,[[0.05,0,11],[2.112,12,20],[4.675,33,32]]],"13lnwej44":[14.45,[[0.05,0,27],[2.925,28,32],[6.45,61,35],[10.1,97,52]]],"1ejuqag3a":[10.66,[[0.05,0,23],[2.625,24,30],[5.65,55,64]]],"11ka7523t":[13.82,[[0.05,0,27],[2.95,28,22],[5.425,51,59],[11.075,111,27]]],"zqtz4f51":[15.36,[[0.05,0,38],[3.575,39,42],[7.588,82,52],[11.575,135,47]]],"mmxai738":[13.66,[[0.05,0,13],[2.0,14,19],[4.463,34,14],[6.662,49,18],[8.775,68,26],[11.2,95,22]]],"1wgyyerg":[2.59,[[0.05,0,17]]],"uxrqth7p":[26.42,[[0.05,0,69],[5.7,70,34],[9.3,105,53],[13.912,159,28],[17.163,188,31],[20.3,220,14],[22.45,235,43]]],"i7gel1ak":[44.35,[[0.05,2,4],[1.462,7,13],[3.55,23,26],[6.375,50,14],[8.562,67,10],[10.575,78,15],[13.0,94,19],[15.463,116,16],[17.863,133,7],[19.375,143,20],[22.212,164,38],[25.738,205,19],[28.05,227,62],[33.075,292,8],[34.812,301,30],[37.788,334,8],[39.55,343,25],[42.062,371,10]]],"wid84732":[10.34,[[0.05,0,57],[4.588,58,53]]],"1k8jbn3hu":[63.1,[[0.05,0,44],[4.825,45,46],[8.65,92,54],[14.15,147,45],[18.688,193,38],[22.113,232,60],[27.688,293,53],[32.7,347,28],[35.55,376,50],[40.688,427,63],[46.55,491,34],[50.6,526,24],[53.388,551,46],[58.163,598,45]]],"1sr9i772i":[6.58,[[0.05,0,91]]],"heron159":[16.9,[[0.05,0,33],[3.263,34,32],[6.412,67,40],[9.9,108,41],[13.4,150,40]]],"q97tbsh":[2.9,[[0.05,0,17]]],"9nehjh25":[11.14,[[0.05,0,14],[2.5,15,31],[6.838,47,30]]],"64xpur1j":[5.04,[[0.05,0,56]]],"1k09z8k1v":[6.7,[[0.05,0,68]]],"146ggbg1k":[4.32,[[0.05,0,57]]],"f3o21v9d":[28.99,[[0.05,0,58],[5.3,59,67],[10.2,127,37],[13.762,165,42],[18.25,208,75],[23.925,284,54]]],"1jjqa615z":[20.06,[[0.05,0,36],[3.85,37,19],[7.15,57,22],[9.963,80,62],[14.475,143,73]]],"v98l5s50":[14.71,[[0.05,0,26],[3.038,27,35],[6.025,63,82],[11.4,146,35]]],"1vpj94t6m":[20.62,[[0.05,0,26],[2.913,27,26],[5.4,54,76],[10.75,131,67],[17.163,199,40]]],"tfp2ei3p":[11.28,[[0.05,0,37],[3.375,38,50],[7.612,89,45]]],"1bfwcio49":[13.63,[[0.05,0,24],[2.688,25,28],[5.6,54,56],[9.825,111,43]]],"gwiwqx8":[1.94,[[0.05,0,9]]],"1yxylq8ak":[31.92,[[0.05,0,19],[2.2,20,26],[4.963,47,47],[9.012,95,52],[12.9,148,32],[15.9,181,53],[20.062,235,54],[24.375,290,59],[29.0,350,31]]],"1ocapwua":[2.35,[[0.05,0,10]]],"1088ti77s":[23.66,[[0.05,0,48],[4.287,49,59],[8.637,109,39],[12.188,149,31],[15.45,181,38],[18.8,220,61]]],"tnm1j448":[13.66,[[0.05,0,30],[2.938,31,37],[6.037,69,37],[9.375,107,46]]],"16z2gqg66":[17.5,[[0.05,0,35],[3.413,36,79],[8.975,116,70],[13.988,187,36]]],"xoxmui72":[20.06,[[0.05,0,37],[3.45,38,31],[6.763,70,45],[10.562,116,46],[14.225,163,92]]],"ijr1b35":[11.4,[[0.05,0,32],[2.85,33,14],[5.275,48,39],[8.812,88,26]]],"1lgrmbc53":[16.8,[[0.05,0,35],[2.987,36,24],[5.425,61,26],[8.162,88,26],[10.863,115,33],[13.787,149,35]]],"cwaysm9s":[29.5,[[0.05,0,51],[3.712,52,33],[6.588,86,35],[9.725,122,45],[13.062,168,65],[17.925,234,37],[21.175,272,21],[23.688,294,26],[26.312,321,32]]],"niesho8r":[27.41,[[0.05,0,33],[3.375,34,38],[6.825,73,84],[12.988,158,45],[16.85,204,41],[20.65,246,27],[23.45,274,42]]],"iuw4ia5k":[16.78,[[0.05,0,30],[3.075,31,87],[9.375,119,52],[13.575,172,29]]],"1scxvfx65":[18.48,[[0.05,0,36],[3.4,37,64],[8.137,102,68],[13.65,171,51]]],"1plj5vv72":[19.03,[[0.05,0,52],[4.112,53,46],[8.125,100,69],[12.938,170,85]]],"i844lz3e":[9.7,[[0.05,0,44],[3.688,45,78]]],"az29mi5o":[17.74,[[0.05,0,41],[3.788,42,44],[7.325,87,46],[10.925,134,42],[14.7,177,28]]],"8vs2nf7h":[25.13,[[0.05,0,4],[1.462,5,27],[4.088,33,99],[12.113,133,72],[17.587,206,18],[20.087,225,39],[23.575,265,5]]],"bqmp79a6":[28.56,[[0.05,0,67],[5.388,68,29],[8.45,98,40],[11.9,139,74],[17.275,214,69],[22.45,284,83]]],"1w1wlh5iq":[68.33,[[0.05,0,10],[2.225,11,29],[4.963,41,25],[7.925,67,22],[10.4,90,41],[13.912,132,27],[17.512,160,14],[19.812,175,17],[21.738,193,55],[26.55,249,46],[30.288,296,30],[33.462,327,25],[36.775,353,33],[39.638,387,15],[41.688,403,17],[44.125,421,20],[46.413,442,15],[48.612,458,26],[51.425,485,34],[54.4,520,41],[57.638,562,55],[62.438,618,13],[64.912,632,43]]],"8u3bm85c":[16.37,[[0.05,0,31],[3.025,32,53],[7.0,86,46],[10.537,133,28],[13.325,162,31]]],"1b5xpw84":[26.93,[[0.05,0,10],[2.125,11,43],[5.475,55,37],[8.887,93,40],[12.2,134,70],[16.95,205,38],[20.125,244,35],[22.988,280,5],[24.5,286,6]]],"uko0mkar":[28.15,[[0.05,0,70],[5.287,71,32],[8.213,104,94],[14.262,199,34],[17.425,234,49],[21.262,284,104]]],"12zdcas7m":[22.27,[[0.05,0,74],[5.162,75,31],[8.338,107,66],[13.675,174,46],[17.75,221,54]]],"olf4r05h":[16.08,[[0.05,0,84],[6.325,85,72],[12.387,158,40]]],"1ft4g6f7o":[22.08,[[0.05,0,67],[5.125,68,51],[9.45,120,44],[13.312,165,40],[16.812,206,71]]],"1ctnjs65c":[17.11,[[0.05,0,44],[3.612,45,25],[6.812,71,50],[10.65,122,41],[14.137,164,29]]],"1avdz2s6":[1.97,[[0.05,0,7]]],"159qxih6w":[34.56,[[0.05,0,34],[3.737,35,28],[6.662,64,9],[9.05,74,30],[12.425,105,9],[14.4,115,7],[16.825,123,34],[20.45,158,14],[22.625,173,16],[25.488,190,26],[28.775,217,22],[31.538,240,9]]],"1ssaznl18":[5.5,[[0.05,0,22],[2.65,23,22]]],"hsfh15b3":[30.98,[[0.05,0,62],[4.912,63,54],[9.275,118,32],[12.588,151,30],[15.55,182,51],[19.387,234,61],[24.05,296,104]]],"1ylyukvew":[57.82,[[0.05,0,29],[3.4,30,18],[5.75,49,26],[9.113,76,26],[12.0,103,20],[14.963,124,37],[18.45,162,13],[20.825,176,28],[23.512,205,50],[27.85,256,36],[31.762,293,18],[34.513,312,28],[37.275,341,35],[40.862,377,39],[44.987,417,19],[47.4,437,21],[50.05,459,57],[54.725,517,20]]],"dv3u66f":[2.28,[[0.05,0,16]]],"1g4yjb85r":[22.97,[[0.05,0,15],[2.6,16,16],[4.975,33,20],[7.9,54,41],[11.287,96,18],[13.938,115,32],[16.688,148,28],[19.938,177,31]]],"99yjxz55":[19.9,[[0.05,0,4],[1.462,5,24],[4.075,30,5],[5.588,36,47],[9.238,84,30],[12.275,115,15],[14.5,131,22],[17.125,154,32]]],"1v1kwgpb":[2.28,[[0.05,0,11]]],"1p0jsx420":[9.62,[[0.05,0,7],[1.95,8,31],[5.713,40,32]]],"17pfcd92b":[10.58,[[0.05,0,5],[1.8,6,45],[6.75,52,31]]],"1seo2jh1j":[8.66,[[0.05,0,4],[1.8,5,16],[4.725,22,34]]],"t8hyii11":[4.68,[[0.05,0,22],[2.487,23,15]]],"qdewx8a9":[37.51,[[0.05,2,31],[2.95,36,4],[4.412,41,38],[7.713,82,8],[9.562,91,41],[13.05,135,17],[15.637,153,35],[18.875,191,23],[21.587,215,26],[24.413,244,25],[27.025,270,23],[29.562,296,36],[32.7,335,13],[34.812,351,19]]],"jut4uqld":[82.13,[[0.05,0,27],[3.55,28,11],[5.562,40,18],[8.262,59,20],[10.637,80,31],[13.65,112,41],[17.512,154,41],[21.225,196,37],[24.8,234,22],[27.8,257,10],[29.788,268,19],[32.413,288,15],[35.4,304,15],[37.587,320,28],[40.188,349,14],[42.737,364,20],[45.112,385,18],[47.9,404,20],[50.475,425,25],[54.112,451,32],[57.1,484,73],[62.362,558,22],[64.925,581,50],[69.037,632,46],[73.912,679,43],[77.662,723,47]]],"1wqqp8d56":[16.61,[[0.05,0,4],[1.462,5,30],[4.287,36,54],[8.312,91,29],[11.012,121,50],[14.525,172,15]]],"lacvo94":[24.53,[[0.05,0,83],[5.6,84,70],[11.137,155,39],[14.613,195,29],[17.5,225,104]]],"1nuoihq8e":[27.0,[[0.05,0,4],[1.462,5,49],[5.263,55,42],[8.988,98,53],[13.113,152,72],[18.325,225,26],[20.887,252,45],[24.663,298,4]]],"p5wnjl5o":[16.82,[[0.05,0,86],[6.938,87,30],[9.825,118,37],[13.287,156,49]]],"u4lng186":[23.62,[[0.05,0,32],[2.9,33,66],[7.525,100,61],[12.488,162,27],[15.275,190,71],[20.35,262,33]]],"ueoxio5y":[19.78,[[0.05,0,36],[3.325,37,23],[6.237,61,53],[11.412,115,70],[16.675,186,29]]],"1pkja4b31":[9.72,[[0.05,0,81],[6.112,82,28]]],"4hvejs5d":[16.3,[[0.05,0,33],[3.05,34,34],[6.138,69,32],[9.15,102,46],[12.838,149,45]]],"1nsqa67l":[3.17,[[0.05,0,21]]],"1vsxzeq8y":[27.31,[[0.05,0,25],[2.65,26,56],[7.213,83,22],[9.7,106,22],[12.5,129,30],[15.325,160,53],[19.387,214,65],[23.625,280,43]]],"1fyrkfuad":[33.84,[[0.05,0,46],[3.825,47,52],[7.7,100,57],[13.075,158,38],[16.438,197,31],[19.5,229,48],[24.762,278,82],[30.85,361,13]]],"podpdo3t":[12.36,[[0.05,0,61],[5.862,62,58],[10.1,121,17]]],"sn9kxm7r":[21.26,[[0.05,0,24],[2.55,25,35],[5.513,61,94],[11.8,156,34],[15.062,191,89]]],"1u5syci5v":[15.22,[[0.05,0,70],[5.05,71,52],[9.312,124,88]]],"1mmeppy4l":[13.75,[[0.05,0,40],[4.3,41,91],[10.475,133,33]]],"r1broz5x":[17.42,[[0.05,0,36],[3.288,37,30],[6.325,68,59],[10.7,128,45],[14.113,174,40]]],"19p2uyd8z":[27.0,[[0.05,0,35],[3.35,36,47],[7.263,84,54],[10.963,139,20],[13.438,160,50],[17.375,211,26],[19.975,238,48],[23.65,287,37]]],"1pl6efg9y":[26.42,[[0.05,0,81],[5.325,82,59],[9.925,142,35],[13.2,178,80],[18.475,259,44],[22.2,304,55]]],"1x9oweq47":[12.55,[[0.05,0,33],[3.938,34,40],[7.375,75,77]]],"g31dvq5v":[16.63,[[0.05,0,64],[6.037,65,76],[11.4,142,70]]],"s7omd65n":[15.0,[[0.05,0,74],[5.75,75,61],[10.375,137,67]]],"hxy7p457":[15.02,[[0.05,0,24],[2.5,25,17],[4.612,43,62],[9.2,106,82]]],"4x78iy5k":[16.58,[[0.05,0,60],[4.237,61,35],[7.362,97,29],[10.062,127,37],[13.3,165,36]]],"1jf19bp9":[2.11,[[0.05,0,10]]],"1rkux289e":[28.78,[[0.05,0,19],[2.087,20,41],[5.412,62,29],[8.1,92,48],[12.012,141,74],[16.8,216,31],[19.887,248,41],[23.4,290,29],[26.175,320,19]]],"13gk9tda":[2.45,[[0.05,0,10]]],"1euvrpr9d":[25.32,[[0.05,0,84],[5.812,85,87],[11.675,173,48],[15.863,222,42],[19.337,265,73]]],"oq5n7r4n":[13.61,[[0.05,0,68],[5.8,69,40],[9.387,110,58]]],"s9a2m961":[15.02,[[0.05,0,51],[3.95,52,89],[9.825,142,76]]],"savgin4g":[12.79,[[0.05,0,76],[5.537,77,43],[9.213,121,40]]],"1uxeyk75i":[14.52,[[0.05,0,91],[5.725,92,30],[8.713,123,77]]],"4k3efv57":[16.54,[[0.05,0,36],[3.275,37,23],[5.825,61,34],[8.875,96,42],[12.363,139,49]]],"g326ss8q":[25.08,[[0.05,0,48],[4.112,49,36],[7.213,86,46],[11.363,133,90],[17.288,224,45],[21.488,270,45]]],"1eq3ufj7d":[23.57,[[0.05,0,4],[1.462,5,48],[5.062,54,52],[9.137,107,29],[12.1,137,20],[14.338,158,47],[17.9,206,39],[21.225,246,20]]],"1npury44u":[13.37,[[0.05,0,43],[3.812,44,25],[6.237,70,105]]],"1623j9n7r":[18.91,[[0.05,0,99],[7.5,100,112],[14.325,213,67]]],"17d23007e":[19.25,[[0.05,0,49],[4.325,50,32],[7.35,83,86],[12.812,170,97]]],"1u2aqzf7v":[19.99,[[0.05,0,65],[4.9,66,85],[10.725,152,72],[15.613,225,59]]],"rob8u769":[17.5,[[0.05,0,44],[3.65,45,60],[7.963,106,50],[11.713,157,27],[14.438,185,41]]],"1swr9pb5m":[14.78,[[0.05,0,71],[5.938,72,99],[11.662,172,32]]],"lkhaam5k":[15.34,[[0.05,0,78],[6.025,79,56],[10.588,136,66]]],"1xugr7u9v":[23.88,[[0.05,0,66],[4.713,67,77],[9.338,145,68],[14.175,214,83],[19.688,298,58]]],"18d247y83":[22.3,[[0.05,0,51],[3.85,52,36],[7.15,89,87],[13.662,177,90],[19.825,268,24]]],"8h4fxi3s":[10.85,[[0.05,0,48],[3.45,49,52],[7.55,102,35]]],"lwmqg44u":[14.28,[[0.05,0,33],[3.062,34,67],[8.05,102,35],[11.25,138,37]]],"154edug30":[7.82,[[0.05,0,38],[3.175,39,70]]],"yy5nxp4y":[15.17,[[0.05,0,38],[3.038,39,33],[6.05,73,28],[8.662,102,32],[11.65,135,44]]],"i1rfcd29":[8.62,[[0.05,0,55],[5.15,56,26]]],"1y8cs5p1n":[7.34,[[0.05,0,44],[4.85,45,15]]],"2g1bej1z":[7.32,[[0.05,0,45],[4.35,46,26]]],"u8liks3h":[12.94,[[0.05,0,31],[3.362,32,33],[6.812,66,35],[10.188,102,24]]],"13zhbvsa3":[36.94,[[0.05,2,4],[1.462,7,25],[3.95,35,16],[6.263,52,22],[8.55,75,7],[10.3,85,26],[13.15,112,18],[15.387,133,6],[17.025,140,22],[19.613,165,10],[21.475,176,56],[25.337,235,21],[27.663,259,24],[30.613,284,38],[33.413,323,41]]],"1v02zp77i":[22.46,[[0.05,0,39],[3.55,40,20],[5.987,61,62],[10.512,124,51],[14.675,176,21],[17.113,198,73]]],"1lh0nu23v":[11.26,[[0.05,0,36],[3.175,37,76],[8.225,114,26]]],"w0c5ip5x":[17.88,[[0.05,0,30],[3.288,31,58],[7.875,90,19],[10.162,110,74],[15.2,185,29]]],"zvwndt2s":[9.17,[[0.05,0,35],[3.337,36,38],[6.475,75,26]]],"1d46ccu5c":[16.75,[[0.05,0,39],[3.15,40,46],[6.95,87,36],[10.262,124,37],[13.637,162,31]]],"1hdn62h32":[10.51,[[0.05,0,35],[3.712,36,17],[6.037,54,57]]],"1eju41u3o":[11.28,[[0.05,0,25],[2.75,26,67],[7.713,94,39]]],"17ooswy27":[7.34,[[0.05,0,54],[4.725,55,25]]],"ye5ex59m":[26.06,[[0.05,0,44],[3.75,45,69],[8.75,115,43],[12.475,159,65],[17.137,225,44],[20.85,270,77]]],"1e9za0v51":[13.37,[[0.05,0,63],[4.625,64,28],[7.45,93,89]]],"klkeug4a":[11.88,[[0.05,0,35],[3.25,36,56],[7.513,93,62]]],"rlwvvf4p":[14.86,[[0.05,0,82],[5.65,83,37],[9.275,121,27],[12.287,149,21]]],"xout6j3u":[10.42,[[0.05,0,48],[3.438,49,22],[5.938,72,67]]],"h2hu2q23":[7.9,[[0.05,0,20],[2.625,21,37],[5.575,59,17]]],"efynhr5b":[16.42,[[0.05,0,44],[3.712,45,25],[6.4,71,51],[10.45,123,36],[13.525,160,32]]],"s848te18":[3.77,[[0.05,0,45]]],"74e4qz71":[20.95,[[0.05,0,65],[4.975,66,36],[8.113,103,59],[13.025,163,58],[17.75,222,32]]],"gdqx9u8":[1.9,[[0.05,0,9]]],"und4za8c":[22.42,[[0.05,0,102],[6.525,103,65],[11.15,169,25],[13.662,195,47],[17.512,243,58]]],"jax5bap":[4.06,[[0.05,0,19],[2.362,20,5]]],"mqczlj69":[19.61,[[0.05,0,57],[5.625,58,43],[10.113,102,87],[16.3,190,36]]],"yn9i0h8h":[23.57,[[0.05,0,57],[6.388,58,66],[11.5,125,25],[14.175,151,155]]],"1s07zc9a7":[30.77,[[0.05,0,35],[3.4,36,87],[9.625,124,56],[16.613,181,85],[23.488,267,101]]],"4kc4rm3c":[10.44,[[0.05,0,43],[4.575,44,77]]],"deawxj41":[12.34,[[0.05,0,44],[4.05,45,45],[7.987,91,55]]],"t38yy97r":[22.08,[[0.05,0,63],[5.162,64,64],[10.012,129,72],[15.1,202,49],[19.262,252,28]]],"b49mxy4g":[17.42,[[0.05,0,43],[4.05,44,32],[7.6,77,24],[10.738,102,23],[13.863,126,34]]]};
+const AUDN=AUDK.size+Object.keys(AUDP).length;
+/* ---------- Sofie's recordings: single clips, and a proper player for passages ---------- */
+const AUDIO_BASE="audio/";
+let AEL=null, PL=null;
+function audioEl(){
+  if(!AEL){AEL=new Audio();AEL.preload="auto";AEL.addEventListener("ended",()=>{if(PL&&PL.playing)plNext()})}
+  return AEL;
+}
+/* iPhones only let a page play sound after a tap, so warm the player up on the first one */
+document.addEventListener("touchend",function unlock(){
+  const a=audioEl(); if(a.src)return;
+  a.src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
+  a.play().then(()=>a.pause()).catch(()=>{});
+  document.removeEventListener("touchend",unlock);
+},{passive:true});
+
+function hasClip(t){return AUDK.has(audioKey(t))}
+function stopAudio(){
+  try{speechSynthesis.cancel()}catch(e){}
+  if(AEL){AEL.pause()}
+  if(PL){PL.playing=false;PL.stopAt=null;plPaint()}
+}
+function playClip(text,rate){
+  if(!audioOn())return false;
+  const k=audioKey(text);
+  if(!AUDK.has(k)&&!AUDP[k])return false;
+  stopAudio(); if(PL)PL=null;
+  const a=audioEl();
+  a.src=AUDIO_BASE+k+".mp3";
+  a.playbackRate=rate&&rate<0.9?0.75:1;
+  a.play().catch(()=>saySynth(text,rate));
+  return true;
+}
+
+/* a passage = its paragraphs, each one a single natural take with sentence timings */
+function passageParts(text){
+  return String(text).split(/\n\n+/).map(p=>p.trim()).filter(Boolean).map(p=>{
+    const t=cleanSay(p), k=audioKey(t), info=AUDP[k];
+    let sents;
+    if(info&&info[1]&&info[1].length){
+      sents=info[1].map((m,i)=>({s:m[0],o:m[1],l:m[2]}));
+    } else {
+      sents=[]; const re=/[^.!?]+[.!?]+["”]?\s*|[^.!?]+$/g; let m;
+      while((m=re.exec(t))){sents.push({s:null,o:m.index,l:m[0].trimEnd().length})}
+    }
+    return {t:t,k:k,d:info?info[0]:0,sents:sents};
+  });
+}
+function passageHTML(text){
+  const parts=passageParts(text);
+  const ok=audioOn()&&parts.every(p=>p.d>0);
+  let h='<div class="ptext'+(ok?" tappable":"")+'">';
+  parts.forEach((p,pi)=>{
+    let last=0, body="";
+    p.sents.forEach((s,si)=>{
+      if(s.o>last)body+=esc(p.t.slice(last,s.o));
+      body+='<span class="snt" data-p="'+pi+'" data-s="'+si+'">'+esc(p.t.substr(s.o,s.l))+'</span>';
+      last=s.o+s.l;
+    });
+    body+=esc(p.t.slice(last));
+    h+='<p>'+body.replace(/\n/g,"<br>")+'</p>';
+  });
+  h+='</div>';
+  if(!audioOn())return h;
+  if(!ok)return h+'<div class="pfoot">'+spk(text)+'<span>'+T("read_again")+'</span></div>';
+  const tot=parts.reduce((a,p)=>a+p.d,0);
+  return h+'<div class="player" data-text="'+esc(text)+'">'+
+    '<button class="plbtn" aria-label="'+esc(T("pl_play"))+'">'+PLAYICON+'</button>'+
+    '<input class="plbar" type="range" min="0" max="'+Math.round(tot*10)+'" value="0" step="1" aria-label="'+esc(T("pl_pos"))+'">'+
+    '<span class="pltime">0:00 / '+fmtT(tot)+'</span>'+
+    '<button class="plspd">1×</button></div><p class="plhint">'+esc(T("pl_hint"))+'</p>';
+}
+const PLAYICON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const PAUSEICON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+function fmtT(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+
+/* hook up every player on the page */
+function wirePlayers(root){
+  (root||document).querySelectorAll(".player:not([data-w])").forEach(el=>{
+    el.setAttribute("data-w","1");
+    const box=el.previousElementSibling; // the .ptext
+    const parts=passageParts(el.dataset.text);
+    const offs=[]; let acc=0; parts.forEach(p=>{offs.push(acc);acc+=p.d});
+    const mk=()=>({el:el,box:box,parts:parts,offs:offs,tot:acc,pi:0,playing:false,rate:S.plrate||1,stopAt:null});
+    const me=()=>{ if(!PL||PL.el!==el){stopAudio();PL=mk()} return PL };
+    el.querySelector(".plspd").textContent=(S.plrate||1)===1?"1×":"0.75×";
+    el.querySelector(".plbtn").onclick=()=>{const p=me(); if(p.playing){audioEl().pause();p.playing=false;plPaint()} else plPlay(p.pi,null)};
+    el.querySelector(".plspd").onclick=e=>{
+      const r=(S.plrate||1)===1?0.75:1; S.plrate=r; save();
+      e.currentTarget.textContent=r===1?"1×":"0.75×";
+      if(PL&&PL.el===el){PL.rate=r;audioEl().playbackRate=r}
+    };
+    const bar=el.querySelector(".plbar");
+    bar.oninput=()=>{const p=me(); plSeek(bar.value/10, p.playing)};
+    box.querySelectorAll(".snt").forEach(sp=>sp.onclick=()=>{
+      const p=me(), pi=+sp.dataset.p, si=+sp.dataset.s, ss=p.parts[pi].sents;
+      p.stopAt={pi:pi,t:si+1<ss.length?ss[si+1].s:null};
+      plPlay(pi,ss[si].s);
+    });
+  });
+}
+function plPlay(pi,at){
+  const p=PL, a=audioEl(); if(!p)return;
+  try{speechSynthesis.cancel()}catch(e){}
+  const part=p.parts[pi];
+  const go=()=>{ if(at!=null){try{a.currentTime=at}catch(e){}} a.playbackRate=p.rate; a.play().catch(()=>{p.playing=false;plPaint()}) };
+  if(p.pi!==pi||!a.src.endsWith(part.k+".mp3")){
+    p.pi=pi; a.src=AUDIO_BASE+part.k+".mp3";
+    if(at!=null)a.addEventListener("loadedmetadata",function f(){a.removeEventListener("loadedmetadata",f);try{a.currentTime=at}catch(e){}},{once:true});
+    a.playbackRate=p.rate; a.play().catch(()=>{p.playing=false;plPaint()});
+  } else go();
+  p.playing=true; plPaint();
+}
+function plNext(){
+  const p=PL; if(!p)return;
+  if(p.stopAt){p.playing=false;p.stopAt=null;plPaint();return}
+  if(p.pi+1<p.parts.length)plPlay(p.pi+1,0);
+  else{p.playing=false;p.pi=0;audioEl().src="";plPaint(true)}
+}
+function plSeek(t,keep){
+  const p=PL; let pi=0; while(pi+1<p.parts.length&&p.offs[pi+1]<=t)pi++;
+  p.stopAt=null;
+  if(keep||p.pi!==pi){plPlay(pi,t-p.offs[pi]); if(!keep){audioEl().pause();p.playing=false;plPaint()}}
+  else{try{audioEl().currentTime=t-p.offs[pi]}catch(e){} plPaint()}
+}
+function plPaint(done){
+  const p=PL; if(!p||!document.body.contains(p.el))return;
+  const a=audioEl(), cur=done?0:(p.offs[p.pi]+(a.currentTime||0));
+  p.el.querySelector(".plbtn").innerHTML=p.playing?PAUSEICON:PLAYICON;
+  p.el.querySelector(".plbtn").setAttribute("aria-label",T(p.playing?"pl_pause":"pl_play"));
+  const bar=p.el.querySelector(".plbar"); if(document.activeElement!==bar)bar.value=Math.round(cur*10);
+  p.el.querySelector(".pltime").textContent=fmtT(cur)+" / "+fmtT(p.tot);
+  p.box.querySelectorAll(".snt.on").forEach(x=>x.classList.remove("on"));
+  if(done||(!p.playing&&!a.currentTime))return;
+  const ss=p.parts[p.pi].sents, t=a.currentTime; let si=0;
+  while(si+1<ss.length&&ss[si+1].s!=null&&ss[si+1].s<=t+0.05)si++;
+  const sp=p.box.querySelector('.snt[data-p="'+p.pi+'"][data-s="'+si+'"]'); if(sp)sp.classList.add("on");
+}
+setInterval(()=>{ if(PL&&PL.playing){
+  const a=audioEl();
+  if(PL.stopAt&&PL.stopAt.t!=null&&a.currentTime>=PL.stopAt.t){a.pause();PL.playing=false;PL.stopAt=null}
+  plPaint();
+}},120);
+new MutationObserver(()=>{ if(document.querySelector(".player:not([data-w])"))wirePlayers();
+  if(PL&&!document.body.contains(PL.el)){ if(PL.playing&&AEL)AEL.pause(); PL=null } }).observe(document.body,{childList:true,subtree:true});
 /* ---------- flashcards, dealt by what is slipping ---------- */
 let CARDS=null;
 function cardDeck(n,only){
@@ -4526,8 +4689,7 @@ function wireBack(){document.getElementById("back").onclick=()=>{CHSEC=null;rend
 function secRead(c){
   const showEn=!!(chState(c).showEn);
   let h=secHead(c,T("s_read"))+'<h3 class="ptitle">'+esc(c.read.t)+'</h3>'+
-    '<div class="passage">'+esc(c.read.sv).replace(/\n/g,"<br>")+
-    (audioOn()?'<div class="pfoot">'+spk(c.read.sv)+'<span>'+T("read_again")+'</span></div>':"")+'</div>'+
+    '<div class="passage">'+passageHTML(c.read.sv)+'</div>'+
     '<button class="linkbtn" id="ent">'+(showEn?T("r_hide_en"):T("r_show_en"))+'</button>'+
     (showEn?'<div class="passage en">'+esc(c.read.en).replace(/\n/g,"<br>")+'</div>':"")+
     '<button class="go" id="rq"><span>'+T("r_questions",c.read.q.length)+'</span><span class="goarr">→</span></button>'+
@@ -4586,7 +4748,7 @@ function secUse(c){
     '<textarea class="pta usebox" id="ub" placeholder="'+T("u_ph")+'">'+esc(cs.useText||"")+'</textarea>'+
     '<div class="keys"><button class="key" data-k="å">å</button><button class="key" data-k="ä">ä</button><button class="key" data-k="ö">ö</button><span class="kspacer"></span></div>'+
     '<button class="linkbtn" id="um">'+(cs.showModel?T("u_hide"):T("u_model"))+'</button>'+
-    (cs.showModel?'<div class="passage">'+esc(c.use.m)+(audioOn()?'<div class="pfoot">'+spk(c.use.m)+'<span>'+T("read_again")+'</span></div>':"")+'</div>':"")+
+    (cs.showModel?'<div class="passage">'+passageHTML(c.use.m)+'</div>':"")+
     '<p class="firstnote">'+esc(T("u_note"))+'</p></div>';
   V().innerHTML=h; wireBack();
   const ub=document.getElementById("ub");
@@ -5154,7 +5316,14 @@ function buildQ(it){
     }
   }
   if(q.t==="type"&&!q.vocab&&Math.random()>typingRate())q=toTiles(q);
-  if(q.t==="order"&&!q.vocab&&audioOn()&&canSpeak()&&Math.random()<0.3)q=Object.assign({},q,{t:"listen"});
+  /* listen first: hear it with no text, then pick what it means */
+  if(audioOn()&&q.t==="choice"&&q.vocab&&hasClip(q.q)&&Math.random()<0.3)q=Object.assign({},q,{hear:true});
+  else if(q.t==="order"&&!q.vocab&&audioOn()&&hasClip(q.sv)&&Math.random()<0.3){
+    const pool=shuffle(CH.flatMap(c=>c.dr).filter(d=>d.t==="order"&&d.en&&d.en!==q.en).map(d=>d.en)).slice(0,3);
+    const opts=shuffle([q.en].concat(pool));
+    q={t:"choice",hear:true,q:q.sv,o:opts,a:opts.indexOf(q.en),why:"“"+q.sv+"” means “"+q.en+"”",id:q.id,mid:q.mid};
+  }
+  else if(q.t==="order"&&!q.vocab&&audioOn()&&canSpeak()&&Math.random()<0.3)q=Object.assign({},q,{t:"listen"});
   return q;
 }
 
@@ -5211,12 +5380,15 @@ function renderSession(){
       '<div class="bank" id="bank">'+words.map((w,i)=>'<button class="tile" data-w="'+esc(w)+'">'+esc(w)+'</button>').join("")+'</div>';
   } else if(q.t==="read"){
     body='<div class="lbl">'+T("l_read")+'</div>'+
-      '<div class="passage">'+esc(q.p).replace(/\n/g,"<br>")+
-      (audioOn()?'<div class="pfoot">'+spk(q.p)+'<span>'+T("read_again")+'</span></div>':"")+'</div>'+
+      '<div class="passage">'+passageHTML(q.p)+'</div>'+
       '<div class="rq">'+esc(q.q)+'</div>'+
       '<div class="opts">'+q.o.map((o,i)=>'<button class="opt" data-o="'+i+'">'+esc(o)+'</button>').join("")+'</div>';
   } else if(q.t==="choice"){
-    body='<div class="lbl">'+(q.vocab?T("l_mean"):T("l_choose"))+'</div><div class="prompt'+(q.vocab?" sv":"")+'">'+esc(q.q)+((q.vocab||svQuestion(q.q))&&audioOn()?spk(q.q,"pspk"):"")+'</div>'+
+    if(q.hear)body='<div class="lbl">'+T("l_hearpick")+'</div>'+
+      '<div class="hearrow"><button class="hear" id="hear">'+SPKICON+'<span>'+T("hear")+'</span></button>'+
+      '<button class="key" id="slow">'+T("slow")+'</button></div>'+
+      '<div class="opts">'+q.o.map((o,i)=>'<button class="opt" data-o="'+i+'">'+esc(o)+'</button>').join("")+'</div>';
+    else body='<div class="lbl">'+(q.vocab?T("l_mean"):T("l_choose"))+'</div><div class="prompt'+(q.vocab?" sv":"")+'">'+esc(q.q)+((q.vocab||svQuestion(q.q))&&audioOn()?spk(q.q,"pspk"):"")+'</div>'+
       '<div class="opts">'+q.o.map((o,i)=>'<button class="opt" data-o="'+i+'">'+esc(o)+'</button>').join("")+'</div>';
   } else if(q.t==="gender"){
     body='<div class="lbl">'+T("l_gender")+'</div><div class="prompt sv">'+esc(q.w)+(audioOn()?spk(q.w,"pspk"):"")+'</div>'+
@@ -5231,6 +5403,7 @@ function renderSession(){
   }
   const typed=(q.t==="fill"||q.t==="type");
   if(q.t==="listen")setTimeout(()=>say(q.sv),320);
+  if(q.hear)setTimeout(()=>say(q.q),320);
   const keys='<div class="keys">'+(typed?'<button class="key" data-k="å">å</button><button class="key" data-k="ä">ä</button><button class="key" data-k="ö">ö</button>':"")+
     '<span class="kspacer"></span><button class="key" id="skip">'+T("skip")+'</button></div>';
   V().innerHTML='<div class="ex fadein pad"><button class="backbtn" id="sback"><span class="barr">←</span>'+(SESS.mid?T("t_tochapter"):T("back"))+'</button><div class="exhead"><span>'+esc(SESS.title)+'</span><span>'+(SESS.i+1)+' / '+SESS.q.length+'</span></div>'+
@@ -5252,6 +5425,10 @@ function wire(q){
     ti.value=ti.value.slice(0,s)+b.dataset.k+ti.value.slice(e);
     ti.focus(); ti.setSelectionRange(s+1,s+1);
   });
+  if(q.hear){
+    document.getElementById("hear").onclick=()=>say(q.q);
+    document.getElementById("slow").onclick=()=>say(q.q,0.62);
+  }
   if(q.t==="listen"){
     document.getElementById("hear").onclick=()=>say(q.sv);
     document.getElementById("slow").onclick=()=>say(q.sv,0.62);
@@ -5331,7 +5508,7 @@ function svQuestion(qt){ /* a question written in Swedish, with no blank */
 function swedishOf(q){
   if(q.t==="fill")return (q.sv||"").replace(/_+/, q.a||"");
   if(q.t==="gender")return (q.a?"ett ":"en ")+q.w;
-  if(q.t==="choice")return q.vocab?q.q:svFromQ(q.q,q.o[q.a]);
+  if(q.t==="choice")return (q.vocab||q.hear)?q.q:svFromQ(q.q,q.o[q.a]);
   if(q.t==="read")return "";
   return q.sv||"";
 }
@@ -5364,7 +5541,7 @@ function showFb(q,r,skipped){
   document.getElementById("errslot").innerHTML=
     '<div class="fb '+kind+'"><span class="fbic">'+(kind==="ok"?"✓":kind==="near"?"~":"✕")+'</span>'+
     '<span class="fbtx"><b>'+esc(head)+'</b>'+
-    (show&&r.a?'<span class="corr">'+esc(r.a)+((audioOn()&&swedishOf(q))?spk(bare(swedishOf(q)),"inline"):"")+'</span>':(!show&&swedishOf(q)&&q.t!=="gender"&&!(q.t==="choice"&&q.vocab)?'<span class="corr">'+esc(cleanSay(swedishOf(q)))+(audioOn()?spk(swedishOf(q),"inline"):"")+'</span>':""))+
+    (show&&r.a?'<span class="corr">'+esc(r.a)+((audioOn()&&swedishOf(q))?spk(bare(swedishOf(q)),"inline"):"")+'</span>':(!show&&swedishOf(q)&&q.t!=="gender"&&!(q.t==="choice"&&q.vocab&&!q.hear)?'<span class="corr">'+esc(cleanSay(swedishOf(q)))+(audioOn()?spk(swedishOf(q),"inline"):"")+'</span>':""))+
     (why?'<span class="why">'+esc(why)+'</span>':"")+'</span></div>'+
     '<button class="go" id="nx"><span>'+T("next")+'</span><span class="goarr">→</span></button>'+
     (kind==="ok"&&q.id&&!skipped?'<button class="linkbtn guess" id="guess">'+T("g_guess")+'</button>':"");
