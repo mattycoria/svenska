@@ -360,7 +360,7 @@ body{font-size:18px}
 .lq .rq{margin-top:0}.lq .go{margin:12px 0 0}.lq .fb{margin-top:12px}
 .lnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
 .lnav .go{flex:1;margin:0}.lagain{display:block;margin:18px auto 0}
-.k{border-radius:5px;padding:0 4px;font-style:normal}
+.k{border-radius:4px;padding:0 1px;font-style:normal}
 .k-en{color:var(--h-teal)}.k.k-en{background:color-mix(in srgb,var(--h-teal) 18%,transparent)}
 .k-ett{color:var(--h-coral)}.k.k-ett{background:color-mix(in srgb,var(--h-coral) 18%,transparent)}
 .k-pl{color:var(--h-violet)}.k.k-pl{background:color-mix(in srgb,var(--h-violet) 18%,transparent)}
@@ -1140,6 +1140,44 @@ q:[["Jag bor i ___ lägenhet nära centrum.",["en","ett","den","det"],"Lägenhet
 ["Vad var miljonprogrammet?",["Ett program som byggde många nya bostäder","En tv-serie om pengar","En skatt på stora hus","Ett lotteri"],"Around a million new homes, built between 1965 and 1974."],
 ["“The bedroom faces the courtyard.”",["Sovrummet ligger mot gården.","Sovrum ligger mot gård.","Sovrummet står mot gården.","Sovrummet ligger gården mot."],"Rooms ligger, and both nouns take the end form."]]}
 });
+CH.find(c=>c.id==="k1").steps=[
+{h:"“The” goes on the end",
+guess:{q:"How would you say “the chair”?",hint:"A chair is {en:en stol}.",o:["stolen","den stol"]},
+rule:"Swedish puts “the” on the end of the word: -en for en-words, -et for ett-words.",
+ex:[{sv:"en stol → stol{en:en}",en:"the chair"},{sv:"ett hus → hus{ett:et}",en:"the house"},{sv:"en lampa → lampa{en:n}",en:"the lamp"}],
+why:"After a vowel you only need the last letter: lampa{en:n}, äpple{ett:t}.",
+tasks:[{t:"find",paras:[1],words:["köket","fönstret"],prompt:"Tap the ett-words that have “the” on the end.",why:"Köket twice, and fönstret. Kitchen and window are both ett-words."},
+{t:"mcq",q:["ett äpple → ___ (the apple)",["äpplet","äppleet","äpplen"],"After a vowel, ett-words just add {ett:t}."]}]},
+
+{h:"Small spelling changes",
+guess:{q:"How would you say “the key”?",hint:"A key is {en:en nyckel}.",o:["nyckeln","nyckelen"]},
+rule:"Words ending in -el or -er drop the e, and a short vowel before m doubles it.",
+ex:[{sv:"en nyckel → {en:nyckeln}",en:"the key"},{sv:"ett fönster → {ett:fönstret}",en:"the window"},{sv:"ett rum → {ett:rummet}",en:"the room"}],
+why:"Say nyckelen out loud and it sounds clumsy. Swedish squeezes the e out.",
+tasks:[{t:"build",prompt:"The room is big.",tiles:["Rummet","Rumet","är","stort","Rum"],ans:["Rummet","är","stort"],why:"Short u before m, so the m doubles: {ett:rummet}."},
+{t:"mcq",q:["ett fönster → ___ (the window)",["fönstret","fönsteret","fönstren"],"-er loses its e: {ett:fönstret}."]}]},
+
+{h:"Det finns: there is",
+guess:{q:"“There’s a cooker in the kitchen.”",o:["Det finns en spis i köket.","Det är en spis i köket."]},
+rule:"Det finns means there is or there are.",
+ex:[{sv:"Det finns en spis i köket.",en:"there’s a cooker"},{sv:"Det finns tre rum.",en:"there are three rooms"},{sv:"Det är kallt.",en:"it is cold"}],
+why:"Det är means it is. When something exists somewhere, use det finns.",
+tasks:[{t:"find",paras:[1,2],words:["finns"],prompt:"Tap every finns.",why:"Two: det finns en spis, and där finns en soffa."},
+{t:"build",prompt:"There’s a sofa in the living room.",tiles:["Det","finns","är","en","soffa","i","vardagsrummet"],ans:["Det","finns","en","soffa","i","vardagsrummet"],why:"Something existing somewhere, so det finns."}]},
+
+{h:"Står, ligger, hänger",
+guess:{q:"The shoes are in the hall. Which verb?",o:["Skorna står i hallen.","Skorna är i hallen."]},
+rule:"Swedish says how things are placed: standing things står, flat things ligger, hanging things hänger.",
+ex:[{sv:"Soffan står i vardagsrummet.",en:"the sofa is (standing)"},{sv:"Mattan ligger på golvet.",en:"the rug is (lying)"},{sv:"Tavlan hänger på väggen.",en:"the picture is (hanging)"}],
+why:"Towns, flats and rooms ligger too: Lägenheten ligger nära centrum.",
+tasks:[{t:"find",paras:[0,1],words:["står","ligger","hänger"],prompt:"Tap every står, ligger and hänger.",why:"Four: lägenheten ligger, står man, hänger jackorna, står skorna."},
+{t:"build",prompt:"The picture is on the wall.",tiles:["Tavlan","hänger","ligger","på","väggen","står"],ans:["Tavlan","hänger","på","väggen"],why:"Pictures hang, so hänger."}]}
+];
+CH.find(c=>c.id==="k1").sheet=[
+"“The” goes on the end: stol{en:en}, hus{ett:et}. After a vowel just lampa{en:n}, äpple{ett:t}.",
+"-el and -er lose the e: {en:nyckeln}, {ett:fönstret}. Short vowel + m doubles: {ett:rummet}.",
+"Det finns = there is, there are.",
+"Står for standing things, ligger for flat things and places, hänger for hanging things."];
 CH.push({id:"k2",n:2,sv:"Inte, aldrig, ingen",en:"Not, never, nothing",sub:"where inte goes, and ingen, inget, inga",cando:["c3","c7"],
 read:{t:"Ett land som inte krigade",
 sv:"Sverige har inte haft krig sedan 1814. Det är över tvåhundra år. Under första världskriget var Sverige inte med. Under andra världskriget var Sverige inte heller med. Men det var inte enkelt. Tyskland, Norge och Finland låg nära, och Sverige sålde järnmalm till Tyskland. Många svenskar tycker inte om det i dag.\n\nEfter kriget gick Sverige inte med i Nato. Landet ville inte välja sida mellan öst och väst. Men Sverige var aldrig svagt. Det fanns många soldater, flygplan och ubåtar, och de flesta unga män gjorde värnplikt.\n\nUnder många år ville de flesta svenska politiker inte gå med i Nato. Ingen trodde att det skulle ändras. Sedan kom 2022. Ryssland gick in i Ukraina, och på några veckor ändrade många svenskar åsikt. I dag är Sverige inte neutralt längre. Landet är med i Nato.",
@@ -1244,6 +1282,43 @@ q:[["“I don’t drink coffee.”",["Jag dricker inte kaffe.","Jag inte dricker
 ["När gick Sverige med i Nato?",["2024","2022","2023","1995"],"March 2024. 1995 is when it joined the EU."],
 ["Vilket land gick med i Nato först, Finland eller Sverige?",["Finland","Sverige","Samma dag","Inget av dem"],"Finland in April 2023, Sweden in March 2024."]]}
 });
+CH.find(c=>c.id==="k2").steps=[
+{h:"Inte comes after the verb",
+guess:{q:"“I don’t drink coffee.”",o:["Jag dricker inte kaffe.","Jag inte dricker kaffe."]},
+rule:"Inte comes straight after the verb.",
+ex:[{sv:"Jag dricker inte kaffe.",en:"I don’t drink coffee"},{sv:"Hon röker aldrig.",en:"she never smokes"},{sv:"Vi bor inte här.",en:"we don’t live here"}],
+why:"No “do” needed. Aldrig, alltid, ofta and ibland sit in the same slot as inte.",
+tasks:[{t:"build",prompt:"We never eat meat.",tiles:["Vi","äter","aldrig","kött","inte"],ans:["Vi","äter","aldrig","kött"],why:"Aldrig goes where inte would: straight after the verb."},
+{t:"mcq",q:["“She often reads.”",["Hon läser ofta.","Hon ofta läser.","Ofta hon läser."],"Ofta sits straight after the verb, like inte."]}]},
+
+{h:"When something else comes first",
+guess:{q:"“I’m not working today.”",o:["I dag jobbar jag inte.","I dag jag jobbar inte."]},
+rule:"If something else starts the sentence, the verb is still second, then the subject, then inte.",
+ex:[{sv:"I dag jobbar jag inte.",en:"I’m not working today"},{sv:"Efter kriget gick Sverige inte med.",en:"after the war Sweden didn’t join"}],
+why:"The verb always wants slot two. Chapter 6 goes into this properly.",
+tasks:[{t:"find",paras:[1],words:["inte","aldrig"],prompt:"Tap every inte and aldrig.",why:"Three: gick Sverige inte, ville inte, var aldrig. In the first, something else came first, so Sverige sits between the verb and inte."}]},
+
+{h:"Two verbs",
+guess:{q:"“I don’t want to go.”",o:["Jag vill inte åka.","Jag vill åka inte."]},
+rule:"With two verbs, inte comes after the first one.",
+ex:[{sv:"Jag vill inte åka.",en:"I don’t want to go"},{sv:"Jag har inte sett den.",en:"I haven’t seen it"},{sv:"Jag tycker inte om fisk.",en:"I don’t like fish"}],
+why:"Tycka om counts as a pair, and inte splits it.",
+tasks:[{t:"build",prompt:"I don’t like fish.",tiles:["Jag","tycker","inte","om","fisk","ingen"],ans:["Jag","tycker","inte","om","fisk"],why:"Inte splits tycker and om."},
+{t:"mcq",q:["Sverige ___ haft krig sedan 1814.",["har inte","inte har","har ingen"],"Two verbs, har and haft, so inte goes after the first."]}]},
+
+{h:"Ingen, inget, inga",
+guess:{q:"“We have no children.”",hint:"Barn here means more than one.",o:["Vi har inga barn.","Vi har ingen barn."]},
+rule:"Ingen, inget and inga mean no or none, and they match the thing, like en and ett.",
+ex:[{sv:"{en:ingen} bil",en:"no car"},{sv:"{ett:inget} hus",en:"no house"},{sv:"{pl:inga} pengar",en:"no money"}],
+why:"Same pattern as min, mitt, mina. Ingenting means nothing, and inte heller means not either.",
+tasks:[{t:"mcq",q:["Det finns ___ mjölk. (no milk, en-word)",["ingen","inget","inga"],"En mjölk, so {en:ingen}."]},
+{t:"mcq",q:["“Me neither.”",["Inte jag heller.","Jag inte heller.","Ingen jag heller."],"Inte and heller wrap around the person."]}]}
+];
+CH.find(c=>c.id==="k2").sheet=[
+"Inte goes straight after the verb: Jag dricker inte kaffe. Aldrig, alltid, ofta and ibland too.",
+"Something else first? Verb second, then the subject, then inte: I dag jobbar jag inte.",
+"Two verbs: inte after the first. Jag vill inte åka. Jag tycker inte om fisk.",
+"{en:ingen} bil, {ett:inget} hus, {pl:inga} pengar. Ingenting = nothing. Inte jag heller = me neither."];
 CH.push({id:"k3",n:3,sv:"Frågor",en:"Asking questions",sub:"question words, verb first, and the yes that means no",cando:["c1","c4","c9"],
 read:{t:"Fem frågor till Linnea från Åland",
 sv:"Var bor du?\nJag bor i Mariehamn. Det är den enda staden på Åland.\n\nÄr Åland en del av Sverige?\nNej, Åland är en del av Finland. Men vi pratar svenska, inte finska. Många tror att vi är svenskar, men vi är ålänningar.\n\nHur många bor på Åland?\nUngefär trettiotusen personer. Det finns över sex tusen öar, men folk bor bara på några av dem.\n\nFinns det militär på Åland?\nNej, det gör det inte. Åland är demilitariserat, och det har det varit sedan 1856. Inga soldater får vara här.\n\nVarför stannar alla båtar i Mariehamn?\nÅland ligger utanför EU:s område för moms. Därför kan båtarna sälja taxfree när de stannar här. Det är bra för oss, för då går det många båtar.",
@@ -1346,6 +1421,44 @@ q:[["“Where do you live?”",["Var bor du?","Var du bor?","Vart bor du?","Bor 
 ["Ungefär hur många bor på Åland?",["30 000","3 000","300 000","3 miljoner"],"About thirty thousand."],
 ["Vad bestämde Nationernas förbund 1921?",["Att Åland skulle vara en del av Finland","Att Åland skulle bli svenskt","Att Åland skulle bli ett eget land","Att Åland skulle säljas"],"Finnish, but self-governing."]]}
 });
+CH.find(c=>c.id==="k3").steps=[
+{h:"Yes or no? Start with the verb",
+guess:{q:"“Do you speak Swedish?”",o:["Talar du svenska?","Du talar svenska?"]},
+rule:"For a yes or no question, put the verb first.",
+ex:[{sv:"Talar du svenska?",en:"do you speak Swedish?"},{sv:"Har ni barn?",en:"do you have children?"},{sv:"Är Åland en del av Sverige?",en:"is Åland part of Sweden?"}],
+why:"English needs “do”. Swedish just moves the verb to the front.",
+tasks:[{t:"build",prompt:"Do you have children?",tiles:["Har","ni","barn","Gör","Du"],ans:["Har","ni","barn"],why:"No “do” in Swedish. The verb har goes first."},
+{t:"mcq",q:["“Is it far?”",["Är det långt?","Det är långt?","Gör det långt?"],"Verb first: är."]}]},
+
+{h:"Question words",
+guess:{q:"“Where do you live?”",o:["Var bor du?","Vart bor du?"]},
+rule:"Question word first, then the verb, then the person.",
+ex:[{sv:"Var bor du?",en:"where do you live?"},{sv:"Vart ska du?",en:"where are you going?"},{sv:"Varifrån kommer du?",en:"where are you from?"}],
+why:"Careful with where: var is where something is, vart is where to, varifrån is where from.",
+tasks:[{t:"find",paras:[0,2,4],words:["var","hur","varför"],prompt:"Tap the question words.",why:"Var, hur and varför, each followed straight away by the verb."},
+{t:"mcq",q:["___ ska du i sommar? (Where are you going?)",["Vart","Var","Varifrån"],"Going somewhere, so vart."]}]},
+
+{h:"Which: vilken, vilket, vilka",
+guess:{q:"“Which bus?”",hint:"A bus is {en:en buss}.",o:["vilken buss","vilket buss"]},
+rule:"Which matches the thing, like en and ett.",
+ex:[{sv:"{en:vilken} buss",en:"which bus"},{sv:"{ett:vilket} rum",en:"which room"},{sv:"{pl:vilka} dagar",en:"which days"}],
+why:"The same trick again: the t for ett-words, the a for more than one.",
+tasks:[{t:"mcq",q:["___ hus bor du i? (which)",["Vilket","Vilken","Vilka"],"Ett hus, so {ett:vilket}."]},
+{t:"mcq",q:["___ språk talar du? (which, more than one)",["Vilka","Vilken","Vilket"],"More than one, so {pl:vilka}."]}]},
+
+{h:"Jo, and short answers",
+guess:{q:"“Don’t you live here?” You do. What do you say?",o:["Jo!","Ja!"]},
+rule:"To say yes to a negative question, say jo.",
+ex:[{sv:"Bor du inte här? Jo!",en:"yes, I do"},{sv:"Talar du svenska? Ja, det gör jag.",en:"yes, I do"},{sv:"Är du trött? Nej, det är jag inte.",en:"no, I’m not"}],
+why:"Short answers repeat the verb with det. Most verbs use gör, but är, har and kan repeat themselves.",
+tasks:[{t:"mcq",q:["“Har du en bil?” “Ja, det ___ jag.”",["har","gör","är"],"Har repeats itself."]},
+{t:"mcq",q:["“Kommer du inte?” “___, jag kommer!”",["Jo","Ja","Nej"],"Yes to a negative question is jo."]}]}
+];
+CH.find(c=>c.id==="k3").sheet=[
+"Yes or no question: verb first. Talar du svenska?",
+"Question word, then verb: Vad heter du? Var is where, vart is where to, varifrån is where from.",
+"{en:vilken} buss, {ett:vilket} rum, {pl:vilka} dagar.",
+"Yes to a negative question is jo. Short answers: Ja, det gör jag. Nej, det är jag inte."];
 CH.push({id:"k4",n:4,sv:"Siffror, datum och år",en:"Numbers, dates and years",sub:"counting, the clock, dates and the 1800s",cando:["c11"],
 read:{t:"Sexhundra år tillsammans",
 sv:"Under ungefär sexhundra år var Finland en del av Sverige. Det började på 1100- och 1200-talet och slutade 1809.\n\n1523: Gustav Vasa blir kung den sjätte juni. I dag är den sjätte juni Sveriges nationaldag.\n1640: Det första universitetet i Finland öppnar i Åbo.\n1809: Sverige förlorar ett krig mot Ryssland. Finland hamnar under den ryska tsaren.\n1812: Helsingfors blir Finlands huvudstad i stället för Åbo.\n1917: Finland blir självständigt den sjätte december. Det är Finlands nationaldag.\n1939: Vinterkriget börjar den trettionde november.\n1995: Både Sverige och Finland går med i EU den första januari.\n2002: Finland börjar använda euro. Sverige behåller kronan.\n2023: Finland går med i Nato den fjärde april.\n2024: Sverige går med i Nato den sjunde mars.\n\nBåda ländernas nationaldagar är alltså den sjätte: Sveriges i juni och Finlands i december.",
@@ -1450,6 +1563,43 @@ q:[["17",["sjutton","sjuttio","sju","sjunde"],"Sjutton. Sjuttio is 70."],
 ["När gick Sverige och Finland med i EU?",["1995","1809","2002","1917"],"1 January 1995."],
 ["Vilken valuta har Sverige?",["Kronan","Euron","Marken","Dollarn"],"Sweden kept the krona."]]}
 });
+CH.find(c=>c.id==="k4").steps=[
+{h:"Teens and tens",
+guess:{q:"Which one is 15?",o:["femton","femtio"]},
+rule:"-ton is for the teens, -tio is for the tens.",
+ex:[{sv:"femton",en:"15"},{sv:"femtio",en:"50"},{sv:"fyrtiofem",en:"45"}],
+why:"People often say the tens as -ti: femti, fyrti. Bigger numbers join into one word: tvåhundrafemtio.",
+tasks:[{t:"mcq",q:["17",["sjutton","sjuttio","sju"],"Teens end in -ton."]},
+{t:"mcq",q:["70",["sjuttio","sjutton","sextio"],"Tens end in -tio."]}]},
+
+{h:"Years go in hundreds",
+guess:{q:"How do you say 1917?",o:["nittonhundrasjutton","ettusen niohundrasjutton"]},
+rule:"Years go in hundreds, said as one long word.",
+ex:[{sv:"nittonhundrasjutton",en:"1917"},{sv:"artonhundranio",en:"1809"},{sv:"tjugohundratjugofyra",en:"2024 (or tjugotjugofyra)"}],
+why:"“In the 1800s” is på 1800-talet, said artonhundratalet.",
+tasks:[{t:"mcq",q:["“in the 1900s”",["på 1900-talet","i 1900","på 1900"],"På, then the hundred with -talet."]},
+{t:"mcq",q:["1809",["artonhundranio","artonhundranittio","åttahundranio"],"Arton hundra, then nio."]}]},
+
+{h:"Dates",
+guess:{q:"“the sixth of June”",o:["den sjätte juni","den sex juni"]},
+rule:"Dates use den plus first, second, sixth. Months take a small letter.",
+ex:[{sv:"den första maj",en:"1 May"},{sv:"den sjätte december",en:"6 December, Finland’s national day"},{sv:"den fjärde april",en:"4 April"}],
+why:"Both countries’ national days fall on the sixth: June for Sweden, December for Finland.",
+tasks:[{t:"find",paras:[1],words:["sjätte","första","fjärde","sjunde","trettionde"],prompt:"Tap every date word: sixth, first and so on.",why:"Eight: seven dates, each straight after den, plus första in “det första universitetet”, the first university."}]},
+
+{h:"Telling the time",
+guess:{q:"What is 3.30?",o:["halv fyra","halv tre"]},
+rule:"Halv means half way to the next hour.",
+ex:[{sv:"halv fyra",en:"3.30"},{sv:"kvart över tre",en:"3.15"},{sv:"kvart i fyra",en:"3.45"}],
+why:"Think “half to four”. It catches out almost everyone at first.",
+tasks:[{t:"mcq",q:["4.15",["kvart över fyra","kvart i fyra","halv fem"],"Over the hour, so över."]},
+{t:"mcq",q:["“at half past six”",["halv sju","halv sex","sex och halv"],"Half way to seven, so halv sju."]}]}
+];
+CH.find(c=>c.id==="k4").sheet=[
+"13 to 19 end in -ton, the tens in -tio: femton, femtio.",
+"Years in hundreds: nittonhundrasjutton. In the 1800s = på 1800-talet.",
+"Dates: den sjätte juni, den första maj. Small letters for months.",
+"Halv fyra = 3.30. Kvart över tre = 3.15. Kvart i fyra = 3.45."];
 CH.push({id:"k5",n:5,sv:"Familj och vems",en:"Family and whose",sub:"min, mitt, mina, and the tricky sin",cando:["c21","c22"],
 read:{t:"Sveriges kungafamilj",
 sv:"Sveriges kung heter Carl XVI Gustaf. Han blev kung 1973. Hans fru heter Silvia. Hon kommer från Tyskland, men hennes mamma var från Brasilien. Kungen och drottningen har tre barn: Victoria, Carl Philip och Madeleine.\n\nVictoria är kronprinsessa. En dag blir hon Sveriges drottning. Hennes man heter Daniel, och han var hennes personliga tränare innan de gifte sig. Deras barn heter Estelle och Oscar.\n\nFamiljen heter Bernadotte. Det är inget svenskt namn. Den första kungen i familjen var en fransk soldat, Jean Baptiste Bernadotte. År 1810 valde Sverige honom till kronprins, och 1818 blev han kung. Han lärde sig aldrig svenska ordentligt.\n\nKungen har ingen politisk makt i dag. Han reser, träffar folk och representerar Sverige. Men många svenskar tycker om sin kungafamilj.",
@@ -1594,6 +1744,7 @@ tasks:[{t:"mcq",q:["Lisa är sjuk. Anna ringer ___ pappa. (Lisa’s dad)",["henn
 {t:"mcq",q:["Erik och ___ fru bor i Visby.",["hans","sin","sina"],"Erik and his wife are doing the living, so {other:hans}."]},
 {t:"build",prompt:"Johan and Lisa are selling their (own) house.",tiles:["Johan","och","Lisa","säljer","sitt","sin","deras","hus"],ans:["Johan","och","Lisa","säljer","sitt","hus"],why:"Their own, and hus is an ett-word, so {own:sitt}."}]}
 ];
+CH.find(c=>c.id==="k5").sheetVis="possGrid";
 CH.find(c=>c.id==="k5").sheet=[
 "{en:min} {ett:mitt} {pl:mina}: “my” matches the thing. Din and vår do the same.",
 "After min, or after ’s, the noun stays plain: min bil, kungens fru.",
@@ -1696,6 +1847,36 @@ q:[["“Today I’m working.” (start with I dag)",["I dag jobbar jag.","I dag 
 ["Ungefär hur många i Helsingfors har svenska som modersmål i dag?",["Ungefär sex procent","Ungefär hälften","Ungefär en fjärdedel","Nästan ingen"],"Around one in twenty."],
 ["Varför flyttade universitetet till Helsingfors 1828?",["Det brann i Åbo","Kungen ville det","Åbo var för litet","Det var billigare"],"The great fire of Åbo in 1827."]]}
 });
+CH.find(c=>c.id==="k6").steps=[
+{h:"The verb comes second",
+guess:{q:"“Today I’m going to Helsinki.”",o:["I dag åker jag till Helsingfors.","I dag jag åker till Helsingfors."]},
+rule:"The verb is always the second idea. Put something else first and the person jumps behind the verb.",
+ex:[{sv:"Jag åker till Helsingfors i dag.",en:"person first"},{sv:"I dag åker jag till Helsingfors.",en:"time first, jag moves"},{sv:"Sedan tar jag spårvagnen.",en:"then I take the tram"}],
+why:"Think of the verb as nailed to slot two. Anything can go in slot one.",
+tasks:[{t:"find",paras:[0],words:["vaknar","dricker","tar"],prompt:"Three sentences here start with a time word. Tap their verbs.",why:"Vaknar jag, dricker jag, tar jag: the verb second, jag straight after."},
+{t:"build",prompt:"Tomorrow I’m flying to Riga.",tiles:["I","morgon","flyger","jag","till","Riga"],ans:["I","morgon","flyger","jag","till","Riga"],why:"I morgon takes slot one, so flyger comes next and jag after it."}]},
+
+{h:"Anything can go first",
+guess:{q:"“In Helsinki everything is in two languages.”",o:["I Helsingfors är allt på två språk.","I Helsingfors allt är på två språk."]},
+rule:"A time, a place, even the thing itself can go first. The verb still comes second.",
+ex:[{sv:"På jobbet pratar jag finska.",en:"a place first"},{sv:"På vintern är det mörkt.",en:"a time first"},{sv:"Kaffe dricker jag inte.",en:"the thing first"}],
+why:"Inte still comes after the person: I dag jobbar jag inte.",
+tasks:[{t:"find",paras:[1],words:["är","står","pratar"],prompt:"Tap the verb in each sentence that starts with a place.",why:"Four: är, står, pratar, pratar. Each sits second, with the person right behind it."},
+{t:"mcq",q:["“On Fridays we sometimes go to a restaurant.”",["På fredagar går vi ibland till en restaurang.","På fredagar vi går ibland till en restaurang.","På fredagar går ibland vi till en restaurang."],"Time first, then the verb, then vi."]}]},
+
+{h:"Och and men don’t count",
+guess:{q:"“I’m tired, but I’m working.”",o:["Jag är trött, men jag jobbar.","Jag är trött, men jobbar jag."]},
+rule:"Och, men, eller and för don’t count as an idea, so the order after them stays normal.",
+ex:[{sv:"Jag är trött, men jag jobbar.",en:"men doesn’t count"},{sv:"Därför bor jag här.",en:"därför does count"},{sv:"Sedan läser jag lite.",en:"sedan does count"}],
+why:"Därför, sedan, nu and då are real ideas, so they take slot one and push the person back.",
+tasks:[{t:"mcq",q:["“That’s why I live here.”",["Därför bor jag här.","Därför jag bor här.","Därför bor här jag."],"Därför counts, so the verb comes next."]},
+{t:"build",prompt:"It’s dark, but I’m walking home.",tiles:["Det","är","mörkt","men","jag","går","hem"],ans:["Det","är","mörkt","men","jag","går","hem"],why:"Men doesn’t count, so after it the order is normal: jag går."}]}
+];
+CH.find(c=>c.id==="k6").sheet=[
+"The verb is always second: Jag åker i dag. I dag åker jag.",
+"A time, a place or the thing itself can go first. The person jumps behind the verb.",
+"Inte comes after the person: I dag jobbar jag inte.",
+"Och, men, eller, för don’t count. Därför, sedan, nu, då do."];
 CH.push({id:"k7",n:7,sv:"Mer än en",en:"More than one",sub:"the five plurals, and “the” in the plural",cando:["c8","c20"],
 read:{t:"Gotland, en ö mitt i Östersjön",
 sv:"Gotland är Sveriges största ö. Där bor ungefär sextio tusen personer, men på sommaren kommer hundratusentals turister. De flesta tar båten från Nynäshamn eller Oskarshamn. Resan tar ungefär tre timmar.\n\nVisby är den enda staden på Gotland. Runt den gamla staden går en mur från medeltiden med många torn. Inne i staden finns smala gator, små hus och ruiner av gamla kyrkor. Ute på landet finns stränder, fält, raukar och får.\n\nGotland har också en lång historia som handelsplats. På vikingatiden kom båtar från hela Östersjön. Bönderna gömde sitt silver i marken, och än i dag hittar man skatter. Man har hittat över sjuhundra silverskatter på ön, fler än någon annanstans i Norden.\n\nI dag är Gotland viktigt för försvaret igen. Ön ligger mitt i Östersjön, och sedan 2018 finns det ett regemente på ön igen.",
@@ -1801,6 +1982,44 @@ q:[["en kyrka → många ___",["kyrkor","kyrkar","kyrker","kyrka"],"En-words in 
 ["Hur kommer de flesta till Gotland?",["Med båt","Med tåg","Över en bro","Med buss"],"By ferry, about three hours."],
 ["Visby var en viktig stad i ___.",["Hansan","Nato","EU","FN"],"The Hanseatic League, Hansan in Swedish."]]}
 });
+CH.find(c=>c.id==="k7").steps=[
+{h:"-or and -ar",
+guess:{q:"“two streets”",hint:"A street is {en:en gata}.",o:["två gator","två gatar"]},
+rule:"En-words ending in -a swap it for -or. Most other en-words add -ar.",
+ex:[{sv:"en gata → {pl:gator}",en:"streets"},{sv:"en bil → {pl:bilar}",en:"cars"},{sv:"en pojke → {pl:pojkar}",en:"boys"}],
+why:"Pojke loses its e before -ar, the same way nyckel lost its e in chapter 1.",
+tasks:[{t:"find",paras:[1],words:["gator","kyrkor"],prompt:"Tap the plurals ending in -or.",why:"Gator and kyrkor, from en gata and en kyrka."},
+{t:"mcq",q:["en dag → två ___",["dagar","dagor","dager"],"Most en-words add {pl:-ar}."]}]},
+
+{h:"-er, and vowel changes",
+guess:{q:"“three tourists”",hint:"A tourist is {en:en turist}.",o:["tre turister","tre turistar"]},
+rule:"Many en-words add -er, especially borrowed ones. Some change their vowel too.",
+ex:[{sv:"en turist → {pl:turister}",en:"tourists"},{sv:"en stad → {pl:städer}",en:"towns"},{sv:"en bok → {pl:böcker}",en:"books"}],
+why:"There’s no neat rule for which ones. Learn them in pairs, the same way you learn en or ett.",
+tasks:[{t:"mcq",q:["en stad → två ___",["städer","stader","städar"],"-er, and the a turns into ä: {pl:städer}."]},
+{t:"mcq",q:["en bok → många ___",["böcker","bokar","böker"],"One to learn by heart: {pl:böcker}."]}]},
+
+{h:"Ett-words: often no change",
+guess:{q:"“three houses”",hint:"A house is {ett:ett hus}.",o:["tre hus","tre husar"]},
+rule:"Ett-words ending in a consonant don’t change. Ending in a vowel, they add -n.",
+ex:[{sv:"ett hus → tre {pl:hus}",en:"houses"},{sv:"ett barn → två {pl:barn}",en:"children"},{sv:"ett äpple → två {pl:äpplen}",en:"apples"}],
+why:"En-words ending in -are don’t change either: en lärare, två lärare.",
+tasks:[{t:"find",paras:[1],words:["torn","hus","fält","får"],prompt:"Tap the plurals that look exactly like the singular.",why:"Torn, hus, fält and får: towers, houses, fields and sheep. No ending at all."},
+{t:"mcq",q:["ett äpple → två ___",["äpplen","äpple","äpplar"],"Ends in a vowel, so add {pl:-n}."]}]},
+
+{h:"“The” in the plural",
+guess:{q:"“the cars”",o:["bilarna","bilaren"]},
+rule:"For “the” in the plural, add -na. Words with no plural ending add -en.",
+ex:[{sv:"bilar → {pl:bilarna}",en:"the cars"},{sv:"städer → {pl:städerna}",en:"the towns"},{sv:"hus → {pl:husen}",en:"the houses"}],
+why:"A few are simply irregular: en man, två män. Ett öga, två ögon.",
+tasks:[{t:"build",prompt:"The streets are narrow.",tiles:["Gatorna","Gator","är","smala","Gatorne"],ans:["Gatorna","är","smala"],why:"Gator plus {pl:-na}: gatorna."},
+{t:"mcq",q:["barn → ___ (the children)",["barnen","barnena","barna"],"No plural ending, so it adds {pl:-en}."]}]}
+];
+CH.find(c=>c.id==="k7").sheet=[
+"-a words swap to {pl:-or}: gator. Most other en-words add {pl:-ar}: bilar.",
+"Many add {pl:-er}, some change a vowel: turister, städer, böcker.",
+"Ett-words: no change after a consonant (hus, barn), {pl:-n} after a vowel (äpplen).",
+"The in the plural: {pl:-na} (bilarna), or {pl:-en} if there was no ending (husen)."];
 CH.push({id:"k8",n:8,sv:"Småorden",en:"The little words",sub:"redan, fortfarande, ändå, gärna, and hem or hemma",cando:["c10","c17"],
 read:{t:"Meddelanden från Jokkmokk",
 sv:"Lina: Hej! Är du fortfarande i Jokkmokk?\nAli: Ja, jag är kvar här. Jag kom hit i tisdags. Marknaden börjar faktiskt först i morgon. Den har funnits sedan 1605!\nLina: Vad kul! Är det kallt där?\nAli: Ja, det är minus trettio ute, så jag är mest inne. Men jag har redan träffat massor av människor.\nLina: Har du sett norrsken än?\nAli: Nej, tyvärr inte än. I går kväll var det nästan klart. Kanske i kväll!\nLina: Hoppas det. Kommer du hem snart?\nAli: På söndag. Jag åker hem med nattåget. Men jag vill gärna komma hit igen. Det är ändå något speciellt med Lappland. Dessutom har jag köpt en kniv av en samisk hantverkare.\nLina: Snyggt! Skicka bilder istället för att bara skriva.",
@@ -1904,6 +2123,35 @@ q:[["Jag stannar ___ i dag. (at home)",["hemma","hem","dit","hit"],"Being at hom
 ["Vem har rätt att sköta renar i Sverige?",["Samer","Alla svenskar","Bara bönder","Bara staten"],"Reindeer herding is a Sami right."],
 ["När fick Sverige ett sameting?",["1993","1605","1922","2022"],"The Sami Parliament, since 1993."]]}
 });
+CH.find(c=>c.id==="k8").steps=[
+{h:"Little words sit where inte sits",
+guess:{q:"“I’ve already eaten.”",o:["Jag har redan ätit.","Jag redan har ätit."]},
+rule:"Redan, fortfarande, faktiskt, tyvärr, gärna and nog sit in the same slot as inte.",
+ex:[{sv:"Jag har redan ätit.",en:"I’ve already eaten"},{sv:"Hon kommer tyvärr inte.",en:"sadly she’s not coming"},{sv:"Marknaden börjar faktiskt i morgon.",en:"the market actually starts tomorrow"}],
+why:"If you know where inte goes, you know where all of these go.",
+tasks:[{t:"find",paras:[0],words:["fortfarande","redan","faktiskt","tyvärr","gärna","ändå"],prompt:"Tap the little words: fortfarande, redan, faktiskt, tyvärr, gärna, ändå.",why:"Six, and each one sits where inte would go."}]},
+
+{h:"Hem or hemma?",
+guess:{q:"“I’m going home.”",o:["Jag går hem.","Jag går hemma."]},
+rule:"Place words come in pairs: one for being somewhere, one for going there.",
+ex:[{sv:"Jag är hemma. Jag går hem.",en:"at home, going home"},{sv:"Jag är här. Kom hit!",en:"here, come here"},{sv:"Barnen är ute. De springer ut.",en:"outside, running out"}],
+why:"Inne and in, uppe and upp, där and dit work the same way.",
+tasks:[{t:"find",paras:[0],words:["hit","hem","ute","inne"],prompt:"Tap every hit, hem, ute and inne.",why:"Hit and hem are for going, ute and inne for being. Ali came hit, but stays inne because it’s minus thirty ute."},
+{t:"mcq",q:["Barnen springer ___. (out)",["ut","ute"],"Running out is movement, so ut."]}]},
+
+{h:"Än, fortfarande, gärna",
+guess:{q:"“Have you eaten yet?”",o:["Har du ätit än?","Har du ätit fortfarande?"]},
+rule:"Än means yet. Fortfarande means still, for something that hasn’t stopped.",
+ex:[{sv:"Har du ätit än? Inte än.",en:"yet? not yet"},{sv:"Hon bor fortfarande i Visby.",en:"she still lives in Visby"},{sv:"Jag tar gärna en kaffe.",en:"I’d love a coffee"}],
+why:"Gärna is the natural way to say you’d like to. Ju means “as you know” and nog means “probably”.",
+tasks:[{t:"mcq",q:["Bor du ___ i Riga? (still)",["fortfarande","än","redan"],"Still, so fortfarande."]},
+{t:"mcq",q:["“I’d love a coffee.”",["Jag tar gärna en kaffe.","Jag gärna tar en kaffe.","Jag tar en kaffe gärna."],"Gärna sits in the inte slot."]}]}
+];
+CH.find(c=>c.id==="k8").sheet=[
+"Redan, fortfarande, faktiskt, tyvärr, gärna, nog: same slot as inte.",
+"Being or going: hemma / hem, här / hit, där / dit, ute / ut, inne / in.",
+"Än = yet. Fortfarande = still.",
+"Gärna = I’d like to. Ju = as you know. Nog = probably."];
 CH.push({id:"k9",n:9,sv:"Att beskriva saker",en:"Describing things",sub:"adjective endings: nothing, -t or -a",cando:["c19","c20"],
 read:{t:"Riga, en gammal hansestad",
 sv:"Riga är Lettlands huvudstad och den största staden i de baltiska länderna. Gamla stan är liten men vacker. Där finns smala gator, gamla kyrkor och höga hus med spetsiga tak. Det mest kända huset heter Svarthuvudenas hus. Det är rikt dekorerat, med statyer och en stor klocka.\n\nRiga var en viktig stad i Hansan, ett stort nätverk av handelsstäder runt Östersjön. Köpmännen sålde trä, lin och päls till väst och köpte salt, tyg och vin. Visby, Lübeck och Tallinn var också med.\n\nUtanför gamla stan ligger stadens centrum med sina stora jugendhus. De vackra fasaderna har ansikten, blommor och djur. Vid floden finns den stora Centralmarknaden. Den ligger i fem gamla zeppelinhangarer. Där kan man köpa färsk fisk, billiga grönsaker och lettiskt mörkt bröd.",
@@ -2006,6 +2254,44 @@ q:[["en ___ stad (old)",["gammal","gammalt","gamla","gammla"],"En-word, no endin
 ["Vad sålde köpmännen i Riga till väst?",["Trä, lin och päls","Salt, tyg och vin","Bilar och båtar","Kaffe och te"],"Timber, flax and fur went west."],
 ["Vilket svenskt ord kommer från lågtyskan?",["betala","fika","lagom","stuga"],"Betala came with the Hanseatic merchants."]]}
 });
+CH.find(c=>c.id==="k9").steps=[
+{h:"Nothing, -t or -a",
+guess:{q:"“a big house”",hint:"A house is {ett:ett hus}.",o:["ett stort hus","ett stor hus"]},
+rule:"The adjective copies the noun: nothing for en, -t for ett, -a for plural.",
+ex:[{sv:"en {en:stor} bil",en:"a big car"},{sv:"ett {ett:stort} hus",en:"a big house"},{sv:"{pl:stora} bilar",en:"big cars"}],
+why:"It works after är too: huset är {ett:stort}, bilarna är {pl:stora}.",
+tasks:[{t:"find",paras:[0],words:["smala","gamla","höga"],prompt:"Tap the adjectives ending in -a.",why:"Smala, gamla and höga describe more than one thing. Gamla in Gamla stan is -a too, because it means “the old town”."},
+{t:"build",prompt:"The house is red.",tiles:["Huset","är","rött","röd","röda"],ans:["Huset","är","rött"],why:"Huset is an ett-word, so röd gets a t: {ett:rött}."}]},
+
+{h:"With “the”, it’s always -a",
+guess:{q:"“the big car”",o:["den stora bilen","den stor bilen"]},
+rule:"With “the” it’s always -a, and den, det or de goes in front.",
+ex:[{sv:"{en:den} stora bil{en:en}",en:"the big car"},{sv:"{ett:det} stora hus{ett:et}",en:"the big house"},{sv:"{pl:de} stora bilar{pl:na}",en:"the big cars"}],
+why:"“The” turns up twice: once in front, once on the end.",
+tasks:[{t:"mcq",q:["“the old church”",["den gamla kyrkan","den gammal kyrkan","det gamla kyrkan"],"En kyrka, so {en:den}, and -a on the adjective."]},
+{t:"build",prompt:"the small house",tiles:["det","lilla","huset","den","litet"],ans:["det","lilla","huset"],why:"{ett:Det} for an ett-word. Liten is irregular: with “the” it’s lilla."}]},
+
+{h:"After min, it’s -a too",
+guess:{q:"“my new car”",o:["min nya bil","min ny bil"]},
+rule:"After min, din, hans and the others, the adjective takes -a.",
+ex:[{sv:"min nya bil",en:"my new car"},{sv:"mitt gamla hus",en:"my old house"},{sv:"Sveriges största ö",en:"Sweden’s biggest island"}],
+why:"Same as with “the”: the owner word does the job, the noun stays plain and the adjective takes -a.",
+tasks:[{t:"mcq",q:["___ jacka är blå. (my new)",["Min nya","Min ny","Mitt nya"],"{en:Min} for an en-word, then -a."]}]},
+
+{h:"Odd ones",
+guess:{q:"“a red house”",o:["ett rött hus","ett rödt hus"]},
+rule:"Adjectives ending in -d or a vowel take -tt. A few are irregular.",
+ex:[{sv:"röd → ett {ett:rött} hus",en:"red"},{sv:"ny → ett {ett:nytt} hus",en:"new"},{sv:"liten → ett {ett:litet} hus, {pl:små} hus",en:"small"}],
+why:"Bra never changes: en bra bil, ett bra hus, bra bilar.",
+tasks:[{t:"mcq",q:["ett ___ hus (small)",["litet","liten","lilla"],"Liten goes {ett:litet} for an ett-word."]},
+{t:"mcq",q:["Himlen är ___. (blue)",["blå","blått","blåa"],"En himmel, so no ending."]}]}
+];
+CH.find(c=>c.id==="k9").sheetVis="adjGrid";
+CH.find(c=>c.id==="k9").sheet=[
+"No ending for en, {ett:-t} for ett, {pl:-a} for plural: stor, {ett:stort}, {pl:stora}.",
+"With “the”: always -a, plus den, det or de in front. Den stora bilen.",
+"After min, din and the others: -a. Min nya bil.",
+"-d or a vowel takes -tt: rött, nytt. Liten: litet, små, lilla. Bra never changes."];
 CH.push({id:"k10",n:10,sv:"På kafé och restaurang",en:"Café and restaurant",sub:"kan jag få, skulle vilja, and någon, något, några",cando:["c12","c18"],
 read:{t:"På restaurangen",
 sv:"Servitören: Hej och välkomna! Har ni bokat bord?\nJohan: Ja, på namnet Berg. Två personer, klockan sju.\nServitören: Javisst. Varsågoda, ni kan sitta vid fönstret. Här är menyn. Vill ni ha något att dricka?\nSara: Jag skulle vilja ha ett glas rött vin, tack.\nJohan: Och jag tar en alkoholfri öl.\nServitören: Visst. Har ni bestämt er för maten?\nSara: Har ni någon vegetarisk rätt?\nServitören: Ja, vi har en svamprisotto. Den är väldigt god.\nSara: Då tar jag den.\nJohan: Kan jag få köttbullarna med potatismos och lingon?\nServitören: Absolut.\n\nEn timme senare.\n\nJohan: Ursäkta! Kan vi få notan?\nServitören: Javisst. Betalar ni tillsammans eller var för sig?\nSara: Tillsammans. Går det bra att betala med kort?\nServitören: Ja, det går bra. Vi tar faktiskt inte kontanter.",
@@ -2105,6 +2391,36 @@ q:[["“Could I have a coffee?”",["Kan jag få en kaffe?","Kan jag ha en kaffe
 ["Vem tog Riga från Sverige 1710?",["Peter den store","Napoleon","Valdemar IV","Gustav Vasa"],"Peter the Great, in the Great Northern War."],
 ["Vad kallas Sveriges tid som stormakt?",["Stormaktstiden","Medeltiden","Vikingatiden","Folkhemmet"],"Stormaktstiden, the age of greatness."]]}
 });
+CH.find(c=>c.id==="k10").steps=[
+{h:"Asking for things",
+guess:{q:"“Can I have a coffee?”",o:["Kan jag få en kaffe?","Kan jag ha en kaffe?"]},
+rule:"Kan jag få…? is the everyday way to ask for something.",
+ex:[{sv:"Kan jag få en kaffe?",en:"can I have a coffee?"},{sv:"Jag skulle vilja ha ett glas vin.",en:"a touch more polite"},{sv:"Jag tar köttbullarna.",en:"ordering once you’ve decided"}],
+why:"Jag vill ha can sound blunt from an adult. Tack at the end does the job of please.",
+tasks:[{t:"find",paras:[0],words:["skulle","tar","få"],prompt:"Tap the words Sara and Johan use to order: skulle, tar and få.",why:"Four: skulle vilja, tar, tar, få. Not one jag vill ha."},
+{t:"build",prompt:"A coffee, please.",tiles:["En","kaffe","tack","Snälla"],ans:["En","kaffe","tack"],why:"Tack at the end does the job of please."}]},
+
+{h:"Någon, något, några",
+guess:{q:"“Do you have any vegetarian dish?”",hint:"A dish is {en:en rätt}.",o:["Har ni någon vegetarisk rätt?","Har ni något vegetarisk rätt?"]},
+rule:"Någon, något and några mean any or some, and match the thing, like ingen, inget, inga.",
+ex:[{sv:"{en:någon} rätt",en:"any dish"},{sv:"{ett:något} vin",en:"any wine"},{sv:"{pl:några} lediga bord",en:"any free tables"}],
+why:"If you know ingen, inget and inga, you already know these.",
+tasks:[{t:"find",paras:[0],words:["någon","något"],prompt:"Tap någon and något.",why:"Något att dricka, something to drink, and någon vegetarisk rätt, because it’s en rätt."},
+{t:"mcq",q:["Har ni ___ lediga bord? (more than one)",["några","någon","något"],"More than one, so {pl:några}."]}]},
+
+{h:"One more, and paying",
+guess:{q:"“Another beer, please.”",o:["En öl till, tack.","En till öl, tack."]},
+rule:"En till or ett till means one more, and till goes after the thing.",
+ex:[{sv:"En öl till, tack.",en:"another beer"},{sv:"Kan vi få notan?",en:"can we have the bill?"},{sv:"Tillsammans eller var för sig?",en:"together or separately?"}],
+why:"Ursäkta! gets a waiter’s attention without being rude.",
+tasks:[{t:"mcq",q:["“Can we pay separately?”",["Kan vi betala var för sig?","Kan vi betala tillsammans?","Kan vi betala en till?"],"Var för sig means separately."]},
+{t:"build",prompt:"Another glass of wine, please.",tiles:["Ett","glas","vin","till","tack","En"],ans:["Ett","glas","vin","till","tack"],why:"Ett glas, and till after the thing."}]}
+];
+CH.find(c=>c.id==="k10").sheet=[
+"Kan jag få…? is everyday. Jag skulle vilja ha… is a touch more polite. Jag tar… to order.",
+"Tack at the end works as please.",
+"{en:någon} rätt, {ett:något} vin, {pl:några} bord: any or some.",
+"En öl till = another beer. Notan = the bill. Var för sig = separately."];
 CH.push({id:"k11",n:11,sv:"Kroppen och att vara sjuk",en:"The body and feeling ill",sub:"ont i, må, and känna sig",pic:"body",cando:["c8"],
 read:{t:"Hos läkaren",
 sv:"Läkaren: Hej, välkommen in. Hur mår du?\nErik: Inte så bra. Jag känner mig sjuk.\nLäkaren: Vad är det som är fel?\nErik: Jag har ont i halsen och i huvudet. Jag har feber också, trettioåtta och fem.\nLäkaren: Hur länge har du haft feber?\nErik: Sedan i söndags. Tre dagar.\nLäkaren: Hostar du?\nErik: Ja, lite. Mest på natten. Och jag är trött hela tiden.\nLäkaren: Okej. Kan du öppna munnen? Ja, halsen är röd. Har du ont i öronen?\nErik: Nej, inte i öronen. Men det gör ont när jag sväljer.\nLäkaren: Det låter som en vanlig förkylning, kanske med en halsinfektion. Jag tar ett snabbtest. Vila, drick mycket vatten och ta något mot febern. Om du inte mår bättre om fem dagar, ring 1177.\nErik: Behöver jag stanna hemma från jobbet?\nLäkaren: Ja, stanna hemma tills du är feberfri.",
@@ -3363,7 +3679,7 @@ function initVoice(){
 }
 function canSpeak(){return !!(window.speechSynthesis&&VOICE)}
 /* never read English glosses aloud: drop anything in brackets, and blanks */
-function cleanSay(t){return String(t).replace(/\s*[\(\[][^\)\]]*[\)\]]/g,"").replace(/_+/g," ").replace(/\s+([.,!?])/g,"$1").replace(/\s{2,}/g," ").trim()}
+function cleanSay(t){return String(t).replace(/\s*→\s*/g,", ").replace(/\s*[\(\[][^\)\]]*[\)\]]/g,"").replace(/_+/g," ").replace(/\s+([.,!?])/g,"$1").replace(/\s{2,}/g," ").trim()}
 function say(text,rate){
   if(!window.speechSynthesis)return false;
   if(!VOICE)pickVoice();
@@ -4118,6 +4434,12 @@ possGrid(){
   return '<table class="vgrid"><tr><th></th><th class="k-en">en</th><th class="k-ett">ett</th><th class="k-pl">plural</th></tr>'+
     rows.map(r=>'<tr><td class="vrow">'+r[0]+'</td><td class="k-en">'+r[1]+'</td><td class="k-ett">'+r[2]+'</td><td class="k-pl">'+r[3]+'</td></tr>').join("")+'</table>';
 },
+adjGrid(){
+  const rows=[["big","stor","stort","stora","den stora bilen"],["new","ny","nytt","nya","det nya huset"],["small","liten","litet","små","den lilla stugan"]];
+  return '<table class="vgrid"><tr><th></th><th class="k-en">en</th><th class="k-ett">ett</th><th class="k-pl">plural</th></tr>'+
+    rows.map(r=>'<tr><td class="vrow">'+r[0]+'</td><td class="k-en">'+r[1]+'</td><td class="k-ett">'+r[2]+'</td><td class="k-pl">'+r[3]+'</td></tr>').join("")+
+    '<tr class="vfix"><td class="vrow">with “the”</td><td colspan="3">always -a: den stora bilen, det nya huset</td></tr></table>';
+},
 sinChips(){
   const line=(parts)=>'<div class="cline">'+parts.map(p=>'<span class="chip'+(p[1]?" "+p[1]:"")+'">'+esc(p[0])+'</span>').join("")+'</div>';
   return '<div class="vchips">'+
@@ -4157,7 +4479,7 @@ function taskHTML(c,i,ti,tk){
       (st.done?fbHTML(st.p===q.a,q.why,T("f_right"),T("f_wrong"),svFromQ(q.q,q.o[q.a])):chkBtn(k,st.p==null));
   }else if(tk.t==="build"){
     const tiles=LES.mq[k]||(LES.mq[k]=shufA(tk.tiles)), pick=st.pick||[];
-    const ok=st.done&&pick.map(x=>tiles[x]).join(" ")===tk.ans.join(" ");
+    const ok=st.done&&pick.map(x=>tiles[x]).join(" ").toLowerCase()===tk.ans.join(" ").toLowerCase();
     h+='<div class="lbl">'+T("l_build")+'</div><div class="rq">'+esc(tk.prompt)+'</div>'+
       '<div class="bline'+(st.done?(ok?" ok":" no"):"")+'">'+(pick.length?pick.map((x,pi)=>'<button class="btile" data-pi="'+pi+'"'+(st.done?" disabled":"")+'>'+esc(tiles[x])+'</button>').join(""):'<span class="bph">'+T("l_build_ph")+'</span>')+'</div>';
     if(!st.done)h+='<div class="bpool">'+tiles.map((w,x)=>'<button class="btile'+(pick.includes(x)?" used":"")+'" data-x="'+x+'">'+esc(w)+'</button>').join("")+'</div>'+chkBtn(k,!pick.length);
@@ -4265,7 +4587,7 @@ function secRules(c){
 
   if(i>=n){
     markSec(c,"rules");
-    h+='<h3 class="lh">'+esc(T("l_sheet_h"))+'</h3>'+(c.id==="k5"?'<div class="lvis">'+VIS.possGrid()+'</div>':"")+
+    h+='<h3 class="lh">'+esc(T("l_sheet_h"))+'</h3>'+(c.sheetVis&&VIS[c.sheetVis]?'<div class="lvis">'+VIS[c.sheetVis]()+'</div>':"")+
       '<div class="lsheet">'+(c.sheet||c.rules).map(r=>'<p>'+fmtK(r)+'</p>').join("")+'</div>'+
       (c.sheet?'<details class="lmore"><summary>'+T("l_more")+'</summary><ul class="rules">'+c.rules.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></details>':"")+
       '<div class="lnav"><button class="key" id="lprev">'+T("t_prev")+'</button>'+
