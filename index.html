@@ -3362,13 +3362,15 @@ function initVoice(){
   try{speechSynthesis.addEventListener("voiceschanged",pickVoice)}catch(e){}
 }
 function canSpeak(){return !!(window.speechSynthesis&&VOICE)}
+/* never read English glosses aloud: drop anything in brackets, and blanks */
+function cleanSay(t){return String(t).replace(/\s*[\(\[][^\)\]]*[\)\]]/g,"").replace(/_+/g," ").replace(/\s+([.,!?])/g,"$1").replace(/\s{2,}/g," ").trim()}
 function say(text,rate){
   if(!window.speechSynthesis)return false;
   if(!VOICE)pickVoice();
   if(!VOICE){ if(!VOICEWARNED){VOICEWARNED=true;toast(T("t_novoice"))} return false }
   try{
     speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(String(text).replace(/_+/g," "));
+    const u=new SpeechSynthesisUtterance(cleanSay(text));
     u.voice=VOICE; u.lang=VOICE.lang; u.rate=rate||0.92; u.pitch=1;
     speechSynthesis.speak(u);
     return true;
@@ -4134,8 +4136,9 @@ function optsHTML(q,st,dual){
     return '<button class="'+cls+'" data-o="'+oi+'"'+(st.done?" disabled":"")+'>'+esc(o)+'</button>';
   }).join("")+'</div>';
 }
-function fbHTML(ok,why,okText,noText){
-  return '<div class="fb '+(ok?"ok":"no")+'"><span class="fbic">'+(ok?"✓":"✕")+'</span><span class="fbtx"><b>'+esc(ok?okText:noText)+'</b>'+(why?'<span class="why">'+fmtK(why)+'</span>':"")+'</span></div>';
+function fbHTML(ok,why,okText,noText,sv){
+  return '<div class="fb '+(ok?"ok":"no")+'"><span class="fbic">'+(ok?"✓":"✕")+'</span><span class="fbtx"><b>'+esc(ok?okText:noText)+'</b>'+
+    (sv?'<span class="corr">'+esc(cleanSay(sv))+(audioOn()?spk(sv,"inline"):"")+'</span>':"")+(why?'<span class="why">'+fmtK(why)+'</span>':"")+'</span></div>';
 }
 function chkBtn(k,dim){return '<button class="go lchk'+(dim?" dim":"")+'" data-chk="'+k+'">'+T("check")+'</button>'}
 
@@ -4151,14 +4154,14 @@ function taskHTML(c,i,ti,tk){
   if(tk.t==="mcq"){
     const q=mqOnce(k,tk.q);
     h+='<div class="lbl">'+T("l_try")+'</div><div class="rq">'+esc(q.q)+'</div>'+optsHTML(q,st)+
-      (st.done?fbHTML(st.p===q.a,q.why,T("f_right"),T("f_wrong")):chkBtn(k,st.p==null));
+      (st.done?fbHTML(st.p===q.a,q.why,T("f_right"),T("f_wrong"),svFromQ(q.q,q.o[q.a])):chkBtn(k,st.p==null));
   }else if(tk.t==="build"){
     const tiles=LES.mq[k]||(LES.mq[k]=shufA(tk.tiles)), pick=st.pick||[];
     const ok=st.done&&pick.map(x=>tiles[x]).join(" ")===tk.ans.join(" ");
     h+='<div class="lbl">'+T("l_build")+'</div><div class="rq">'+esc(tk.prompt)+'</div>'+
       '<div class="bline'+(st.done?(ok?" ok":" no"):"")+'">'+(pick.length?pick.map((x,pi)=>'<button class="btile" data-pi="'+pi+'"'+(st.done?" disabled":"")+'>'+esc(tiles[x])+'</button>').join(""):'<span class="bph">'+T("l_build_ph")+'</span>')+'</div>';
     if(!st.done)h+='<div class="bpool">'+tiles.map((w,x)=>'<button class="btile'+(pick.includes(x)?" used":"")+'" data-x="'+x+'">'+esc(w)+'</button>').join("")+'</div>'+chkBtn(k,!pick.length);
-    else h+=(ok?"":'<div class="bans">'+esc(tk.ans.join(" "))+(audioOn()?spk(tk.ans.join(" "),"inline"):"")+'</div>')+fbHTML(ok,tk.why,T("f_right"),T("f_wrong"));
+    else h+=fbHTML(ok,tk.why,T("f_right"),T("f_wrong"),tk.ans.join(" "));
   }else if(tk.t==="find"){
     const paras=paraTokens(c,tk.paras), sel=st.sel||[];
     let n=0,total=0,hit=0,wrong=0;
@@ -4577,7 +4580,7 @@ function renderSession(){
       '<div class="rq">'+esc(q.q)+'</div>'+
       '<div class="opts">'+q.o.map((o,i)=>'<button class="opt" data-o="'+i+'">'+esc(o)+'</button>').join("")+'</div>';
   } else if(q.t==="choice"){
-    body='<div class="lbl">'+(q.vocab?T("l_mean"):T("l_choose"))+'</div><div class="prompt'+(q.vocab?" sv":"")+'">'+esc(q.q)+(q.vocab&&audioOn()?spk(q.q,"pspk"):"")+'</div>'+
+    body='<div class="lbl">'+(q.vocab?T("l_mean"):T("l_choose"))+'</div><div class="prompt'+(q.vocab?" sv":"")+'">'+esc(q.q)+((q.vocab||svQuestion(q.q))&&audioOn()?spk(q.q,"pspk"):"")+'</div>'+
       '<div class="opts">'+q.o.map((o,i)=>'<button class="opt" data-o="'+i+'">'+esc(o)+'</button>').join("")+'</div>';
   } else if(q.t==="gender"){
     body='<div class="lbl">'+T("l_gender")+'</div><div class="prompt sv">'+esc(q.w)+(audioOn()?spk(q.w,"pspk"):"")+'</div>'+
@@ -4667,10 +4670,32 @@ function answersOf(q){
   if(q.t==="fill")return [q.a].concat(q.alt||[]).filter(Boolean);
   return [q.sv||q.a].concat(q.alt||[]).filter(Boolean);
 }
+/* the full Swedish sentence behind a question, if there is one */
+const SV_HINT=/\b(är|och|jag|du|han|hon|det|som|på|med|har|inte|till|för|heter|var|vi|de|ett|en|min|mitt|sin|bor|kan|ska|vill|om|av|eller)\b|[åäö]/gi;
+const EN_HINT=/\b(the|is|are|a|an|of|which|what|does|do|you|it|this|word|means?|correct|sentence)\b/gi;
+function svFromQ(qt,ans){
+  qt=String(qt||""); ans=String(ans||"");
+  const core=qt.replace(/\s*\([^)]*\)/g,"");
+  if(/_{2,}/.test(core)){
+    let full=core.replace(/_{2,}/,ans).trim();
+    if(full.includes("→"))full=full.split("→").pop().trim();
+    const sv=(full.match(SV_HINT)||[]).length, en=(full.match(EN_HINT)||[]).length;
+    return en>sv?"":full;
+  }
+  if(/^\s*[“"]/.test(qt)||/^\s*(which is correct|which sentence is (correct|right)|which one is right)/i.test(qt)||(qt.includes("→")&&!/[“"]/.test(qt))){
+    const sv=(ans.match(SV_HINT)||[]).length, en=(ans.match(EN_HINT)||[]).length;
+    return en>sv?"":ans;
+  }
+  return "";
+}
+function svQuestion(qt){ /* a question written in Swedish, with no blank */
+  qt=String(qt||""); if(/_{2,}/.test(qt))return false;
+  const sv=(qt.match(SV_HINT)||[]).length, en=(qt.match(EN_HINT)||[]).length; return sv>en;
+}
 function swedishOf(q){
   if(q.t==="fill")return (q.sv||"").replace(/_+/, q.a||"");
   if(q.t==="gender")return (q.a?"ett ":"en ")+q.w;
-  if(q.t==="choice")return q.vocab?q.q:"";
+  if(q.t==="choice")return q.vocab?q.q:svFromQ(q.q,q.o[q.a]);
   if(q.t==="read")return "";
   return q.sv||"";
 }
@@ -4703,7 +4728,7 @@ function showFb(q,r,skipped){
   document.getElementById("errslot").innerHTML=
     '<div class="fb '+kind+'"><span class="fbic">'+(kind==="ok"?"✓":kind==="near"?"~":"✕")+'</span>'+
     '<span class="fbtx"><b>'+esc(head)+'</b>'+
-    (show&&r.a?'<span class="corr">'+esc(r.a)+((audioOn()&&swedishOf(q))?spk(bare(swedishOf(q)),"inline"):"")+'</span>':"")+
+    (show&&r.a?'<span class="corr">'+esc(r.a)+((audioOn()&&swedishOf(q))?spk(bare(swedishOf(q)),"inline"):"")+'</span>':(!show&&swedishOf(q)&&q.t!=="gender"&&!(q.t==="choice"&&q.vocab)?'<span class="corr">'+esc(cleanSay(swedishOf(q)))+(audioOn()?spk(swedishOf(q),"inline"):"")+'</span>':""))+
     (why?'<span class="why">'+esc(why)+'</span>':"")+'</span></div>'+
     '<button class="go" id="nx"><span>'+T("next")+'</span><span class="goarr">→</span></button>'+
     (kind==="ok"&&q.id&&!skipped?'<button class="linkbtn guess" id="guess">'+T("g_guess")+'</button>':"");
