@@ -368,7 +368,7 @@ body{font-size:18px}
 .k{border-radius:4px;padding:0 1px;font-style:normal}
 .k-en{color:var(--h-teal)}.k.k-en{background:color-mix(in srgb,var(--h-teal) 18%,transparent)}
 .k-ett{color:var(--h-coral)}.k.k-ett{background:color-mix(in srgb,var(--h-coral) 18%,transparent)}
-.k-pl{color:var(--h-violet)}.k.k-pl{background:color-mix(in srgb,var(--h-violet) 18%,transparent)}
+.k-pl{color:var(--h-violet)}.k-m{color:var(--h-teal)}.k.k-m{background:color-mix(in srgb,var(--h-teal) 18%,transparent)}.k-f{color:var(--h-coral)}.k.k-f{background:color-mix(in srgb,var(--h-coral) 18%,transparent)}.k.k-pl{background:color-mix(in srgb,var(--h-violet) 18%,transparent)}
 .k-own{color:var(--h-amber)}.k.k-own{background:color-mix(in srgb,var(--h-amber) 18%,transparent)}
 .k-other{color:var(--h-blue)}.k.k-other{background:color-mix(in srgb,var(--h-blue) 18%,transparent)}
 .vgrid td.k-en,.vgrid th.k-en{color:var(--h-teal)}.vgrid td.k-ett,.vgrid th.k-ett{color:var(--h-coral)}.vgrid td.k-pl,.vgrid th.k-pl{color:var(--h-violet)}
@@ -455,6 +455,24 @@ body{font-size:18px}
 <div id="view"></div>
 </div>
 <script>
+/* ---------- the language this app teaches: everything language-specific in the engine reads from here ---------- */
+const LC={
+  name:"Svenska", code:"sv",
+  voice:/^sv/,                       /* which phone voice to fall back to */
+  storage:"sv_state_",               /* where progress is saved on the phone */
+  art:["en","ett"],                  /* the two noun genders, as gender questions show them */
+  keys:["å","ä","ö"],                /* extra letter buttons when typing */
+  letters:"a-zåäöé", wchars:"åäöÅÄÖ",
+  fold:s=>s.replace(/[åä]/g,"a").replace(/ö/g,"o"),   /* forgive missing accents, flagged as spelling */
+  bare:/^(en|ett)\s+/,               /* article to strip to get the bare word */
+  hint:/\b(är|och|jag|du|han|hon|det|som|på|med|har|inte|till|för|heter|var|vi|de|ett|en|min|mitt|sin|bor|kan|ska|vill|om|av|eller)\b|[åäö]/gi,
+  filler:["inte","är","en","ett","på","och","jag","det","har","som","till","med"],
+  yes:"Ja, ",
+  alpha:"abcdefghijklmnoprstuvyåäö",
+  uiLang:true,                       /* offer the interface in the target language too */
+  str:{}                             /* English interface text to override */
+};
+const VIS={};
 const MODULES=[
 {id:"m1",lvl:"A1",sv:"Att presentera sig",en:"Introducing yourself",
 intro:"The good news first. Swedish verbs do not change depending on who is doing the thing. Jag heter, du heter, hon heter, vi heter. One form covers everyone, which is one less thing than Spanish asks of you.",
@@ -972,7 +990,7 @@ l_read:"läs och svara",read_again:"läs igen",sec_first:"läs det här först",
 first_note:"Strunta i orden du inte kan än. Ta det du förstår och läs vidare.",
 cando_note:"Gult betyder att du klarat det en gång. Grönt betyder att det kom tillbaka och du kunde det ändå."
 }};
-function lang(){return S.lang==="sv"?"sv":"en"}
+function lang(){return LC.uiLang&&S.lang==="sv"?"sv":"en"}
 function T(k,...a){
   const v=(L[lang()]||L.en)[k];
   const w=(v===undefined?L.en[k]:v);
@@ -1043,6 +1061,7 @@ t_tochapter:"tillbaka till kapitlet",d_more:"en runda till",d_reread:"läs igen"
 pic_ex:"utforska",pic_te:"testa mig",pic_aria:"en teckning du kan trycka på",pic_where:"Var är",pic_tap:"Tryck på något i teckningen.",
 pic_from:b=>"av "+b,pic_yes:"Ja!",pic_no:s=>"Det där är "+s+". Försök igen: var är"
 });
+Object.assign(L.en,LC.str||{});
 /* ---------- the 20 chapters ----------
  Compact source format, expanded by p9_chapters.js:
  read.q / test.p[].q / test.q : [question, [correct, wrong, wrong...], why?]  (shuffled at run time)
@@ -3768,7 +3787,7 @@ function mcq(x){ // [q,[correct,...],why?,extra?] -> {q,o,a,why}
     c.read.q=c.read.q.map(mcq);
     c.dr=c.dr.map(d=>{
       switch(d[0]){
-        case "g": return {t:"gender",w:d[1],a:d[2]==="ett"?1:0,why:(d[2]==="ett"?"ett ":"en ")+d[1]+"."};
+        case "g": {const a=LC.art.indexOf(d[2])===1?1:0; return {t:"gender",w:d[1],a:a,why:LC.art[a]+" "+d[1]+"."};}
         case "c": { const m=mcq([d[1],d[2],d[3]]); return {t:"choice",q:m.q,o:m.o,a:m.a,why:m.why}; }
         case "f": return {t:"fill",sv:d[1],a:d[2],en:d[3]||"",alt:d[4]||[]};
         case "o": return {t:"order",en:d[1],sv:d[2],x:d[3]||[]};
@@ -3882,7 +3901,7 @@ function nextUp(){
   return {kind:"review",n:10,label:T("n_mixed"),why:T("n_mixed")};
 }
 
-function fold(s){return s.toLowerCase().replace(/[åä]/g,"a").replace(/ö/g,"o").replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim()}
+function fold(s){return LC.fold(s.toLowerCase()).replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim()}
 function norm(s){return s.toLowerCase().replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim()}
 function lev(a,b){
   const m=a.length,n=b.length; if(!m)return n; if(!n)return m;
@@ -3906,7 +3925,7 @@ function check(given,answers){
   return {r:"no",a:best};
 }
 
-function lskey(){return "sv_state_"+(uid||"anon")}
+function lskey(){return LC.storage+(uid||"anon")}
 let STORAGE="browser", LASTSAVE=0;
 function storageLine(){
   if(STORAGE==="account")return T("save_acc")+(LASTSAVE?T("save_at",new Date(LASTSAVE).toLocaleTimeString(lang()==="sv"?"sv-SE":"en-GB",{hour:"2-digit",minute:"2-digit"})):"");
@@ -3977,7 +3996,7 @@ async function load(){
     }
   }catch(e){}
   try{sample=await claude.use("sample")}catch(e){}
-  try{const old=localStorage.getItem("sv_state");
+  try{const old=LC.code==="sv"&&localStorage.getItem("sv_state");
     if(old&&uid&&!Object.keys(S.items||{}).length){S=Object.assign(S,JSON.parse(old));localStorage.removeItem("sv_state")}
   }catch(e){}
 }
@@ -3997,7 +4016,7 @@ let VOICE=null, VOICEWARNED=false;
 function pickVoice(){
   try{
     const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
-    VOICE=vs.find(v=>v.lang&&/^sv/i.test(v.lang))||null;
+    VOICE=vs.find(v=>v.lang&&LC.voice.test(v.lang))||null;
   }catch(e){VOICE=null}
 }
 function initVoice(){
@@ -4032,7 +4051,7 @@ function spk(text,cls){ return '<button class="spk '+(cls||"")+'" data-say="'+es
 function audioOn(){ return S.audio!=="off" }
 
 /* ---------- shared word helpers ---------- */
-function bare(w){ return w.replace(/^(en|ett)\s+/,"").trim() }
+function bare(w){ return w.replace(LC.bare,"").trim() }
 function allWords(){
   const out=[], seen=new Set();
   CH.concat(MODULES).forEach(m=>m.vocab.concat(m.vocab2||[]).forEach(v=>{
@@ -4042,7 +4061,7 @@ function allWords(){
   return out;
 }
 function playable(){
-  return allWords().filter(w=>/^[a-zåäöé]+$/i.test(w.b)&&w.b.length>=3&&w.b.length<=9);
+  return allWords().filter(w=>new RegExp("^["+LC.letters+"]+$","i").test(w.b)&&w.b.length>=3&&w.b.length<=9);
 }
 function counts(s){const m={};for(const c of s)m[c]=(m[c]||0)+1;return m}
 function fits(word,pool){
@@ -4132,7 +4151,7 @@ function viewConnect(){
 
 /* ---------- game 2: ordsök (word search) ---------- */
 let WS=null;
-const ALPHA="abcdefghijklmnoprstuvyåäö";
+const ALPHA=LC.alpha;
 function newSearch(){
   const N=11, grid=Array.from({length:N},()=>Array(N).fill(""));
   const pool=weakFirst(playable().filter(w=>w.b.length>=3&&w.b.length<=8));
@@ -4611,7 +4630,7 @@ function wirePic(key){
     } else if(s.sv===PICT){
       h.classList.add("ok");
       out.innerHTML='<span class="picq">'+esc(T("pic_yes"))+' <b>'+esc(s.sv)+'</b>, '+esc(s.en)+'.</span>';
-      if(audioOn())say("Ja, "+s.sv);
+      if(audioOn())say(LC.yes+s.sv);
       setTimeout(()=>{if(PICMODE==="te"&&document.getElementById("pic"))ask()},1500);
     } else {
       h.classList.add("no");
@@ -4728,7 +4747,7 @@ function secRulesFlat(c){
     '<ul class="rules">'+c.rules.map(r=>'<li>'+esc(r)+'</li>').join("")+'</ul></div><div class="sec">'+T("sec_examples")+'</div>';
   c.eg.forEach(e=>{
     let sv=esc(e.sv);
-    (e.hl||[]).forEach(w=>{sv=sv.replace(new RegExp("(^|[^\\wåäöÅÄÖ])("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\wåäöÅÄÖ])"),"$1<u>$2</u>")});
+    (e.hl||[]).forEach(w=>{sv=sv.replace(new RegExp("(^|[^\\w"+LC.wchars+"])("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\w"+LC.wchars+"])"),"$1<u>$2</u>")});
     if(e.bad)sv='<s>'+sv+'</s>';
     h+='<div class="eg'+(e.bad?" bad":"")+'">'+(e.bad?'<span class="xmark">✕</span>':"")+sv+
       (!e.bad&&audioOn()?spk(e.sv,"inline"):"")+'<span class="en">'+esc(e.en)+'</span></div>';
@@ -4751,7 +4770,7 @@ function secUse(c){
   const cs=chState(c);
   let h=secHead(c,T("s_use"))+'<p class="usetask">'+esc(c.use.t)+'</p>'+
     '<textarea class="pta usebox" id="ub" placeholder="'+T("u_ph")+'">'+esc(cs.useText||"")+'</textarea>'+
-    '<div class="keys"><button class="key" data-k="å">å</button><button class="key" data-k="ä">ä</button><button class="key" data-k="ö">ö</button><span class="kspacer"></span></div>'+
+    '<div class="keys">'+LC.keys.map(k=>'<button class="key" data-k="'+k+'">'+k+'</button>').join("")+'<span class="kspacer"></span></div>'+
     '<button class="linkbtn" id="um">'+(cs.showModel?T("u_hide"):T("u_model"))+'</button>'+
     (cs.showModel?'<div class="passage">'+passageHTML(c.use.m)+'</div>':"")+
     '<p class="firstnote">'+esc(T("u_note"))+'</p></div>';
@@ -4898,7 +4917,7 @@ function startLeftovers(c){
 }
 /* one-off: the three chapter 1 questions missed on 25/11/26, from Guillermo's screenshot */
 function seedChapterOne(){
-  if(S.seed1||!testRec(mod("k1")))return;
+  if(LC.code!=="sv"||S.seed1||!testRec(mod("k1")))return;
   const want=["Får man ha en katt i lägenheten?","Mattan ligger på ___. (the floor)","Which one is an ett-word?"];
   testIds(mod("k1")).forEach(t=>{ if(want.includes(t.raw[0]))grade(t.id,0) });
   S.seed1=1; save();
@@ -4906,10 +4925,10 @@ function seedChapterOne(){
 /* ---------- step-by-step grammar lessons: guess, rule, do ---------- */
 let LES=null; // {cid, i, st:{key:state}, mq:{key:shuffled}}
 
-function fmtK(s){return esc(s).replace(/\{(en|ett|pl|own|other):([^}]+)\}/g,'<span class="k k-$1">$2</span>')}
+function fmtK(s){return esc(s).replace(/\{(en|ett|m|f|pl|own|other):([^}]+)\}/g,'<span class="k k-$1">$2</span>')}
 function plainK(s){return String(s).replace(/\{\w+:([^}]+)\}/g,"$1")}
 
-const VIS={
+Object.assign(VIS,{
 possGrid(){
   const rows=[["my","min","mitt","mina"],["your","din","ditt","dina"],["our","vår","vårt","våra"]];
   return '<table class="vgrid"><tr><th></th><th class="k-en">en</th><th class="k-ett">ett</th><th class="k-pl">plural</th></tr>'+
@@ -4927,7 +4946,7 @@ sinChips(){
     line([["Anna","co"],["ringer"],["sin","co"],["pappa"]])+'<p class="cnote">Same colour: sin points back to Anna.</p>'+
     line([["Anna","co"],["ringer"],["hennes","cx"],["pappa"]])+'<p class="cnote">Different colour: hennes points to someone else.</p></div>';
 }
-};
+});
 
 function mqOnce(k,x){return LES.mq[k]||(LES.mq[k]=mcq(x))}
 
@@ -4949,7 +4968,7 @@ function paraTokens(c,paras){
   const ps=c.read.sv.split(/\n\n/);
   return paras.map(pi=>ps[pi].split(/\s+/).filter(Boolean));
 }
-function normW(w){return w.toLowerCase().replace(/[^a-zåäöé]/g,"")}
+function normW(w){return w.toLowerCase().replace(new RegExp("[^"+LC.letters+"]","g"),"")}
 
 function taskHTML(c,i,ti,tk){
   const k=i+"_"+ti, st=LES.st[k]||{};
@@ -5299,7 +5318,7 @@ function renderModIntro(m){
   document.getElementById("startMod").onclick=()=>{OPENMOD=null;startModule(m)};
 }
 
-const FILLER=["inte","är","en","ett","på","och","jag","det","har","som","till","med"];
+const FILLER=LC.filler;
 function toTiles(q){
   const need=q.sv.split(" ");
   const extra=shuffle(FILLER.filter(f=>!need.some(w=>w.toLowerCase()===f))).slice(0,2);
@@ -5426,7 +5445,7 @@ function renderSession(){
       '<div class="opts">'+q.o.map((o,i)=>'<button class="opt" data-o="'+i+'">'+esc(o)+'</button>').join("")+'</div>';
   } else if(q.t==="gender"){
     body='<div class="lbl">'+T("l_gender")+'</div><div class="prompt sv">'+esc(q.w)+(audioOn()?spk(q.w,"pspk"):"")+'</div>'+
-      '<div class="opts dual"><button class="opt" data-o="0">en '+esc(q.w)+'</button><button class="opt" data-o="1">ett '+esc(q.w)+'</button></div>';
+      '<div class="opts dual"><button class="opt" data-o="0">'+LC.art[0]+' '+esc(q.w)+'</button><button class="opt" data-o="1">'+LC.art[1]+' '+esc(q.w)+'</button></div>';
   } else if(q.t==="fill"){
     body='<div class="lbl">'+T("l_fill")+'</div><div class="prompt sv">'+esc(q.sv)+'</div>'+
       '<div class="subtle">'+esc(q.en)+'</div>'+
@@ -5438,7 +5457,7 @@ function renderSession(){
   const typed=(q.t==="fill"||q.t==="type");
   if(q.t==="listen")setTimeout(()=>say(q.sv),320);
   if(q.hear)setTimeout(()=>say(q.q),320);
-  const keys='<div class="keys">'+(typed?'<button class="key" data-k="å">å</button><button class="key" data-k="ä">ä</button><button class="key" data-k="ö">ö</button>':"")+
+  const keys='<div class="keys">'+(typed?LC.keys.map(k=>'<button class="key" data-k="'+k+'">'+k+'</button>').join(""):"")+
     '<span class="kspacer"></span><button class="key" id="skip">'+T("skip")+'</button></div>';
   V().innerHTML='<div class="ex fadein pad"><button class="backbtn" id="sback"><span class="barr">←</span>'+(SESS.mid?T("t_tochapter"):T("back"))+'</button><div class="exhead"><span>'+esc(SESS.title)+'</span><span>'+(SESS.i+1)+' / '+SESS.q.length+'</span></div>'+
     '<div class="extop"><i style="width:'+pc+'%"></i></div>'+body+
@@ -5498,7 +5517,7 @@ function wire(q){
       chk.remove();
       document.querySelectorAll(".opt").forEach((x,j)=>{x.classList.remove("picked");if(j===q.a)x.classList.add("right");else if(j===i&&!ok)x.classList.add("wrong");x.onclick=null});
       grade(q.id,ok?2:0);
-      if(ok)SESS.right++;else{SESS.wrong++;noteMiss(q,q.o?q.o[i]:(i?"ett":"en")+" "+q.w)}
+      if(ok)SESS.right++;else{SESS.wrong++;noteMiss(q,q.o?q.o[i]:LC.art[i]+" "+q.w)}
       showFb(q,{r:ok?"ok":"no",a:correctOf(q)});
     };
   } else {
@@ -5508,7 +5527,7 @@ function wire(q){
   }
 }
 function correctOf(q){
-  if(q.t==="gender")return (q.a?"ett ":"en ")+q.w;
+  if(q.t==="gender")return LC.art[q.a]+" "+q.w;
   if(q.t==="choice"||q.t==="read")return q.o[q.a];
   if(q.t==="fill")return q.a||"";
   return q.sv||q.a||"";
@@ -5518,7 +5537,7 @@ function answersOf(q){
   return [q.sv||q.a].concat(q.alt||[]).filter(Boolean);
 }
 /* the full Swedish sentence behind a question, if there is one */
-const SV_HINT=/\b(är|och|jag|du|han|hon|det|som|på|med|har|inte|till|för|heter|var|vi|de|ett|en|min|mitt|sin|bor|kan|ska|vill|om|av|eller)\b|[åäö]/gi;
+const SV_HINT=LC.hint;
 const EN_HINT=/\b(the|is|are|a|an|of|which|what|does|do|you|it|this|word|means?|correct|sentence)\b/gi;
 function svFromQ(qt,ans){
   qt=String(qt||""); ans=String(ans||"");
@@ -5541,7 +5560,7 @@ function svQuestion(qt){ /* a question written in Swedish, with no blank */
 }
 function swedishOf(q){
   if(q.t==="fill")return (q.sv||"").replace(/_+/, q.a||"");
-  if(q.t==="gender")return (q.a?"ett ":"en ")+q.w;
+  if(q.t==="gender")return LC.art[q.a]+" "+q.w;
   if(q.t==="choice")return (q.vocab||q.hear)?q.q:svFromQ(q.q,q.o[q.a]);
   if(q.t==="read")return "";
   return q.sv||"";
