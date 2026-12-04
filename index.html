@@ -371,7 +371,7 @@ body{font-size:18px}
 .k-pl{color:var(--h-violet)}.k-m{color:var(--h-teal)}.k.k-m{background:color-mix(in srgb,var(--h-teal) 18%,transparent)}.k-f{color:var(--h-coral)}.k.k-f{background:color-mix(in srgb,var(--h-coral) 18%,transparent)}.k.k-pl{background:color-mix(in srgb,var(--h-violet) 18%,transparent)}
 .k-own{color:var(--h-amber)}.k.k-own{background:color-mix(in srgb,var(--h-amber) 18%,transparent)}
 .k-other{color:var(--h-blue)}.k.k-other{background:color-mix(in srgb,var(--h-blue) 18%,transparent)}
-.vgrid td.k-en,.vgrid th.k-en{color:var(--h-teal)}.vgrid td.k-ett,.vgrid th.k-ett{color:var(--h-coral)}.vgrid td.k-pl,.vgrid th.k-pl{color:var(--h-violet)}
+.vgrid td.k-m,.vgrid th.k-m{color:var(--h-teal)}.vgrid td.k-f,.vgrid th.k-f{color:var(--h-coral)}.vgrid td.k-en,.vgrid th.k-en{color:var(--h-teal)}.vgrid td.k-ett,.vgrid th.k-ett{color:var(--h-coral)}.vgrid td.k-pl,.vgrid th.k-pl{color:var(--h-violet)}
 .chip.co{border-color:var(--h-amber);background:color-mix(in srgb,var(--h-amber) 18%,transparent)}
 .chip.cx{border-color:var(--h-blue);background:color-mix(in srgb,var(--h-blue) 18%,transparent)}
 .lguess{border-color:var(--line);background:var(--surface)}
@@ -3901,8 +3901,8 @@ function nextUp(){
   return {kind:"review",n:10,label:T("n_mixed"),why:T("n_mixed")};
 }
 
-function fold(s){return LC.fold(s.toLowerCase()).replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim()}
-function norm(s){return s.toLowerCase().replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim()}
+function fold(s){return LC.fold(s.toLowerCase()).replace(/[.,!?;:¿¡]/g,"").replace(/\s+/g," ").trim()}
+function norm(s){return s.toLowerCase().replace(/[.,!?;:¿¡]/g,"").replace(/\s+/g," ").trim()}
 function lev(a,b){
   const m=a.length,n=b.length; if(!m)return n; if(!n)return m;
   let p=Array.from({length:n+1},(_,j)=>j),c=new Array(n+1);
@@ -5220,7 +5220,7 @@ function viewHem(){
     '<button class="segb'+((S.audio||"on")===k?" on":"")+'" data-aud="'+k+'">'+l+'</button>').join("");
   const lopts=[["en",T("s_en")],["sv",T("s_sv")]].map(([k,l])=>
     '<button class="segb'+(lang()===k?" on":"")+'" data-lang="'+k+'">'+l+'</button>').join("");
-  const setts='<div class="setrow"><span>'+T("set_lang")+'</span><span class="seg">'+lopts+'</span></div>'+
+  const setts=(LC.uiLang?'<div class="setrow"><span>'+T("set_lang")+'</span><span class="seg">'+lopts+'</span></div>':"")+
     '<div class="setrow"><span>'+T("set_write")+'</span><span class="seg">'+opts+'</span></div>'+
     '<div class="setrow"><span>'+T("set_audio")+'</span><span class="seg">'+aopts+'</span></div>'+
     '<div class="savenote" id="savenote">'+storageLine()+'</div>'+
@@ -5555,7 +5555,7 @@ function svFromQ(qt,ans){
   return "";
 }
 function svQuestion(qt){ /* a question written in Swedish, with no blank */
-  qt=String(qt||""); if(/_{2,}/.test(qt))return false;
+  qt=String(qt||""); if(/_{2,}/.test(qt)||qt.includes("→"))return false;
   const sv=(qt.match(SV_HINT)||[]).length, en=(qt.match(EN_HINT)||[]).length; return sv>en;
 }
 function swedishOf(q){

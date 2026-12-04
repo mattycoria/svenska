@@ -1,5 +1,5 @@
 const PFX="svenska-";
-const CACHE=PFX+"20261204153451";
+const CACHE=PFX+"20261204154858";
 const AUD=PFX+"audio-1";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(ASSETS.map(a=>c.add(a)))).then(()=>self.skipWaiting()))});
